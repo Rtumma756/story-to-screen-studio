@@ -91,9 +91,15 @@ def main():
     print(f"refs written to {out_path}")
 
     if "--deploy" in sys.argv:
+        # Vercel's API: `target` must be 'production', 'staging', or a custom
+        # environment id. A preview deployment is what you get when `target`
+        # is omitted — passing "preview" is a 400.
+        body: dict = {"name": PROJECT, "files": refs}
+        if target != "preview":
+            body["target"] = target
         res = call_tool("create_deployment", {
             "teamId": TEAM_ID,
-            "requestBody": {"name": PROJECT, "files": refs, "target": target},
+            "requestBody": body,
         })
         print(json.dumps(res, indent=2)[:2000])
 
