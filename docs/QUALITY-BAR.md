@@ -44,11 +44,25 @@ unless the regression suite below is green, and no fix compromises the basics.
 | 11 | Web build compiles, all 7 routes render, demo assets serve | `npm run build` + local smoke check (see QA report) |
 | 12 | 390px fit, no overflow | Live-browser UAT (phone test owed by the user) |
 
+## Proven-good basics (regression gate — Weeks 2–4, added Dec 8, 2026)
+
+| # | Check | How it is verified |
+|---|-------|--------------------|
+| 13 | Mode A mock generation: 300 s → 7 scenes, 60 shots, contiguous timeline totalling the target, deterministic | `tests/test_writing.py` (Python) + compiled-TS node assertions (same inputs, same counts) |
+| 14 | Mode B import preserves scenes/order/words, adds genre notes only | `tests/test_writing.py::test_import_preserves_structure_and_adds_genre_notes` |
+| 15 | Scene review: accept/edit/regenerate; edit never auto-accepts; regenerate never discards accepted work | `tests/test_writing.py::test_scene_review_accept_edit_regenerate` |
+| 16 | Gate 1: locked looks required; editing unlocks; approval refused until review complete | `tests/test_gates.py` |
+| 17 | Gate 2: every shot links to a still; missing shots named (demo: 31 S5–S7 shots); approval refused until linked | `tests/test_gates.py::test_demo_seed_gate_state`, `test_gate_approve_requires_review_then_completeness` |
+| 18 | Render stays locked until all three gates pass; Gate 3 refused (Weeks 4–6) | `tests/test_gates.py`, `gate_status().render_blocked` |
+| 19 | Libraries: 5 characters, 5 locations, 11 stills | `tests/test_gates.py::test_library_defaults` |
+| 20 | Web build compiles, 10 routes render (incl. write/review/gates), local smoke 200s | `npm run build` + local smoke check (see `docs/WEEKS-2-4-NOTES.md`) |
+| 21 | 390px fit, no overflow on the new pages | Live-browser UAT (phone test owed by the user) |
+
 ## Regression suite
 
 ```sh
 PYTHONPATH=$HOME/.local/lib/python3.12/site-packages:apps/api python3 -m pytest apps/api/tests -q
-# 19 passed, 1 skipped (test_api_http.py — needs fastapi installed; runs in CI)
+# 38 passed, 1 skipped (test_api_http.py — needs fastapi installed; runs in CI)
 ```
 
 Note (Dec 8, 2026): this VM shell has no PyPI access, so `fastapi` could not

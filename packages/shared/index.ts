@@ -54,6 +54,50 @@ export interface Shot {
   render_state: string;
 }
 
+/** Approval gates (Weeks 2-4). Gate 3 arrives in Weeks 4-6. */
+export type GateKey = "gate1" | "gate2" | "gate3";
+export type GateStatusValue = "pending" | "approved";
+
+export interface GateCheck {
+  gate: number;
+  name: string;
+  complete: boolean;
+  approved: boolean;
+  missing: string[];
+  message: string;
+}
+
+export interface ProjectCharacter {
+  key: string;
+  name: string;
+  role: string;
+  look: string;
+  costume: string;
+  personality: string;
+  voice_style: string;
+  image_url?: string | null;
+  locked: boolean;
+  locked_reference: string | null;
+  source: string;
+}
+
+export interface LibraryStill {
+  id: string;
+  file: string;
+  scene: number;
+  caption: string;
+  role: string;
+  location: string;
+  source: "library";
+}
+
+export interface LibraryLocation {
+  key: string;
+  name: string;
+  description: string;
+  mood: string;
+}
+
 /** Structured edit action (Editor + Prompt Bar, Weeks 9-12). */
 export type EditAction =
   | { type: "reorder"; shot_id: string; to_index: number }

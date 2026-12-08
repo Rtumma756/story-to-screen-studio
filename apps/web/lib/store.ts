@@ -1,13 +1,18 @@
-/* Demo-mode data layer (Weeks 1-2).
-   No Supabase project exists yet, so the web app runs on local data:
+/* Demo-mode data layer (Weeks 1-2, extended Weeks 2-4).
+   In local dev (no env vars set) the web app runs on local data:
    - sign-in is a local demo session (localStorage)
    - projects live in localStorage, seeded with the demo project on first run
    - the demo screenplay/stills/audio come from /demo/*.json + /demo/stills|audio
-   When NEXT_PUBLIC_SUPABASE_URL is set, lib/supabase.ts takes over (Weeks 2-4).
+   - per-project writing/gates data lives in lib/writing.ts (same key family)
+   When NEXT_PUBLIC_SUPABASE_URL is set, lib/supabase.ts takes over
+   (Supabase Auth + REST); when unset, this demo mode keeps working untouched.
+   (A Supabase project now exists — ref vsagjeusteqjjdovhlji, migration
+   applied, seed pending — but local dev has no env vars, so it stays demo.)
    Nothing here is presented as a live backend. */
 "use client";
 
 import type { ProjectSummary, SeedScreenplay } from "./seed";
+import { clearSupabaseSession, getSupabaseSession, isSupabaseConfigured } from "./supabase";
 
 const SESSION_KEY = "s2s.session.v1";
 const PROJECTS_KEY = "s2s.projects.v1";
@@ -22,10 +27,20 @@ export function getSession(): Session | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(SESSION_KEY);
-    return raw ? (JSON.parse(raw) as Session) : null;
+    if (raw) return JSON.parse(raw) as Session;
   } catch {
     return null;
   }
+  // Supabase mode: the Supabase Auth session counts as a session, so pages
+  // that check getSession() keep working after a real sign-in.
+  if (isSupabaseConfigured()) {
+    const supa = getSupabaseSession();
+    if (supa) {
+      const email = supa.user.email ?? "creator";
+      return { email, name: email.split("@")[0] || "Creator" };
+    }
+  }
+  return null;
 }
 
 export function signInDemo(email: string): Session {
@@ -36,6 +51,7 @@ export function signInDemo(email: string): Session {
 
 export function signOut(): void {
   window.localStorage.removeItem(SESSION_KEY);
+  clearSupabaseSession();
 }
 
 async function loadDemoScreenplay(): Promise<SeedScreenplay> {

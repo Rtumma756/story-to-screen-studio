@@ -8,6 +8,10 @@ import { useEffect, useState } from "react";
 import { getSession, loadDemoDetail, loadJson, readProjects } from "@/lib/store";
 import type { ProjectSummary, SeedScreenplay, SeedShot } from "@/lib/seed";
 import { STATUS_LABELS, audioUrl, mmss, stillUrl, videoUrl } from "@/lib/seed";
+import { reviewSummary } from "@/lib/mockgen";
+import {
+  ensureDemoData, gateStatus, loadProjectData, type ProjectData,
+} from "@/lib/writing";
 
 interface VoiceOption {
   key: string;
@@ -33,6 +37,7 @@ export default function ProjectDetailPage() {
   const [screenplay, setScreenplay] = useState<SeedScreenplay | null>(null);
   const [voices, setVoices] = useState<VoiceOption[]>([]);
   const [stills, setStills] = useState<StillsFile | null>(null);
+  const [pdata, setPdata] = useState<ProjectData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -53,15 +58,18 @@ export default function ProjectDetailPage() {
         loadDemoDetail(),
         loadJson<{ options: VoiceOption[] }>("voice-options.json"),
         loadJson<StillsFile>("stills.json"),
+        ensureDemoData(),
       ])
-        .then(([sp, v, s]) => {
+        .then(([sp, v, s, d]) => {
           setScreenplay(sp);
           setVoices(v.options);
           setStills(s);
+          setPdata(d);
         })
         .catch(() => setError("The demo movie could not be loaded. Check your connection and try again."))
         .finally(() => setLoading(false));
     } else {
+      setPdata(loadProjectData(id));
       setLoading(false);
     }
   }, [id, router]);
@@ -99,6 +107,11 @@ export default function ProjectDetailPage() {
     }
   }
 
+  /* Weeks 2-4: writing + gates state for this project (demo data included). */
+  const myScreenplay = pdata?.screenplay ?? (isDemo ? screenplay : null);
+  const review = reviewSummary(myScreenplay);
+  const gates = pdata ? gateStatus(pdata) : null;
+
   return (
     <main className="page">
       {isDemo ? (
@@ -119,16 +132,44 @@ export default function ProjectDetailPage() {
         <div><div className="k">Cost so far</div><div className="v">$0 — free tier</div></div>
       </div>
 
-      {!isDemo ? (
+      {!myScreenplay ? (
         <div className="empty">
           <h2>No screenplay yet</h2>
           <p>
-            Screenplay writing (Mode A mock generation and Mode B import) lands in
-            Weeks 2–4. For now this draft is waiting for its story.
+            Write one from an idea (mock, free) or import your own screenplay —
+            then review every scene and pass the gates before anything can render.
           </p>
-          <Link className="btn" href="/movies">Back to My Movies</Link>
+          <Link className="btn" href={`/movies/${project.id}/write`}>Write the screenplay</Link>
         </div>
-      ) : screenplay ? (
+      ) : (
+        <div className="card">
+          <div className="row between">
+            <h2 style={{ margin: 0 }}>Writing &amp; gates</h2>
+            <span className="pill">{review.allAccepted ? "Reviewed" : "Reviewing"}</span>
+          </div>
+          <p>{review.message}</p>
+          {gates ? (
+            <p style={{ fontSize: 14 }}>
+              Gate 1 (characters): {gates.gate1.approved ? "Approved" : gates.gate1.complete ? "Ready to approve" : "Waiting"} ·{" "}
+              Gate 2 (scene stills): {gates.gate2.approved ? "Approved" : gates.gate2.complete ? "Ready to approve" : "Waiting"} ·{" "}
+              Gate 3 (voices &amp; music): Weeks 4–6
+            </p>
+          ) : null}
+          <div className="btnrow">
+            <Link className="btn" href={`/movies/${project.id}/review`}>Review scenes</Link>
+            <Link className="btn secondary" href={`/movies/${project.id}/gates`}>Approval gates</Link>
+          </div>
+          <div className="btnrow">
+            <button className="btn secondary" disabled title={gates?.renderReason ?? "Rendering is locked until all three gates are approved."}>
+              Render — locked until all three gates pass
+            </button>
+          </div>
+          <p style={{ fontSize: 13, color: "var(--muted)" }}>
+            No render pipeline exists yet — nothing can render before acceptance, by design.
+          </p>
+        </div>
+      )}
+      {isDemo && screenplay ? (
         <>
           <div className="notice">
             <b>Demo movie — The Many Gitas.</b>

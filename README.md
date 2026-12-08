@@ -4,24 +4,35 @@ A production and post-production studio for animated shorts — simple enough
 for a 5-year-old to make a movie. The frontend only collects choices and shows
 progress. The backend does all the heavy work.
 
-**Status: Weeks 1–2 Foundation** (see `docs/QUALITY-BAR.md` and
-`docs/QA-REPORT-WEEKS1-2.md`). Plan: `~/workspace/your_files/story-to-screen-studio-plan/story-to-screen-studio-plan.pdf`.
+**Status: Weeks 2–4 Writing + Gates** (see `docs/QUALITY-BAR.md` and
+`docs/WEEKS-2-4-NOTES.md`). Plan: `~/workspace/your_files/story-to-screen-studio-plan/story-to-screen-studio-plan.pdf`.
 
-## What works now (Weeks 1–2)
+## What works now (Weeks 1–2 + 2–4)
 
-- **Web app (Next.js PWA)** — sign-in (demo mode), My Movies home
+- **Web app (Next.js PWA)** — sign-in (demo mode; Supabase Auth takes over
+  when `NEXT_PUBLIC_SUPABASE_URL` is set), My Movies home
   (Drafting / Rendering / Ready), 3-step New Movie wizard, project detail with
   the seeded demo, Settings with the mock provider list.
+- **Writing (Weeks 2–4)** — Mode A mock generation (canned, $0, no real LLM)
+  and Mode B import (paste/upload; structure preserved, genre notes added);
+  scene review (Accept / Edit inline / Regenerate — nothing advances until
+  every scene is accepted); Gates 1–2 (Character Bible + locked looks,
+  Scene Library + shot-to-still linking with missing shots named); rendering
+  stays locked until all three gates pass (Gate 3 arrives in Weeks 4–6).
 - **API (FastAPI)** — projects CRUD, auth check, health route, mock Model
-  Router (image / video / voice / music / llm). In-memory store until the
-  Supabase project exists.
+  Router (image / video / voice / music / llm), writing + gates routers with
+  server-side review/gate enforcement. In-memory store until the Supabase
+  project exists.
 - **Demo seed v1** — "The Many Gitas": the finished 667-word screenplay,
   7 scenes, 64 shots (33 approved Part 1 shots + 31 planned), 11 approved
   stills, 5 hero videos, Kokoro EN/HI narration references with timings,
   3 voice-over options, licensed music with rights on file.
-- **Supabase-ready** — full §4 migration (`infra/supabase/migrations/001_init.sql`)
-  + seed script (`scripts/apply_seed_to_supabase.py`). Project creation is the
-  one browser step left — see `docs/SUPABASE-SETUP.md`.
+- **Supabase-ready — project exists** — `story-to-screen-studio`
+  (`vsagjeusteqjjdovhlji`), migration applied (`infra/supabase/migrations/001_init.sql`),
+  private `assets` bucket. The demo seed is not applied yet (browser task —
+  see `docs/SUPABASE-SETUP.md`). The web app switches to Supabase Auth +
+  REST when `NEXT_PUBLIC_SUPABASE_URL` is set (`apps/web/lib/supabase.ts`); local
+  dev without env vars stays in demo mode.
 
 ## Layout (plan §6)
 

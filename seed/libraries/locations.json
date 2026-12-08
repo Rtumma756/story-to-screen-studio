@@ -1,0 +1,136 @@
+{
+  "source": "Scene / Location Library defaults (Weeks 2-4, Gate 2). Five built-in locations plus the 11 approved demo stills. Every storyboard shot links to a scene still; a shot with no linked still blocks Gate 2. Library defaults are client-side constants for this phase — see docs/WEEKS-2-4-NOTES.md (QA #14: library assets with NULL project_id have no RLS path yet).",
+  "locations": [
+    {
+      "key": "battlefield",
+      "name": "Battlefield",
+      "description": "Open ground under a wide sky — armies, dust, banners, distant thunder. Day or dusk.",
+      "mood": "Epic, tense, fateful"
+    },
+    {
+      "key": "forest",
+      "name": "Forest",
+      "description": "Trees, clearings and quiet paths — a hermitage, a road through the woods, dappled light.",
+      "mood": "Calm, reflective, mysterious"
+    },
+    {
+      "key": "palace",
+      "name": "Palace",
+      "description": "Grand halls, pillars and golden light — courts, councils and quiet royal rooms.",
+      "mood": "Regal, warm, formal"
+    },
+    {
+      "key": "ashram",
+      "name": "Ashram",
+      "description": "A simple hermitage — thatch, clay lamps, a river nearby. Stillness and study.",
+      "mood": "Peaceful, humble, wise"
+    },
+    {
+      "key": "night-sky",
+      "name": "Night sky",
+      "description": "Stars, moonlight and deep dark — questions asked under a vast sky.",
+      "mood": "Mysterious, vast, hopeful"
+    }
+  ],
+  "stills": [
+    {
+      "id": "lib-still-s1-1",
+      "file": "s1-1.png",
+      "scene": 1,
+      "caption": "Night sky, wide",
+      "role": "Scene still",
+      "location": "night-sky",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s1-2",
+      "file": "s1-2.png",
+      "scene": 1,
+      "caption": "Golden light on the horizon",
+      "role": "Scene still",
+      "location": "night-sky",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s1-3",
+      "file": "s1-3.png",
+      "scene": 1,
+      "caption": "The Question — near-black starfield, one faint golden light",
+      "role": "Scene still — approved new, round 9",
+      "location": "night-sky",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s1-4",
+      "file": "s1-4.png",
+      "scene": 1,
+      "caption": "The Distant Battlefield — distant night battlefield, golden horizon",
+      "role": "Scene still — approved new, round 9",
+      "location": "night-sky",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s2-1",
+      "file": "s2-1.png",
+      "scene": 2,
+      "caption": "Battlefield armies",
+      "role": "Scene still",
+      "location": "battlefield",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s2-2",
+      "file": "s2-2.png",
+      "scene": 2,
+      "caption": "Krishna and Arjuna on the chariot",
+      "role": "Scene still — dialogue framing",
+      "location": "battlefield",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s2-3",
+      "file": "s2-3.png",
+      "scene": 2,
+      "caption": "The Vishwaroopa — Krishna multi-armed in golden light, Arjuna kneeling",
+      "role": "Scene still — approved, round 9",
+      "location": "battlefield",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s3-1",
+      "file": "s3-1.png",
+      "scene": 3,
+      "caption": "Palace wide, reverse angle",
+      "role": "Scene still",
+      "location": "palace",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s3-2",
+      "file": "s3-2.png",
+      "scene": 3,
+      "caption": "Krishna and Arjuna in the palace",
+      "role": "Scene still — dialogue framing",
+      "location": "palace",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s4-1",
+      "file": "s4-1.png",
+      "scene": 4,
+      "caption": "Forest hermitage clearing",
+      "role": "Scene still",
+      "location": "forest",
+      "source": "library"
+    },
+    {
+      "id": "lib-still-s4-2",
+      "file": "s4-2.png",
+      "scene": 4,
+      "caption": "Krishna and Uddhava, two-shot",
+      "role": "Scene still — dialogue framing",
+      "location": "forest",
+      "source": "library"
+    }
+  ]
+}

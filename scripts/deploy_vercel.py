@@ -20,6 +20,9 @@ If the env var is ever removed from the project, re-add it before deploying.
 Usage:
     python3 scripts/deploy_vercel.py            # upload files, print refs JSON
     python3 scripts/deploy_vercel.py --deploy   # ...then create the deployment
+    python3 scripts/deploy_vercel.py --deploy --target preview  # preview deployment (not production)
+Preview deployments write .deploy-refs-preview.json so the production
+refs file is never overwritten by a preview.
 """
 import base64
 import hashlib
@@ -37,8 +40,11 @@ FILES = [
     "package.json", "package-lock.json", "next.config.ts", "tsconfig.json",
     "app/layout.tsx", "app/globals.css", "app/page.tsx",
     "app/signin/page.tsx", "app/movies/page.tsx", "app/movies/[id]/page.tsx",
+    "app/movies/[id]/write/page.tsx", "app/movies/[id]/review/page.tsx",
+    "app/movies/[id]/gates/page.tsx",
     "app/new/page.tsx", "app/settings/page.tsx",
-    "lib/seed.ts", "lib/store.ts",
+    "lib/seed.ts", "lib/store.ts", "lib/mockgen.ts", "lib/writing.ts",
+    "lib/libraries.ts", "lib/supabase.ts",
     "public/manifest.json", "public/icon.svg", "public/sw.js",
     "public/demo/screenplay.json", "public/demo/characters.json",
     "public/demo/voice-options.json", "public/demo/music.json",
@@ -59,6 +65,8 @@ def call_tool(name, args):
 
 
 def main():
+    target = "preview" if "--target" in sys.argv and "preview" in sys.argv else "production"
+    refs_name = ".deploy-refs-preview.json" if target == "preview" else ".deploy-refs.json"
     refs = []
     for rel in FILES:
         path = os.path.join(WEB, rel)
@@ -77,7 +85,7 @@ def main():
         assert res["result"]["uploaded"] is True, res
         refs.append({"file": rel, "sha": sha1, "size": len(data)})
         print(f"uploaded {rel} ({len(data)} B, sha {sha1[:8]})")
-    out_path = os.path.join(os.path.dirname(__file__), "..", "apps", "web", ".deploy-refs.json")
+    out_path = os.path.join(os.path.dirname(__file__), "..", "apps", "web", refs_name)
     with open(out_path, "w") as f:
         json.dump(refs, f, indent=2)
     print(f"refs written to {out_path}")
@@ -85,7 +93,7 @@ def main():
     if "--deploy" in sys.argv:
         res = call_tool("create_deployment", {
             "teamId": TEAM_ID,
-            "requestBody": {"name": PROJECT, "files": refs, "target": "production"},
+            "requestBody": {"name": PROJECT, "files": refs, "target": target},
         })
         print(json.dumps(res, indent=2)[:2000])
 

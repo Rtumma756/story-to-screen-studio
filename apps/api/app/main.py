@@ -11,14 +11,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
+from .routers import gates as gates_router
 from .routers import projects as projects_router
 from .routers import router_api as router_router
+from .routers import writing as writing_router
 from .store import get_store
 
 app = FastAPI(
     title="Story-to-Screen Studio API",
-    version="0.1.0",
-    description="Production + post-production studio for animated shorts. Weeks 1-2: foundation.",
+    version="0.2.0",
+    description="Production + post-production studio for animated shorts. Weeks 2-4: writing + Gates 1-2.",
 )
 
 app.add_middleware(
@@ -36,7 +38,7 @@ def health():
     store = get_store()
     return {
         "status": "ok",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "demo_auth": settings.demo_auth,
         "supabase_configured": bool(settings.supabase_url),
         "projects": store.count_projects(),
@@ -46,3 +48,5 @@ def health():
 
 app.include_router(projects_router.router, prefix="/api/v1")
 app.include_router(router_router.router, prefix="/api/v1")
+app.include_router(writing_router.router, prefix="/api/v1")
+app.include_router(gates_router.router, prefix="/api/v1")

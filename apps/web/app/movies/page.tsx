@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ensureSeeded, getSession, signOut } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { STATUS_LABELS, mmss, stillUrl } from "@/lib/seed";
+import { getSupabaseSession, isSupabaseConfigured, listProjectsRemote } from "@/lib/supabase";
 
 const FILTERS = ["All", "Drafting", "Rendering", "Ready"] as const;
 
@@ -25,8 +26,21 @@ export default function MoviesPage() {
       return;
     }
     setSession(s);
-    ensureSeeded()
-      .then(setProjects)
+    // Supabase mode: list from the database when configured and signed in.
+    // Any failure falls back to the local demo list — the page never blanks.
+    const supabaseSession = isSupabaseConfigured() ? getSupabaseSession() : null;
+    const remote = supabaseSession
+      ? listProjectsRemote(supabaseSession).catch(() => null)
+      : Promise.resolve(null);
+    remote
+      .then((remoteProjects) => {
+        if (remoteProjects) {
+          setProjects(remoteProjects);
+          setLoading(false);
+          return;
+        }
+        return ensureSeeded().then(setProjects);
+      })
       .catch(() => setError("The demo movie could not be loaded. Check your connection and try again."))
       .finally(() => setLoading(false));
   }, [router]);

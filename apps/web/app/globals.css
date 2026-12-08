@@ -167,6 +167,12 @@ audio { width: 100%; margin: 8px 0; }
 .how .card { margin-bottom: 0; text-align: left; }
 .how .num { font-size: 28px; font-weight: 800; color: var(--accent); }
 
+/* Review + gates (Weeks 2-4) */
+.bar { height: 8px; border-radius: 4px; background: var(--surface-muted); margin: 12px 0 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.2s ease; }
+.error { color: #b3261e; font-size: 14px; font-weight: 600; margin: 12px 0; }
+@media (prefers-color-scheme: dark) { .error { color: #ff8a80; } }
+
 /* Empty + error states (P10) */
 .empty { text-align: center; padding: 40px 16px; }
 .empty h2 { margin: 0 0 8px; }

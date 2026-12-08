@@ -41,18 +41,18 @@
   },
   {
     "file": "app/movies/page.tsx",
-    "sha": "d050bb6d4464be5c0e8c2770a78b1d839fe0cdde",
-    "size": 4971
+    "sha": "8a71061f95ebede7842e7b4ffea6164f2d241bb0",
+    "size": 5167
   },
   {
     "file": "app/movies/[id]/page.tsx",
-    "sha": "298434b8db9db64ecae6fdd89984ec0ddb881a47",
-    "size": 9109
+    "sha": "e3e300757243c90541a4c261d8e3b81f8c1fb0d0",
+    "size": 10428
   },
   {
     "file": "app/new/page.tsx",
-    "sha": "751f0d2af3d2a8fe2440aced91bfe08f9fee2621",
-    "size": 9033
+    "sha": "e9af41044e8c7949bc2e8c58c843656c71f3ab27",
+    "size": 10097
   },
   {
     "file": "app/settings/page.tsx",
@@ -61,8 +61,8 @@
   },
   {
     "file": "lib/seed.ts",
-    "sha": "ebf1d27b1528b901b11e1b23a302df69ff836bab",
-    "size": 2628
+    "sha": "dc4f9fbe9ec77919bd32776decd432623eebbb97",
+    "size": 2727
   },
   {
     "file": "lib/store.ts",

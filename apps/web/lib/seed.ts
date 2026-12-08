@@ -23,6 +23,8 @@ export interface SeedScene {
   estimated_speech_s: number;
   review_state: string;
   lines: SeedLine[];
+  /** Weeks 2-4: genre pass notes added on import (never edits to the text). */
+  genre_notes?: string[];
 }
 
 export interface SeedShot {
@@ -38,6 +40,8 @@ export interface SeedShot {
   source_status: "approved" | "planned";
   source_kind?: "still" | "video";
   note?: string;
+  /** Weeks 2-4: the scene still this shot links to (Gate 2). Null blocks the gate. */
+  scene_still_id?: string | null;
 }
 
 export interface SeedScreenplay {
@@ -57,6 +61,11 @@ export interface SeedScreenplay {
   reference_render: string;
   scenes: SeedScene[];
   shots: SeedShot[];
+  /** Weeks 2-4: mock/import cast, notes, and the original pasted text. */
+  cast?: { key: string; name: string; role: string }[];
+  mock_note?: string;
+  full_text?: string;
+  genre_pass_notes?: string[];
 }
 
 export interface ProjectSummary {

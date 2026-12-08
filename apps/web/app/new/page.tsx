@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { addProject, getSession } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
+import { createProjectRemote, getSupabaseSession, isSupabaseConfigured } from "@/lib/supabase";
 
 const GENRES = ["Spiritual storytelling", "Adventure", "Comedy", "Drama", "Mythology", "Sci-fi"];
 const TONES = ["Serene", "Playful", "Dramatic", "Warm"];
@@ -128,8 +129,9 @@ export default function NewMoviePage() {
     setStep((s) => Math.min(3, s + 1));
   }
 
-  function create() {
+  async function create() {
     setBusy(true);
+    setError("");
     const p: ProjectSummary = {
       id: `proj-${Date.now().toString(36)}`,
       title: title.trim(),
@@ -144,13 +146,36 @@ export default function NewMoviePage() {
       shot_count: 0,
       created_at: new Date().toISOString(),
     };
-    addProject(p);
+    // Supabase mode: create in the database. The summary is mirrored to
+    // localStorage so the write/review/gates pages (which run on local
+    // project data in this phase) can open it; My Movies itself lists
+    // from the database. Demo mode: local only, as before.
+    const supabaseSession = isSupabaseConfigured() ? getSupabaseSession() : null;
+    let projectId = p.id;
+    if (supabaseSession) {
+      try {
+        const remote = await createProjectRemote(supabaseSession, {
+          title: p.title, mode: p.mode, genre, tone,
+          runtime_target_s: runtime, audience,
+        });
+        projectId = remote.id;
+        addProject({ ...remote, scene_count: 0, shot_count: 0 });
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "The movie could not be created. Try again.");
+        setBusy(false);
+        return;
+      }
+    } else {
+      addProject(p);
+    }
     try {
       window.localStorage.removeItem(DRAFT_KEY);
     } catch {
       // ignore
     }
-    router.push(`/movies/${p.id}`);
+    // Next step is writing: the write page offers Mode A (mock, free) or
+    // Mode B (import your own screenplay).
+    router.push(`/movies/${projectId}/write`);
   }
 
   return (
@@ -244,7 +269,7 @@ export default function NewMoviePage() {
             <div><div className="k">Cost</div><div className="v">Free — mock generation</div></div>
           </div>
           {idea ? <p>“{idea}”</p> : null}
-          <p>Screenplay writing lands in Weeks 2–4. For now the project is created as a draft you can open.</p>
+          <p>Next: write the screenplay — from your idea (mock, free) or by importing your own — then review every scene.</p>
         </div>
       )}
 
