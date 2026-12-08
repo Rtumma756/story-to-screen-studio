@@ -11,6 +11,33 @@ const GENRES = ["Spiritual storytelling", "Adventure", "Comedy", "Drama", "Mytho
 const TONES = ["Serene", "Playful", "Dramatic", "Warm"];
 const RUNTIMES = [60, 180, 300, 600];
 
+/* Save-and-resume (B5, partial): the wizard draft is saved to localStorage
+   on every change, so leaving midway and coming back resumes it. Step 2
+   still holds its 5 short fields — splitting it into more screens would
+   break the W4 3-step wizard pattern (TEMPLATES.md), and the fields are all
+   short selects with defaults. */
+const DRAFT_KEY = "s2s.new-draft.v1";
+
+interface Draft {
+  step: number;
+  mode: "A" | "B" | null;
+  title: string;
+  genre: string;
+  tone: string;
+  runtime: number;
+  audience: string;
+  idea: string;
+}
+
+function loadDraft(): Draft | null {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as Draft) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function NewMoviePage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
@@ -23,10 +50,37 @@ export default function NewMoviePage() {
   const [idea, setIdea] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resumed, setResumed] = useState(false);
 
   useEffect(() => {
     if (!getSession()) router.replace("/signin");
   }, [router]);
+
+  // Resume a saved draft, if one exists.
+  useEffect(() => {
+    const d = loadDraft();
+    if (!d) return;
+    if (d.mode) setMode(d.mode);
+    if (d.title) setTitle(d.title);
+    if (d.genre) setGenre(d.genre);
+    if (d.tone) setTone(d.tone);
+    if (d.runtime) setRuntime(d.runtime);
+    if (d.audience) setAudience(d.audience);
+    if (d.idea) setIdea(d.idea);
+    if (d.step >= 1 && d.step <= 3) setStep(d.step);
+    setResumed(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Save the draft on every change so a midway exit resumes.
+  useEffect(() => {
+    try {
+      const draft: Draft = { step, mode, title, genre, tone, runtime, audience, idea };
+      window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      // Draft saving is best-effort; the wizard still works without it.
+    }
+  }, [step, mode, title, genre, tone, runtime, audience, idea]);
 
   function next() {
     setError("");
@@ -58,6 +112,11 @@ export default function NewMoviePage() {
       created_at: new Date().toISOString(),
     };
     addProject(p);
+    try {
+      window.localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // ignore
+    }
     router.push(`/movies/${p.id}`);
   }
 
@@ -73,6 +132,16 @@ export default function NewMoviePage() {
         Step <b>{step} of 3</b> —{" "}
         {step === 1 ? "How do you want to start?" : step === 2 ? "Tell us about the story" : "Check it, then create it"}
       </p>
+      {resumed ? (
+        <p className="notice" style={{ marginBottom: 16 }}>
+          <b>Draft resumed.</b> Your answers from last time were saved on this
+          device — pick up where you left off.
+        </p>
+      ) : (
+        <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 16px" }}>
+          Your answers save on this device as you go — you can leave and come back to finish.
+        </p>
+      )}
 
       {step === 1 && (
         <>
@@ -161,7 +230,18 @@ export default function NewMoviePage() {
         )}
       </div>
       <p style={{ textAlign: "center", marginTop: 12 }}>
-        <a href="/movies">Cancel — back to My Movies</a>
+        <a
+          href="/movies"
+          onClick={() => {
+            try {
+              window.localStorage.removeItem(DRAFT_KEY);
+            } catch {
+              // ignore
+            }
+          }}
+        >
+          Cancel — back to My Movies
+        </a>
       </p>
     </main>
   );

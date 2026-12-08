@@ -65,19 +65,17 @@ export default function SignInPage() {
         <button className="btn" type="submit" disabled={busy}>
           {busy ? "Signing in…" : "Sign in"}
         </button>
-        <p style={{ textAlign: "center", margin: "12px 0 0" }}>
-          <a href="/signin">Forgot password?</a>
-        </p>
       </form>
 
       <div className="notice">
         <b>Demo sign-in (Weeks 1–2).</b>
         Any email works — your session stays on this device only. Real sign-in
         arrives with Supabase Auth once the project is created; nothing you type
-        here leaves this device.
+        here leaves this device. There is no password to reset and no account
+        to create yet — just sign in above with any email.
       </div>
       <p style={{ textAlign: "center" }}>
-        New here? <a href="/signin">Create an account</a> — same demo sign-in, no email sent.
+        New here? No account needed — demo sign-in works with any email.
       </p>
     </main>
   );

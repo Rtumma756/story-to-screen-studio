@@ -287,5 +287,8 @@ create policy memory_owner on public.memory_entries for all using (user_id = aut
 -- Buckets are created in the Dashboard (Storage > New bucket) or via the
 -- seed script; the bucket list is documented in docs/SUPABASE-SETUP.md:
 --   assets (private) — stills, video, voice, music, exports
--- Policies for the assets bucket are applied by scripts/apply_supabase.py
--- once the project exists (storage.objects policies reference the bucket id).
+-- Policies for the assets bucket are applied in the Supabase Dashboard
+-- (Storage > Policies) when the bucket is created — see
+-- docs/SUPABASE-SETUP.md step 5. No script applies them yet:
+-- scripts/apply_seed_to_supabase.py only seeds rows and reminds you to
+-- upload the binary assets into the bucket.

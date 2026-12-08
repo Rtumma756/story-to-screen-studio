@@ -18,8 +18,10 @@ the seed script below apply in minutes once the project exists.
 4. **SQL Editor > New query** — paste `infra/supabase/migrations/001_init.sql`
    from the repo and Run. Expect: 14 tables, RLS enabled, 1 ivfflat index.
 5. **Storage > New bucket** — `assets` (private). This holds stills, video,
-   voice, music, exports. Storage policies for the bucket are applied by the
-   seed script's follow-up step (see below).
+   voice, music, exports. Storage policies for the bucket are a manual
+   Dashboard step (**Storage > Policies**) when the bucket is created — no
+   script applies them yet. `scripts/apply_seed_to_supabase.py` only seeds
+   database rows and reminds you to upload the binaries (step 7).
 6. **Settings > API** — copy the Project URL, anon key, and service-role key
    into the API env (`apps/api/.env`, never committed) and the web app env
    (Vercel project settings: `NEXT_PUBLIC_SUPABASE_URL`,

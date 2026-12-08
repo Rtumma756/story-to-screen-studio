@@ -10,6 +10,13 @@ Heavy demo media (stills/audio, ~35 MB) is NOT uploaded: the app serves it
 from the public repo via NEXT_PUBLIC_MEDIA_BASE (raw.githubusercontent.com)
 until Supabase Storage is wired. See docs/SUPABASE-SETUP.md.
 
+NEXT_PUBLIC_MEDIA_BASE lives on the Vercel PROJECT (production + preview),
+set once with the `create_project_env` tool — it is NOT passed per
+deployment here, and a deploy without it makes every still/audio URL 404
+(QA B1, Dec 8 2026). Value:
+    https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public
+If the env var is ever removed from the project, re-add it before deploying.
+
 Usage:
     python3 scripts/deploy_vercel.py            # upload files, print refs JSON
     python3 scripts/deploy_vercel.py --deploy   # ...then create the deployment

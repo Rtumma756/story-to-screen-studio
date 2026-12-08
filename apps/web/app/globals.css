@@ -113,7 +113,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: 0 0 auto; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  flex: 0 0 auto; min-height: 44px; padding: 8px 16px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--surface); font-weight: 600; font-size: 14px; color: var(--text);
 }
 .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
