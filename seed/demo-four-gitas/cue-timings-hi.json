@@ -1,0 +1,570 @@
+{
+ "version": "hi-v4",
+ "timeline": "narration timeline (0.4s block gaps, 0.5s scene gaps)",
+ "blocks": {
+  "s1-narrator-0": {
+   "offset": 0.0,
+   "dur": 23.829
+  },
+  "s2-arjuna-1": {
+   "offset": 24.329,
+   "dur": 7.36
+  },
+  "s2-krishna-2": {
+   "offset": 32.089,
+   "dur": 10.005
+  },
+  "s2-narrator-3": {
+   "offset": 42.495,
+   "dur": 10.837
+  },
+  "s3-arjuna-4": {
+   "offset": 53.832,
+   "dur": 10.56
+  },
+  "s3-krishna-5": {
+   "offset": 64.792,
+   "dur": 14.08
+  },
+  "s3-narrator-6": {
+   "offset": 79.272,
+   "dur": 13.568
+  },
+  "s4-uddhava-7": {
+   "offset": 93.34,
+   "dur": 13.141
+  },
+  "s4-krishna-8": {
+   "offset": 106.881,
+   "dur": 11.627
+  },
+  "s4-narrator-9": {
+   "offset": 118.908,
+   "dur": 19.243
+  }
+ },
+ "scene_narr": {
+  "s1": {
+   "start": 0.0,
+   "dur": 23.829
+  },
+  "s2": {
+   "start": 24.329,
+   "dur": 29.003
+  },
+  "s3": {
+   "start": 53.832,
+   "dur": 39.008
+  },
+  "s4": {
+   "start": 93.34,
+   "dur": 44.811
+  }
+ },
+ "cues": [
+  {
+   "cue": 1,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "भगवद् गीता कितनी हैं?",
+   "start": 0.0,
+   "end": 1.4,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 0.0,
+   "srt_end": 1.5
+  },
+  {
+   "cue": 2,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "एक?",
+   "start": 1.4,
+   "end": 2.04,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 1.54,
+   "srt_end": 2.14
+  },
+  {
+   "cue": 3,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "हममें से अधिकांश बिना सोचे-समझे उत्तर दे देंगे।",
+   "start": 2.04,
+   "end": 5.44,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 2.18,
+   "srt_end": 5.54
+  },
+  {
+   "cue": 4,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "भगवद् गीता।",
+   "start": 5.44,
+   "end": 6.24,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 5.58,
+   "srt_end": 6.34
+  },
+  {
+   "cue": 5,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "श्रीकृष्ण द्वारा अर्जुन को",
+   "start": 6.24,
+   "end": 8.84,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 6.38,
+   "srt_end": 8.94
+  },
+  {
+   "cue": 6,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "कुरुक्षेत्र के युद्धक्षेत्र में सुनाया गया दिव्य रहस्योद्घाटन।",
+   "start": 8.84,
+   "end": 11.5,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 8.98,
+   "srt_end": 11.6
+  },
+  {
+   "cue": 7,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "लेकिन अगर मैं आपसे कहूँ…",
+   "start": 11.5,
+   "end": 13.2,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 11.64,
+   "srt_end": 13.3
+  },
+  {
+   "cue": 8,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "कि कृष्ण ने गीता का ज्ञान केवल एक बार नहीं सुनाया था?",
+   "start": 13.2,
+   "end": 16.32,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 13.34,
+   "srt_end": 16.42
+  },
+  {
+   "cue": 9,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "क्या वही दिव्य ज्ञान किसी और क्षण में,",
+   "start": 16.32,
+   "end": 18.88,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 16.46,
+   "srt_end": 18.98
+  },
+  {
+   "cue": 10,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "किसी और साधक को, बिल्कुल अलग परिस्थितियों में भी सुनाया गया था?",
+   "start": 18.88,
+   "end": 23.74,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 19.02,
+   "srt_end": 24.08
+  },
+  {
+   "cue": 11,
+   "scene": "s2",
+   "block": "s2-arjuna-1",
+   "text": "कृष्ण… मैं अपने ही लोगों से कैसे लड़ूँ?",
+   "start": 24.329,
+   "end": 26.849,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 24.299,
+   "srt_end": 26.949
+  },
+  {
+   "cue": 12,
+   "scene": "s2",
+   "block": "s2-arjuna-1",
+   "text": "विजय का अर्थ क्या है, जब मेरे प्रिय सब दूसरी ओर खड़े हैं?",
+   "start": 26.849,
+   "end": 31.529,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 26.989,
+   "srt_end": 31.869
+  },
+  {
+   "cue": 13,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "अर्जुन, तुम केवल वही देखते हो जो तुम्हारे सामने है —",
+   "start": 32.089,
+   "end": 35.769,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 32.059,
+   "srt_end": 35.869
+  },
+  {
+   "cue": 14,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "शरीर, संबंध, खोने का भय।",
+   "start": 35.769,
+   "end": 38.909,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 35.909,
+   "srt_end": 39.009
+  },
+  {
+   "cue": 15,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "लेकिन एक सत्य है जो आँखों से परे है।",
+   "start": 38.909,
+   "end": 41.909,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 39.049,
+   "srt_end": 42.249
+  },
+  {
+   "cue": 16,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "और इस प्रकार, युद्धभूमि में, कृष्ण ने कर्तव्य,",
+   "start": 42.495,
+   "end": 45.875,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 42.465,
+   "srt_end": 46.145
+  },
+  {
+   "cue": 17,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "अमर आत्मा और निष्काम कर्म का ज्ञान दिया।",
+   "start": 46.215,
+   "end": 49.175,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 46.185,
+   "srt_end": 49.515
+  },
+  {
+   "cue": 18,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "दुनिया इसे भगवद् गीता के नाम से याद रखती है।",
+   "start": 49.595,
+   "end": 53.195,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 49.565,
+   "srt_end": 53.535
+  },
+  {
+   "cue": 19,
+   "scene": "s3",
+   "block": "s3-arjuna-4",
+   "text": "कृष्ण… क्या तुम्हें याद है जो तुमने मुझे युद्धभूमि में सिखाया था?",
+   "start": 53.832,
+   "end": 58.672,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 53.802,
+   "srt_end": 58.772
+  },
+  {
+   "cue": 20,
+   "scene": "s3",
+   "block": "s3-arjuna-4",
+   "text": "वे दिव्य शब्द… मैं बहुत कुछ भूल गया हूँ। क्या तुम मुझे फिर से सिखाओगे?",
+   "start": 58.672,
+   "end": 64.132,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 58.812,
+   "srt_end": 64.472
+  },
+  {
+   "cue": 21,
+   "scene": "s3",
+   "block": "s3-krishna-5",
+   "text": "अर्जुन, जो मैंने तब तुम्हें बताया था, वह दिव्य अनुभूति से आया था।",
+   "start": 64.792,
+   "end": 70.312,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 64.762,
+   "srt_end": 70.412
+  },
+  {
+   "cue": 22,
+   "scene": "s3",
+   "block": "s3-krishna-5",
+   "text": "मैं उसे दोबारा वैसे ही नहीं दोहरा सकता। लेकिन मैं अन्य कथाओं के माध्यम से प्राचीन ज्ञान साझा करूँगा।",
+   "start": 70.312,
+   "end": 78.752,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 70.452,
+   "srt_end": 79.092
+  },
+  {
+   "cue": 23,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "और यह वार्तालाप अनुगीता के नाम से जाना गया।",
+   "start": 79.272,
+   "end": 82.992,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 79.242,
+   "srt_end": 83.092
+  },
+  {
+   "cue": 24,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "गीता के बाद की गीता।",
+   "start": 82.992,
+   "end": 84.632,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 83.132,
+   "srt_end": 84.732
+  },
+  {
+   "cue": 25,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "यह याद दिलाता है कि सर्वोच्च ज्ञान भी भुलाया जा सकता है —",
+   "start": 84.632,
+   "end": 89.552,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 84.772,
+   "srt_end": 89.652
+  },
+  {
+   "cue": 26,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "और समझ की यात्रा जारी रहनी चाहिए।",
+   "start": 89.552,
+   "end": 92.772,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 89.692,
+   "srt_end": 93.112
+  },
+  {
+   "cue": 27,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "मेरे प्रभु, आपके बिना मैं कैसे जियूँगा?",
+   "start": 93.34,
+   "end": 96.3,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 93.31,
+   "srt_end": 96.4
+  },
+  {
+   "cue": 28,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "जब आप यहाँ नहीं होंगे तो मुझे शांति कैसे मिलेगी?",
+   "start": 96.3,
+   "end": 100.2,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 96.44,
+   "srt_end": 100.43
+  },
+  {
+   "cue": 29,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "मुझे सत्य देखना सिखाइए, तब भी जब मेरे आस-पास की दुनिया बदल जाए।",
+   "start": 100.46,
+   "end": 106.42,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 100.47,
+   "srt_end": 106.76
+  },
+  {
+   "cue": 30,
+   "scene": "s4",
+   "block": "s4-krishna-8",
+   "text": "संसार बदलेगा। संबंध, परिस्थितियाँ — सब बदल जाएँगे।",
+   "start": 106.881,
+   "end": 111.461,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 106.851,
+   "srt_end": 111.561
+  },
+  {
+   "cue": 31,
+   "scene": "s4",
+   "block": "s4-krishna-8",
+   "text": "लेकिन जो आत्मा के सच्चे स्वरूप को जानता है, वह परिवर्तन से विचलित नहीं होता।",
+   "start": 111.461,
+   "end": 118.381,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 111.601,
+   "srt_end": 118.721
+  },
+  {
+   "cue": 32,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "लेकिन एक और वार्तालाप है —",
+   "start": 118.908,
+   "end": 120.988,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 118.878,
+   "srt_end": 121.088
+  },
+  {
+   "cue": 33,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "और इस बार साधक अर्जुन नहीं है।",
+   "start": 120.988,
+   "end": 123.768,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 121.128,
+   "srt_end": 123.868
+  },
+  {
+   "cue": 34,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "यह उद्धव हैं, उनके प्रिय साथी।",
+   "start": 123.768,
+   "end": 125.938,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 123.908,
+   "srt_end": 126.153
+  },
+  {
+   "cue": 35,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "कृष्ण संसार से प्रस्थान की तैयारी कर रहे हैं।",
+   "start": 126.168,
+   "end": 129.188,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 126.193,
+   "srt_end": 129.288
+  },
+  {
+   "cue": 36,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "श्रीमद् भागवतम् इन उपदेशों को उद्धव गीता के रूप में सहेजता है।",
+   "start": 129.188,
+   "end": 134.628,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 129.328,
+   "srt_end": 134.728
+  },
+  {
+   "cue": 37,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "एक ऐसे व्यक्ति की कथा जिसने सब कुछ खो दिया।",
+   "start": 134.628,
+   "end": 138.008,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 134.768,
+   "srt_end": 138.348
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "stills": [
+    {
+      "file": "s1-1.png",
+      "scene": 1,
+      "caption": "Night sky, wide",
+      "role": "Scene still"
+    },
+    {
+      "file": "s1-2.png",
+      "scene": 1,
+      "caption": "Golden light on the horizon",
+      "role": "Scene still"
+    },
+    {
+      "file": "s1-3.png",
+      "scene": 1,
+      "caption": "The Question — near-black starfield, one faint golden light",
+      "role": "Scene still — approved new, round 9"
+    },
+    {
+      "file": "s1-4.png",
+      "scene": 1,
+      "caption": "The Distant Battlefield — distant night battlefield, golden horizon",
+      "role": "Scene still — approved new, round 9"
+    },
+    {
+      "file": "s2-1.png",
+      "scene": 2,
+      "caption": "Battlefield armies",
+      "role": "Scene still"
+    },
+    {
+      "file": "s2-2.png",
+      "scene": 2,
+      "caption": "Krishna and Arjuna on the chariot",
+      "role": "Scene still — dialogue framing"
+    },
+    {
+      "file": "s2-3.png",
+      "scene": 2,
+      "caption": "The Vishwaroopa — Krishna multi-armed in golden light, Arjuna kneeling",
+      "role": "Scene still — approved, round 9"
+    },
+    {
+      "file": "s3-1.png",
+      "scene": 3,
+      "caption": "Palace wide, reverse angle",
+      "role": "Scene still"
+    },
+    {
+      "file": "s3-2.png",
+      "scene": 3,
+      "caption": "Krishna and Arjuna in the palace",
+      "role": "Scene still — dialogue framing"
+    },
+    {
+      "file": "s4-1.png",
+      "scene": 4,
+      "caption": "Forest hermitage clearing",
+      "role": "Scene still"
+    },
+    {
+      "file": "s4-2.png",
+      "scene": 4,
+      "caption": "Krishna and Uddhava, two-shot",
+      "role": "Scene still — dialogue framing"
+    }
+  ],
+  "hero_videos": [
+    {
+      "file": "hero-1-opening.mp4",
+      "scene": 1,
+      "caption": "Opening — starfield push",
+      "role": "Hero video"
+    },
+    {
+      "file": "hero-2-battlefield.mp4",
+      "scene": 2,
+      "caption": "Battlefield — armies marching",
+      "role": "Hero video — removed from Part 1 round 8 (replaced by test clip); kept as reference"
+    },
+    {
+      "file": "hero-3-chariot.mp4",
+      "scene": 2,
+      "caption": "Chariot two-shot",
+      "role": "Hero video — replaced in Part 1 round 9 by the Vishwaroopa still; kept as reference"
+    },
+    {
+      "file": "hero-4-palace.mp4",
+      "scene": 3,
+      "caption": "Palace interior, moving",
+      "role": "Hero video"
+    },
+    {
+      "file": "hero-5-hermitage.mp4",
+      "scene": 4,
+      "caption": "Forest hermitage",
+      "role": "Hero video"
+    }
+  ],
+  "note": "11 approved stills + 5 hero videos. hero-2 and hero-3 were removed from the Part 1 cut by user direction but are kept as reference assets."
+}

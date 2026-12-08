@@ -1,0 +1,10 @@
+# Story-to-Screen Studio — local containers (Weeks 6-8 workers land here).
+# API runs in demo mode until Supabase env is set; see apps/api/.env.example.
+services:
+  api:
+    build: ../../apps/api
+    ports:
+      - "8000:8000"
+    environment:
+      DEMO_AUTH: "true"
+      CORS_ORIGINS: "http://localhost:3000"

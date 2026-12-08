@@ -1,0 +1,218 @@
+"use client";
+
+/* P6 detail (TEMPLATES.md): hero visual, title + status, labelled key strip,
+   short plain-language reason, accordions for the rest, sticky thumb-reach CTA. */
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { getSession, loadDemoDetail, loadJson, readProjects } from "@/lib/store";
+import type { ProjectSummary, SeedScreenplay, SeedShot } from "@/lib/seed";
+import { STATUS_LABELS, audioUrl, mmss, stillUrl } from "@/lib/seed";
+
+interface VoiceOption {
+  key: string;
+  name: string;
+  style: string;
+  status: string;
+  audio: string;
+  cast: Record<string, { voice: string; speed: number }>;
+  narration_en_s: Record<string, number>;
+  narration_hi_s: Record<string, number>;
+}
+
+interface StillsFile {
+  stills: { file: string; scene: number; caption: string; role: string }[];
+  hero_videos: { file: string; scene: number; caption: string; role: string }[];
+}
+
+export default function ProjectDetailPage() {
+  const params = useParams();
+  const router = useRouter();
+  const id = String(params.id);
+  const [project, setProject] = useState<ProjectSummary | null>(null);
+  const [screenplay, setScreenplay] = useState<SeedScreenplay | null>(null);
+  const [voices, setVoices] = useState<VoiceOption[]>([]);
+  const [stills, setStills] = useState<StillsFile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!getSession()) {
+      router.replace("/signin");
+      return;
+    }
+    const found = readProjects().find((p) => p.id === id);
+    if (!found) {
+      setError("That movie was not found.");
+      setLoading(false);
+      return;
+    }
+    setProject(found);
+    if (found.id === "demo-four-gitas") {
+      Promise.all([
+        loadDemoDetail(),
+        loadJson<{ options: VoiceOption[] }>("voice-options.json"),
+        loadJson<StillsFile>("stills.json"),
+      ])
+        .then(([sp, v, s]) => {
+          setScreenplay(sp);
+          setVoices(v.options);
+          setStills(s);
+        })
+        .catch(() => setError("The demo movie could not be loaded. Check your connection and try again."))
+        .finally(() => setLoading(false));
+    } else {
+      setLoading(false);
+    }
+  }, [id, router]);
+
+  if (loading) {
+    return <main className="page"><div className="card"><p>Opening the movie…</p></div></main>;
+  }
+  if (error || !project) {
+    return (
+      <main className="page">
+        <div className="empty">
+          <h2>Could not open this movie</h2>
+          <p>{error || "Something went wrong."}</p>
+          <Link className="btn" href="/movies">Back to My Movies</Link>
+        </div>
+      </main>
+    );
+  }
+
+  const isDemo = project.id === "demo-four-gitas";
+  const shotsByScene = new Map<number, SeedShot[]>();
+  if (screenplay) {
+    for (const sh of screenplay.shots) {
+      const list = shotsByScene.get(sh.scene) ?? [];
+      list.push(sh);
+      shotsByScene.set(sh.scene, list);
+    }
+  }
+
+  return (
+    <main className="page">
+      {isDemo ? (
+        <img className="hero" src={stillUrl("s1-3.png")} alt="The Many Gitas — a starfield with one faint golden light" />
+      ) : null}
+      <div className="row between">
+        <h1 style={{ margin: 0, fontSize: 26 }}>{project.title}</h1>
+        <span className={`pill ${project.status}`}>{STATUS_LABELS[project.status]}</span>
+      </div>
+      <p style={{ color: "var(--muted)" }}>
+        {project.genre || "No genre yet"} · {project.tone || "No feeling set"} · {mmss(project.runtime_target_s)} target
+      </p>
+
+      <div className="kv">
+        <div><div className="k">Scenes</div><div className="v">{project.scene_count || "—"}</div></div>
+        <div><div className="k">Shots</div><div className="v">{project.shot_count || "—"}</div></div>
+        <div><div className="k">Words</div><div className="v">{project.word_count ?? "—"}</div></div>
+        <div><div className="k">Cost so far</div><div className="v">$0 — free tier</div></div>
+      </div>
+
+      {!isDemo ? (
+        <div className="empty">
+          <h2>No screenplay yet</h2>
+          <p>
+            Screenplay writing (Mode A mock generation and Mode B import) lands in
+            Weeks 2–4. For now this draft is waiting for its story.
+          </p>
+          <Link className="btn" href="/movies">Back to My Movies</Link>
+        </div>
+      ) : screenplay ? (
+        <>
+          <div className="notice">
+            <b>Demo movie — The Many Gitas.</b>
+            {screenplay.source} Reference render: {screenplay.reference_render}
+          </div>
+
+          <h2>Screenplay — {screenplay.screenplay_word_count} words, {mmss(screenplay.runtime_target_s)}</h2>
+          {screenplay.scenes.map((scene) => (
+            <details className="scene" key={scene.order} open={scene.order === 1}>
+              <summary>
+                Scene {scene.order} — {scene.title} · {mmss(scene.duration_s)}
+              </summary>
+              <p style={{ color: "var(--muted)" }}>{scene.location} · {scene.emotion}</p>
+              <p>{scene.visual}</p>
+              {scene.lines.map((ln, i) => (
+                <div className="line" key={i}>
+                  <div className="who">{ln.speaker}</div>
+                  <div>{ln.text}</div>
+                </div>
+              ))}
+              {scene.on_screen ? <p><b>On screen:</b> {scene.on_screen}</p> : null}
+              <p style={{ color: "var(--muted)", fontSize: 14 }}>
+                {(shotsByScene.get(scene.order) ?? []).length} shots ·{" "}
+                {(shotsByScene.get(scene.order) ?? []).every((s) => s.source_status === "approved")
+                  ? "stills approved"
+                  : "stills planned — to be generated in Weeks 2–4"}
+              </p>
+            </details>
+          ))}
+
+          <h2>Scene stills — 11 approved</h2>
+          <div className="stills">
+            {(stills?.stills ?? []).map((s) => (
+              <figure key={s.file}>
+                <img src={stillUrl(s.file)} alt={s.caption} loading="lazy" />
+                <figcaption>Scene {s.scene} — {s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <h2>Voices — 3 options</h2>
+          {voices.map((v) => (
+            <div className="card" key={v.key}>
+              <h3 style={{ margin: "0 0 4px" }}>{v.name}</h3>
+              <p>{v.style}</p>
+              <p style={{ fontSize: 14 }}>
+                Narrator: {v.cast.narrator?.voice} · Krishna: {v.cast.krishna?.voice} · Arjuna: {v.cast.arjuna?.voice}
+              </p>
+              <span className="pill">{v.status === "reference" ? "Reference — real audio" : "Mock option"}</span>
+            </div>
+          ))}
+          {voices[0]?.status === "reference" ? (
+            <div className="card">
+              <h3 style={{ margin: "0 0 4px" }}>Listen — English narration (Kokoro, real audio)</h3>
+              <p>Scene 1 · {mmss(29.08)} · am_michael</p>
+              <audio controls preload="none" src={audioUrl("narration-en-s1.mp3")} />
+              <p>Scene 2 · {mmss(30.48)} · am_michael</p>
+              <audio controls preload="none" src={audioUrl("narration-en-s2.mp3")} />
+              <h3 style={{ margin: "16px 0 4px" }}>Listen — Hindi narration (Kokoro, real audio)</h3>
+              <p>Scene 1 · {mmss(24.6)} · hm_psi</p>
+              <audio controls preload="none" src={audioUrl("narration-hi-s1.mp3")} />
+            </div>
+          ) : null}
+
+          <h2>Music — licensed, rights on file</h2>
+          <div className="card">
+            <h3 style={{ margin: "0 0 4px" }}>Krishna Flute — echoes_of_lumen</h3>
+            <p>Pixabay Content License — verified Dec 7, 2026. Opens the film (Scenes 1–3) and returns for Scene 7.</p>
+            <audio controls preload="none" src={audioUrl("track-scene-start-swear-on-thunder.mp3")} />
+            <h3 style={{ margin: "16px 0 4px" }}>Inspiring Krishna Light — Krasnoshchok</h3>
+            <p>Pixabay Content License — verified Dec 7, 2026. Carries the rising arc (Scenes 4–5).</p>
+            <audio controls preload="none" src={audioUrl("track-buildup-inspiring-krishna-light.mp3")} />
+          </div>
+
+          <h2>Hero videos — in the seed</h2>
+          <p style={{ color: "var(--muted)" }}>
+            5 hero videos (opening, battlefield, chariot, palace, hermitage) live in the
+            seed at <code>seed/demo-four-gitas/assets/</code>. They move to Supabase
+            Storage once the project exists — they are too large to stream from this
+            free-tier preview.
+          </p>
+        </>
+      ) : null}
+
+      <div className="btnrow" style={{ position: "sticky", bottom: 72 }}>
+        <Link className="btn" href="/movies">Back to My Movies</Link>
+      </div>
+      <nav className="bottomnav" aria-label="Main">
+        <Link href="/movies" className="active">My Movies</Link>
+        <Link href="/new">New Movie</Link>
+        <Link href="/settings">Settings</Link>
+      </nav>
+    </main>
+  );
+}

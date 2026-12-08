@@ -1,0 +1,1222 @@
+{
+  "id": "demo-four-gitas",
+  "title": "The Many Gitas",
+  "subtitle": "One Krishna. Different moments. One eternal truth.",
+  "mode": "B",
+  "genre": "Spiritual storytelling / philosophical drama",
+  "tone": "Serene, contemplative",
+  "runtime_target_s": 300,
+  "audience": "General",
+  "status": "drafting",
+  "tier": "free",
+  "cost_cap_usd": 0,
+  "source": "Mode B import — screenplay supplied by the user Dec 6, 2026; tightened 5:00 shooting script approved Dec 6, 23:17 EST (667 words, verified by script).",
+  "screenplay_word_count": 667,
+  "reference_render": "assembly/part1-final-en-golden.mp4 (EN) and part1-final-hi-v3-golden.mp4 (HI) — QA SHIP; the Studio's first assembly is compared against these known-good cuts.",
+  "scenes": [
+    {
+      "order": 1,
+      "title": "The Question Nobody Asks",
+      "start_s": 0,
+      "end_s": 38,
+      "duration_s": 38,
+      "location": "Night sky, then a distant battlefield silhouette",
+      "emotion": "Mystery, curiosity, anticipation",
+      "visual": "Complete darkness. Distant conch. Very slow reveal of stars; a faint golden light; camera moves slowly through the stars. Do not reveal Krishna. Camera approaches a distant battlefield silhouette.",
+      "camera": "Extremely slow push through the starfield.",
+      "music_sfx": "Distant conch, atmospheric drone.",
+      "transition": "Battlefield silhouette resolves into Scene 2.",
+      "on_screen": "ONE DIVINE VOICE. MANY CONVERSATIONS. TIMELESS WISDOM.",
+      "word_count": 70,
+      "estimated_speech_s": 30.0,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "How many Bhagavad Gitas are there?",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "One?",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Most of us would answer without a second thought.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The Bhagavad Gita. The divine revelation spoken by Sri Krishna to Arjuna, on the battlefield of Kurukshetra.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "But what if I told you…",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "That was not the only time Krishna revealed the wisdom of the Gita?",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "What if the same divine wisdom was revealed in another moment, to another seeker, under completely different circumstances?",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The First Revelation",
+      "start_s": 38,
+      "end_s": 69,
+      "duration_s": 31,
+      "location": "Kurukshetra battlefield. Day, sunlight and dust.",
+      "emotion": "Conflict, vulnerability, divine reassurance",
+      "visual": "Vast battlefield, two armies, dust in sunlight, banners. Camera travels to Krishna's chariot. Arjuna sits, head lowered. Close-ups: trembling hands, troubled eyes. Subtle light surrounds the chariot.",
+      "camera": "Wide establishing → tracking to chariot → close-ups → two-shot.",
+      "music_sfx": "Grand orchestral and Indian-inspired score, restrained during dialogue.",
+      "transition": "Battlefield dissolves into a peaceful palace.",
+      "on_screen": null,
+      "word_count": 71,
+      "estimated_speech_s": 29.06,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "arjuna",
+          "text": "Krishna… how can I fight my own people? What is the meaning of victory when everything I love stands on the other side?",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "krishna",
+          "text": "Arjuna, you see only what stands before you — bodies, relationships, the fear of loss. But there is a truth beyond what the eyes can see.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "narrator",
+          "text": "And so, on a battlefield, Krishna reveals duty, the eternal soul, and action without attachment.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The world remembers this as the Bhagavad Gita.",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "The Gita After the Gita",
+      "start_s": 69,
+      "end_s": 103,
+      "duration_s": 34,
+      "location": "A magnificent palace associated with the Pandavas. Warm golden sunlight.",
+      "emotion": "Friendship, remembrance, rediscovery",
+      "visual": "Krishna and Arjuna sit together as friends. Intimate, peaceful atmosphere. No longer a battlefield.",
+      "camera": "Slow, gentle movement; slow pull-back at the end as the palace fades into forest.",
+      "music_sfx": "Warm flute and strings. Birds and wind replace palace ambience at the transition.",
+      "transition": "Palace fades into a forest landscape.",
+      "on_screen": null,
+      "word_count": 76,
+      "estimated_speech_s": 31.2,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "arjuna",
+          "text": "Krishna… do you remember what you taught me on the battlefield? Those divine words… I have forgotten much of it. Will you teach me again?",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "krishna",
+          "text": "Arjuna, what I revealed then came from divine realization. I cannot simply reproduce it. But I shall share ancient wisdom through other stories.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "narrator",
+          "text": "And this conversation became known as the Anugita.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The Gita after the Gita.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "A reminder that even the highest wisdom can be forgotten — and the journey must continue.",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "A Different Seeker",
+      "start_s": 103,
+      "end_s": 147,
+      "duration_s": 44,
+      "location": "A peaceful forest hermitage. Gentle, reflective light.",
+      "emotion": "Devotion, impending separation, vulnerability",
+      "visual": "Krishna and Uddhava together. Krishna serene; Uddhava troubled. Uddhava approaches Krishna.",
+      "camera": "Emotional close-ups, restrained movement, atmospheric lighting.",
+      "music_sfx": "Gentle, emotional, reflective. Music gradually removed. Cut to black; brief silence.",
+      "transition": "Fade to darkness / cut to black, then Scene 5.",
+      "on_screen": null,
+      "word_count": 99,
+      "estimated_speech_s": 40.86,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "uddhava",
+          "text": "My Lord, how will I live without you? How will I find peace when you are no longer here? Teach me to see the truth, even as the world changes.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "krishna",
+          "text": "The world will change. Relationships, circumstances — all will change. But one who knows the true nature of the self need not be shaken by change.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "narrator",
+          "text": "But there is another conversation — and this time, the seeker is not Arjuna.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "It is Uddhava, his dear companion.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Krishna is preparing to depart from the world.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The Srimad Bhagavatam preserves them as the Uddhava Gita.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "A story about a man who lost everything.",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "The Man Who Lost Everything",
+      "start_s": 147,
+      "end_s": 188,
+      "duration_s": 41,
+      "location": "The Avanti Brahmin's household, then the road. Day.",
+      "emotion": "Human tragedy, loss, isolation",
+      "visual": "Wealthy household — architecture, gold, abundance. He sits alone, counting and protecting his possessions; family looks on with disappointment. Family grows distant; wealth disappears; house empties. Camera follows him as he leaves. He walks alone as a wandering mendicant; people mock him, turn him away, insult him. Realistic, not overdramatized.",
+      "camera": "Slow movement through the house; follow him out; walking shots on the road.",
+      "music_sfx": "Sparse music, low ambient textures, moments of silence.",
+      "transition": "The mockery continues into Scene 6 — same road, same day.",
+      "on_screen": null,
+      "word_count": 96,
+      "estimated_speech_s": 41.14,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Once, in the land of Avanti, there lived a wealthy Brahmin.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "He had riches, property — everything the world calls valuable.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "But he had one weakness.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "He was miserly, consumed by his wealth, trusting possessions more than people.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "In time, his wealth was lost, his family turned away, his possessions disappeared.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The man who spent his life protecting his wealth was left with nothing.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "He renounced the world and became a wandering mendicant.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "But life did not become kind to him.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "People mocked him. Some insulted him.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "He did not allow the world to conquer his mind.",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "The Greatest Battle Is Within",
+      "start_s": 188,
+      "end_s": 255,
+      "duration_s": 67,
+      "location": "Beside a road. Day, moving toward peaceful light.",
+      "emotion": "Humiliation, awakening, inner strength, freedom",
+      "visual": "The Brahmin sits beside a road. A villager approaches and insults him; the sound is loud, then gradually fades. Camera moves toward the Brahmin's face. He remains still; his eyes reflect understanding, not anger. Memories: his former wealth; his empty home; his family's departure; people insulting him — images gradually fade. Close-up; camera slowly moves around him; background becomes quiet and peaceful. Darker tones give way to peaceful light.",
+      "camera": "Slow push to his face; slow orbit; memory images fading.",
+      "music_sfx": "Minimal score, subtle emotional build, silence before the key lines. Wind and environmental sound.",
+      "transition": "The peaceful light carries into the return to Krishna and Uddhava.",
+      "on_screen": null,
+      "word_count": 150,
+      "estimated_speech_s": 61.29,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "bhikshu",
+          "text": "These people are not the cause of my happiness or sorrow.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "My own mind, when attached to expectations, possessions and the opinions of others, becomes the source of my suffering.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "People may insult me. I may lose everything I once possessed.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "But why should I give them the power to take away my inner peace?",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "If I allow every insult to enter my heart, every rejection to define my worth, and every loss to destroy my peace…",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "Then I have made myself a prisoner of the world.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "But if I master my mind, the world may take my possessions…",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "bhikshu",
+          "text": "It cannot take away my freedom.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Uddhava listens as Krishna tells him this story.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "But how could a person endure such humiliation — and what had he discovered?",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "And this is the extraordinary teaching of the Bhikshu Gita.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "The world brings circumstances, pain, loss. But whether we stay trapped is decided within.",
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "One Eternal Truth",
+      "start_s": 255,
+      "end_s": 300,
+      "duration_s": 45,
+      "location": "Forest hermitage (return). Luminous, peaceful.",
+      "emotion": "Revelation, peace, reflection",
+      "visual": "Return to Krishna and Uddhava; camera slowly approaches. Montage: Arjuna on the battlefield; Krishna and Arjuna in the palace; Uddhava listening; the Avanti Brahmin walking peacefully along a forest path. Fade to black.",
+      "camera": "Slow approach; montage of earlier shots; fade to black.",
+      "music_sfx": "Peaceful orchestral resolution, gentle flute, final silence.",
+      "transition": "Fade to black; end titles.",
+      "on_screen": "THE MANY GITAS — Bhagavad Gita · Anugita · Uddhava Gita · Bhikshu Gita — Different conversations. Different seekers. One timeless journey towards freedom.",
+      "word_count": 105,
+      "estimated_speech_s": 43.6,
+      "review_state": "pending",
+      "lines": [
+        {
+          "speaker": "uddhava",
+          "text": "Lord, is this then the greatest lesson? That a person can remain peaceful even when the world is against him?",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "krishna",
+          "text": "Uddhava, the mind alone is the cause of bondage and liberation.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "krishna",
+          "text": "One who is controlled by the mind becomes entangled. One who understands and disciplines the mind discovers freedom.",
+          "kind": "dialogue"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Three conversations. One journey.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Perhaps the greatest Gita is not the one we simply read.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "It is the one we learn to live.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "When life takes what you love, when people hurt you, when nothing goes your way…",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Remember the Bhikshu.",
+          "kind": "narration"
+        },
+        {
+          "speaker": "narrator",
+          "text": "You cannot always control what happens outside you — but you can master what happens within.",
+          "kind": "narration"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot": "S1-01",
+      "scene": 1,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 6.0,
+      "type": "establishing",
+      "source": "s1-3.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "s1-3 'The Question' — near-black starfield, one faint golden light, slow push-in. Titles 1-2 over it."
+    },
+    {
+      "shot": "S1-02",
+      "scene": 1,
+      "number": 2,
+      "start_s": 6.0,
+      "duration_s": 3.0,
+      "type": "establishing",
+      "source": "s1-1.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "s1-1 night-sky wide, brief beat."
+    },
+    {
+      "shot": "S1-03",
+      "scene": 1,
+      "number": 3,
+      "start_s": 9.0,
+      "duration_s": 9.0,
+      "type": "establishing",
+      "source": "s1-4.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "s1-4 'The Distant Battlefield' — distant night battlefield, golden horizon, very slow push-in."
+    },
+    {
+      "shot": "S1-04",
+      "scene": 1,
+      "number": 4,
+      "start_s": 18.0,
+      "duration_s": 6.0,
+      "type": "establishing",
+      "source": "hero-1-opening.mp4",
+      "source_status": "approved",
+      "source_kind": "video",
+      "note": "Hero clip, starfield push under the 'what if' lines."
+    },
+    {
+      "shot": "S1-05",
+      "scene": 1,
+      "number": 5,
+      "start_s": 24.0,
+      "duration_s": 4.5,
+      "type": "wide",
+      "source": "s1-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "s1-2 wide, slow zoom-out / high drift."
+    },
+    {
+      "shot": "S1-06",
+      "scene": 1,
+      "number": 6,
+      "start_s": 28.5,
+      "duration_s": 4.5,
+      "type": "detail",
+      "source": "s1-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Tight crop: the golden light on the horizon."
+    },
+    {
+      "shot": "S1-07",
+      "scene": 1,
+      "number": 7,
+      "start_s": 33.0,
+      "duration_s": 3.5,
+      "type": "detail",
+      "source": "s1-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Tight crop: battlefield standards, left foreground. Music-only tail."
+    },
+    {
+      "shot": "S1-08",
+      "scene": 1,
+      "number": 8,
+      "start_s": 36.5,
+      "duration_s": 4.29,
+      "type": "reveal",
+      "source": "s1-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Progressive push-in toward the light, into the S1→S2 dissolve."
+    },
+    {
+      "shot": "S2-01",
+      "scene": 2,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 9.21,
+      "type": "establishing",
+      "source": "test-clip-s2-2-draft.mp4",
+      "source_status": "approved",
+      "source_kind": "video",
+      "note": "FLUX test clip (Krishna + Arjuna chariot), first 9.21 s. Carries Arjuna's whole opening question."
+    },
+    {
+      "shot": "S2-02",
+      "scene": 2,
+      "number": 2,
+      "start_s": 9.21,
+      "duration_s": 4.42,
+      "type": "close-up",
+      "source": "s2-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna close-up."
+    },
+    {
+      "shot": "S2-03",
+      "scene": 2,
+      "number": 3,
+      "start_s": 13.62,
+      "duration_s": 4.29,
+      "type": "dialogue",
+      "source": "s2-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Chariot two-shot."
+    },
+    {
+      "shot": "S2-04",
+      "scene": 2,
+      "number": 4,
+      "start_s": 17.92,
+      "duration_s": 5.04,
+      "type": "close-up",
+      "source": "s2-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna tighter close-up."
+    },
+    {
+      "shot": "S2-05",
+      "scene": 2,
+      "number": 5,
+      "start_s": 22.96,
+      "duration_s": 7.88,
+      "type": "reveal",
+      "source": "s2-3.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "s2-3 'The Vishwaroopa' — Krishna deep-blue, multi-armed, crowned in golden light; Arjuna kneeling in prayer."
+    },
+    {
+      "shot": "S2-06",
+      "scene": 2,
+      "number": 6,
+      "start_s": 30.83,
+      "duration_s": 3.79,
+      "type": "dialogue",
+      "source": "s2-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Two-shot push-in."
+    },
+    {
+      "shot": "S3-01",
+      "scene": 3,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 4.0,
+      "type": "dialogue",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Arjuna framing."
+    },
+    {
+      "shot": "S3-02",
+      "scene": 3,
+      "number": 2,
+      "start_s": 4.0,
+      "duration_s": 5.92,
+      "type": "dialogue",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Arjuna closer (progressive push-in)."
+    },
+    {
+      "shot": "S3-03",
+      "scene": 3,
+      "number": 3,
+      "start_s": 9.92,
+      "duration_s": 6.0,
+      "type": "statement",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna framing — philosophical statement."
+    },
+    {
+      "shot": "S3-04",
+      "scene": 3,
+      "number": 4,
+      "start_s": 15.92,
+      "duration_s": 3.08,
+      "type": "dialogue",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna closer; cut on the pause after 'reproduce it.'."
+    },
+    {
+      "shot": "S3-05",
+      "scene": 3,
+      "number": 5,
+      "start_s": 19.0,
+      "duration_s": 5.08,
+      "type": "dialogue",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Two-shot."
+    },
+    {
+      "shot": "S3-06",
+      "scene": 3,
+      "number": 6,
+      "start_s": 24.08,
+      "duration_s": 4.29,
+      "type": "reveal",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Arjuna listening reaction — the Anugita reveal."
+    },
+    {
+      "shot": "S3-07",
+      "scene": 3,
+      "number": 7,
+      "start_s": 28.38,
+      "duration_s": 3.58,
+      "type": "detail",
+      "source": "hero-4-palace.mp4",
+      "source_status": "approved",
+      "source_kind": "video",
+      "note": "Hero clip — moving palace interior (environmental detail)."
+    },
+    {
+      "shot": "S3-08",
+      "scene": 3,
+      "number": 8,
+      "start_s": 31.96,
+      "duration_s": 2.5,
+      "type": "detail",
+      "source": "s3-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Tight crop: Krishna's hand on the flute."
+    },
+    {
+      "shot": "S3-09",
+      "scene": 3,
+      "number": 9,
+      "start_s": 34.46,
+      "duration_s": 2.96,
+      "type": "wide",
+      "source": "s3-1.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Palace wide, reverse angle."
+    },
+    {
+      "shot": "S4-01",
+      "scene": 4,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 6.0,
+      "type": "establishing",
+      "source": "hero-5-hermitage.mp4",
+      "source_status": "approved",
+      "source_kind": "video",
+      "note": "Hero clip — forest hermitage video."
+    },
+    {
+      "shot": "S4-02",
+      "scene": 4,
+      "number": 2,
+      "start_s": 6.0,
+      "duration_s": 4.5,
+      "type": "close-up",
+      "source": "s4-1.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Uddhava close-up."
+    },
+    {
+      "shot": "S4-03",
+      "scene": 4,
+      "number": 3,
+      "start_s": 10.5,
+      "duration_s": 4.5,
+      "type": "wide",
+      "source": "s4-1.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Very slow lateral drift across the clearing."
+    },
+    {
+      "shot": "S4-04",
+      "scene": 4,
+      "number": 4,
+      "start_s": 15.0,
+      "duration_s": 4.0,
+      "type": "dialogue",
+      "source": "s4-1.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Medium shot, both figures."
+    },
+    {
+      "shot": "S4-05",
+      "scene": 4,
+      "number": 5,
+      "start_s": 19.0,
+      "duration_s": 6.58,
+      "type": "statement",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna close-up — philosophical statement."
+    },
+    {
+      "shot": "S4-06",
+      "scene": 4,
+      "number": 6,
+      "start_s": 25.58,
+      "duration_s": 5.29,
+      "type": "dialogue",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Two-shot."
+    },
+    {
+      "shot": "S4-07",
+      "scene": 4,
+      "number": 7,
+      "start_s": 30.88,
+      "duration_s": 3.58,
+      "type": "reveal",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Uddhava close-up — the Uddhava reveal."
+    },
+    {
+      "shot": "S4-08",
+      "scene": 4,
+      "number": 8,
+      "start_s": 34.46,
+      "duration_s": 3.5,
+      "type": "reaction",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Uddhava tightest (push-in step 2)."
+    },
+    {
+      "shot": "S4-09",
+      "scene": 4,
+      "number": 9,
+      "start_s": 37.96,
+      "duration_s": 4.0,
+      "type": "reaction",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Krishna reaction close-up."
+    },
+    {
+      "shot": "S4-10",
+      "scene": 4,
+      "number": 10,
+      "start_s": 41.96,
+      "duration_s": 3.21,
+      "type": "reveal",
+      "source": "s4-2.png",
+      "source_status": "approved",
+      "source_kind": "still",
+      "note": "Final two-shot push-in. 'To be continued...' card over the last 2.5 s."
+    },
+    {
+      "shot": "S5-01",
+      "scene": 5,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 4.7,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "Once, in the land of Avanti, there lived a wealthy Brahmin.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-02",
+      "scene": 5,
+      "number": 2,
+      "start_s": 4.7,
+      "duration_s": 3.84,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "He had riches, property — everything the world calls valuable.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-03",
+      "scene": 5,
+      "number": 3,
+      "start_s": 8.54,
+      "duration_s": 2.14,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "But he had one weakness.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-04",
+      "scene": 5,
+      "number": 4,
+      "start_s": 10.68,
+      "duration_s": 5.13,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "He was miserly, consumed by his wealth, trusting possessions more than people.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-05",
+      "scene": 5,
+      "number": 5,
+      "start_s": 15.81,
+      "duration_s": 5.55,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "In time, his wealth was lost, his family turned away, his possessions disappeared.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-06",
+      "scene": 5,
+      "number": 6,
+      "start_s": 21.36,
+      "duration_s": 5.55,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "The man who spent his life protecting his wealth was left with nothing.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-07",
+      "scene": 5,
+      "number": 7,
+      "start_s": 26.91,
+      "duration_s": 3.84,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "He renounced the world and became a wandering mendicant.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-08",
+      "scene": 5,
+      "number": 8,
+      "start_s": 30.75,
+      "duration_s": 3.42,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "But life did not become kind to him.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-09",
+      "scene": 5,
+      "number": 9,
+      "start_s": 34.17,
+      "duration_s": 2.56,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "People mocked him. Some insulted him.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S5-10",
+      "scene": 5,
+      "number": 10,
+      "start_s": 36.73,
+      "duration_s": 4.27,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "He did not allow the world to conquer his mind.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-01",
+      "scene": 6,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 4.81,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "These people are not the cause of my happiness or sorrow.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-02",
+      "scene": 6,
+      "number": 2,
+      "start_s": 4.81,
+      "duration_s": 8.31,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "My own mind, when attached to expectations, possessions and the opinions of others, becomes the source of my suffering.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-03",
+      "scene": 6,
+      "number": 3,
+      "start_s": 13.12,
+      "duration_s": 4.81,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "People may insult me. I may lose everything I once possessed.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-04",
+      "scene": 6,
+      "number": 4,
+      "start_s": 17.93,
+      "duration_s": 6.12,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "But why should I give them the power to take away my inner peace?",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-05",
+      "scene": 6,
+      "number": 5,
+      "start_s": 24.05,
+      "duration_s": 9.62,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "If I allow every insult to enter my heart, every rejection to define my worth, and every loss to destroy my peace…",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-06",
+      "scene": 6,
+      "number": 6,
+      "start_s": 33.67,
+      "duration_s": 4.37,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "Then I have made myself a prisoner of the world.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-07",
+      "scene": 6,
+      "number": 7,
+      "start_s": 38.04,
+      "duration_s": 5.25,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "But if I master my mind, the world may take my possessions…",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-08",
+      "scene": 6,
+      "number": 8,
+      "start_s": 43.29,
+      "duration_s": 2.62,
+      "type": "dialogue",
+      "speaker": "bhikshu",
+      "text": "It cannot take away my freedom.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-09",
+      "scene": 6,
+      "number": 9,
+      "start_s": 45.91,
+      "duration_s": 3.75,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "Uddhava listens as Krishna tells him this story.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-10",
+      "scene": 6,
+      "number": 10,
+      "start_s": 49.66,
+      "duration_s": 6.09,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "But how could a person endure such humiliation — and what had he discovered?",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-11",
+      "scene": 6,
+      "number": 11,
+      "start_s": 55.75,
+      "duration_s": 4.69,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "And this is the extraordinary teaching of the Bhikshu Gita.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S6-12",
+      "scene": 6,
+      "number": 12,
+      "start_s": 60.44,
+      "duration_s": 6.56,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "The world brings circumstances, pain, loss. But whether we stay trapped is decided within.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-01",
+      "scene": 7,
+      "number": 1,
+      "start_s": 0.0,
+      "duration_s": 8.07,
+      "type": "dialogue",
+      "speaker": "uddhava",
+      "text": "Lord, is this then the greatest lesson? That a person can remain peaceful even when the world is against him?",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-02",
+      "scene": 7,
+      "number": 2,
+      "start_s": 8.07,
+      "duration_s": 4.44,
+      "type": "dialogue",
+      "speaker": "krishna",
+      "text": "Uddhava, the mind alone is the cause of bondage and liberation.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-03",
+      "scene": 7,
+      "number": 3,
+      "start_s": 12.51,
+      "duration_s": 7.26,
+      "type": "dialogue",
+      "speaker": "krishna",
+      "text": "One who is controlled by the mind becomes entangled. One who understands and disciplines the mind discovers freedom.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-04",
+      "scene": 7,
+      "number": 4,
+      "start_s": 19.77,
+      "duration_s": 2.02,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "Three conversations. One journey.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-05",
+      "scene": 7,
+      "number": 5,
+      "start_s": 21.79,
+      "duration_s": 4.76,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "Perhaps the greatest Gita is not the one we simply read.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-06",
+      "scene": 7,
+      "number": 6,
+      "start_s": 26.55,
+      "duration_s": 3.46,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "It is the one we learn to live.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-07",
+      "scene": 7,
+      "number": 7,
+      "start_s": 30.01,
+      "duration_s": 6.49,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "When life takes what you love, when people hurt you, when nothing goes your way…",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-08",
+      "scene": 7,
+      "number": 8,
+      "start_s": 36.5,
+      "duration_s": 2.02,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "Remember the Bhikshu.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    },
+    {
+      "shot": "S7-09",
+      "scene": 7,
+      "number": 9,
+      "start_s": 38.52,
+      "duration_s": 6.48,
+      "type": "narration",
+      "speaker": "narrator",
+      "text": "You cannot always control what happens outside you — but you can master what happens within.",
+      "source": null,
+      "source_status": "planned",
+      "note": "Derived from the screenplay line; still to be generated in Weeks 2–4."
+    }
+  ]
+}

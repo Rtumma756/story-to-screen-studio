@@ -1,0 +1,549 @@
+{
+ "version": "en-v2",
+ "timeline": "narration timeline (0.4s block gaps, 0.5s scene gaps)",
+ "blocks": {
+  "s1-narrator-0": {
+   "offset": 0.0,
+   "dur": 28.053
+  },
+  "s2-arjuna-1": {
+   "offset": 28.553,
+   "dur": 6.741
+  },
+  "s2-krishna-2": {
+   "offset": 35.695,
+   "dur": 10.283
+  },
+  "s2-narrator-3": {
+   "offset": 46.377,
+   "dur": 10.304
+  },
+  "s3-arjuna-4": {
+   "offset": 57.181,
+   "dur": 7.445
+  },
+  "s3-krishna-5": {
+   "offset": 65.027,
+   "dur": 10.645
+  },
+  "s3-narrator-6": {
+   "offset": 76.072,
+   "dur": 11.947
+  },
+  "s4-uddhava-7": {
+   "offset": 88.519,
+   "dur": 8.363
+  },
+  "s4-krishna-8": {
+   "offset": 97.281,
+   "dur": 11.093
+  },
+  "s4-narrator-9": {
+   "offset": 108.775,
+   "dur": 18.368
+  }
+ },
+ "scene_narr": {
+  "s1": {
+   "start": 0.0,
+   "dur": 28.053
+  },
+  "s2": {
+   "start": 28.553,
+   "dur": 28.128
+  },
+  "s3": {
+   "start": 57.181,
+   "dur": 30.837
+  },
+  "s4": {
+   "start": 88.519,
+   "dur": 38.624
+  }
+ },
+ "cues": [
+  {
+   "cue": 1,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "How many Bhagavad Gitas are there?",
+   "start": 0.0,
+   "end": 1.74,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 0.0,
+   "srt_end": 2.08
+  },
+  {
+   "cue": 2,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "One?",
+   "start": 2.32,
+   "end": 2.54,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 2.29,
+   "srt_end": 2.88
+  },
+  {
+   "cue": 3,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "Most of us would answer without a second thought.",
+   "start": 3.16,
+   "end": 5.42,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 3.13,
+   "srt_end": 5.76
+  },
+  {
+   "cue": 4,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "The Bhagavad Gita.",
+   "start": 5.94,
+   "end": 7.02,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 5.91,
+   "srt_end": 7.36
+  },
+  {
+   "cue": 5,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "The divine revelation spoken by Sri Krishna to Arjuna,",
+   "start": 7.58,
+   "end": 11.14,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 7.55,
+   "srt_end": 11.24
+  },
+  {
+   "cue": 6,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "on the battlefield of Kurukshetra.",
+   "start": 11.14,
+   "end": 13.51,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 11.28,
+   "srt_end": 13.85
+  },
+  {
+   "cue": 7,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "But what if I told you…",
+   "start": 14.24,
+   "end": 15.62,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 14.21,
+   "srt_end": 15.72
+  },
+  {
+   "cue": 8,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "That was not the only time Krishna revealed the wisdom of the Gita?",
+   "start": 15.62,
+   "end": 19.78,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 15.76,
+   "srt_end": 20.12
+  },
+  {
+   "cue": 9,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "What if the same divine wisdom was revealed in another moment,",
+   "start": 20.44,
+   "end": 23.94,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 20.41,
+   "srt_end": 24.04
+  },
+  {
+   "cue": 10,
+   "scene": "s1",
+   "block": "s1-narrator-0",
+   "text": "to another seeker, under completely different circumstances?",
+   "start": 23.94,
+   "end": 27.46,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 24.08,
+   "srt_end": 27.8
+  },
+  {
+   "cue": 11,
+   "scene": "s2",
+   "block": "s2-arjuna-1",
+   "text": "Krishna… how can I fight my own people?",
+   "start": 28.553,
+   "end": 30.673,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 28.523,
+   "srt_end": 31.013
+  },
+  {
+   "cue": 12,
+   "scene": "s2",
+   "block": "s2-arjuna-1",
+   "text": "What is the meaning of victory when everything I love stands on the other side?",
+   "start": 31.173,
+   "end": 34.973,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 31.143,
+   "srt_end": 35.313
+  },
+  {
+   "cue": 13,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "Arjuna, you see only what stands before you —",
+   "start": 35.695,
+   "end": 38.515,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 35.665,
+   "srt_end": 38.815
+  },
+  {
+   "cue": 14,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "bodies, relationships, the fear of loss.",
+   "start": 38.915,
+   "end": 41.915,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 38.855,
+   "srt_end": 42.255
+  },
+  {
+   "cue": 15,
+   "scene": "s2",
+   "block": "s2-krishna-2",
+   "text": "But there is a truth beyond what the eyes can see.",
+   "start": 42.635,
+   "end": 45.755,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 42.605,
+   "srt_end": 46.095
+  },
+  {
+   "cue": 16,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "And so, on a battlefield, Krishna reveals duty,",
+   "start": 46.377,
+   "end": 49.657,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 46.347,
+   "srt_end": 49.997
+  },
+  {
+   "cue": 17,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "the eternal soul, and action without attachment.",
+   "start": 50.157,
+   "end": 53.037,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 50.127,
+   "srt_end": 53.377
+  },
+  {
+   "cue": 18,
+   "scene": "s2",
+   "block": "s2-narrator-3",
+   "text": "The world remembers this as the Bhagavad Gita.",
+   "start": 53.677,
+   "end": 56.197,
+   "sources": [
+    "interp",
+    "whisper"
+   ],
+   "srt_start": 53.647,
+   "srt_end": 56.537
+  },
+  {
+   "cue": 19,
+   "scene": "s3",
+   "block": "s3-arjuna-4",
+   "text": "Krishna… do you remember what you taught me on the battlefield?",
+   "start": 57.181,
+   "end": 59.721,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 57.151,
+   "srt_end": 60.061
+  },
+  {
+   "cue": 20,
+   "scene": "s3",
+   "block": "s3-arjuna-4",
+   "text": "Those divine words… I have forgotten much of it. Will you teach me again?",
+   "start": 60.461,
+   "end": 64.341,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 60.431,
+   "srt_end": 64.681
+  },
+  {
+   "cue": 21,
+   "scene": "s3",
+   "block": "s3-krishna-5",
+   "text": "Arjuna, what I revealed then came from divine realization.",
+   "start": 65.027,
+   "end": 68.927,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 64.997,
+   "srt_end": 69.267
+  },
+  {
+   "cue": 22,
+   "scene": "s3",
+   "block": "s3-krishna-5",
+   "text": "I cannot simply reproduce it. But I shall share ancient wisdom through other stories.",
+   "start": 69.707,
+   "end": 75.427,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 69.677,
+   "srt_end": 75.767
+  },
+  {
+   "cue": 23,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "And this conversation became known as the Anugita.",
+   "start": 76.072,
+   "end": 79.312,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 76.042,
+   "srt_end": 79.652
+  },
+  {
+   "cue": 24,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "The Gita after the Gita.",
+   "start": 80.032,
+   "end": 81.872,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 80.002,
+   "srt_end": 82.212
+  },
+  {
+   "cue": 25,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "A reminder that even the highest wisdom can be forgotten —",
+   "start": 82.332,
+   "end": 85.712,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 82.302,
+   "srt_end": 86.052
+  },
+  {
+   "cue": 26,
+   "scene": "s3",
+   "block": "s3-narrator-6",
+   "text": "and the journey must continue.",
+   "start": 86.272,
+   "end": 87.772,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 86.242,
+   "srt_end": 88.112
+  },
+  {
+   "cue": 27,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "My Lord, how will I live without you?",
+   "start": 88.519,
+   "end": 90.399,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 88.489,
+   "srt_end": 90.689
+  },
+  {
+   "cue": 28,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "How will I find peace when you are no longer here?",
+   "start": 90.779,
+   "end": 92.879,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 90.729,
+   "srt_end": 93.179
+  },
+  {
+   "cue": 29,
+   "scene": "s4",
+   "block": "s4-uddhava-7",
+   "text": "Teach me to see the truth, even as the world changes.",
+   "start": 93.279,
+   "end": 95.899,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 93.219,
+   "srt_end": 96.239
+  },
+  {
+   "cue": 30,
+   "scene": "s4",
+   "block": "s4-krishna-8",
+   "text": "The world will change. Relationships, circumstances — all will change.",
+   "start": 97.281,
+   "end": 102.901,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 97.251,
+   "srt_end": 103.241
+  },
+  {
+   "cue": 31,
+   "scene": "s4",
+   "block": "s4-krishna-8",
+   "text": "But one who knows the true nature of the self need not be shaken by change.",
+   "start": 103.421,
+   "end": 108.061,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 103.391,
+   "srt_end": 108.401
+  },
+  {
+   "cue": 32,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "But there is another conversation —",
+   "start": 108.775,
+   "end": 110.395,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 108.745,
+   "srt_end": 110.685
+  },
+  {
+   "cue": 33,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "and this time, the seeker is not Arjuna.",
+   "start": 110.775,
+   "end": 113.275,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 110.725,
+   "srt_end": 113.615
+  },
+  {
+   "cue": 34,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "It is Uddhava, his dear companion.",
+   "start": 113.955,
+   "end": 116.435,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 113.925,
+   "srt_end": 116.775
+  },
+  {
+   "cue": 35,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "Krishna is preparing to depart from the world.",
+   "start": 117.095,
+   "end": 119.715,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 117.065,
+   "srt_end": 120.055
+  },
+  {
+   "cue": 36,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "The Srimad Bhagavatam preserves them as the Uddhava Gita.",
+   "start": 120.235,
+   "end": 123.875,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 120.205,
+   "srt_end": 124.215
+  },
+  {
+   "cue": 37,
+   "scene": "s4",
+   "block": "s4-narrator-9",
+   "text": "A story about a man who lost everything.",
+   "start": 124.435,
+   "end": 126.935,
+   "sources": [
+    "whisper"
+   ],
+   "srt_start": 124.405,
+   "srt_end": 127.275
+  }
+ ]
+}

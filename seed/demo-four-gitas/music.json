@@ -1,0 +1,74 @@
+{
+  "tracks": [
+    {
+      "key": "krishna-flute",
+      "title": "Krishna Flute",
+      "artist": "echoes_of_lumen",
+      "alt_identification": "Shazam: 'swear on thunder' by Feycee69 (same recording, same 201.12 s duration)",
+      "source": "Pixabay",
+      "source_url": "https://pixabay.com/music/india-krishna-flute-596320/",
+      "licence": "Pixabay Content License",
+      "licence_status": "closed — verified Dec 7, 2026",
+      "duration_s": 201.12,
+      "file": "track-scene-start-swear-on-thunder.mp3",
+      "character": "Low flute/bansuri over a deep drone, steady throughout.",
+      "placement": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 0.6,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 1.0
+      },
+      "role": "Opens the film (S1–S3) and returns for S7."
+    },
+    {
+      "key": "inspiring-krishna-light",
+      "title": "Inspiring Krishna Light",
+      "artist": "Krasnoshchok (Pavlo Krasnoshchok)",
+      "alt_identification": "ISRC DGA052608270; album 'Inspiring Krishna Light – Single', released 2026-10-21",
+      "source": "Pixabay",
+      "source_url": "https://pixabay.com/music/build-up-scenes-indian-hindu-krishna-music-493534/",
+      "licence": "Pixabay Content License",
+      "licence_status": "closed — verified Dec 7, 2026",
+      "duration_s": 153.05,
+      "file": "track-buildup-inspiring-krishna-light.mp3",
+      "character": "Ambient piano + pads, two swells (quiet open → peaks ~60–80 s and ~130–140 s → release into silence).",
+      "placement": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.6,
+        "5": 1.0,
+        "6": 0.05,
+        "7": 0.0
+      },
+      "role": "Carries the rising arc (S4–S5); S6 keeps the scripted near-silence (gain 0.05)."
+    },
+    {
+      "key": "indian-meditations",
+      "title": "Indian Meditations",
+      "artist": "Ahjay Stelino",
+      "alt_identification": "Mixkit track 21",
+      "source": "Mixkit",
+      "source_url": "https://mixkit.co/free-stock-music/indian-meditations-21/",
+      "licence": "Mixkit Stock Music Free License",
+      "licence_status": "verified Dec 7, 2026",
+      "duration_s": 168.0,
+      "file": null,
+      "character": "Continuous flute melody (~1.3–2.1 kHz) over a low drone bed.",
+      "placement": {},
+      "role": "Alternate / kept aside — previous track, not in the final cut."
+    }
+  ],
+  "per_scene_reason": {
+    "1": "Low flute over a drone opens the mystery — the scene-starter carries S1–S3.",
+    "2": "Scene-starter continues under the battlefield; grand score is restrained during dialogue.",
+    "3": "Warm flute and strings for the palace friendship; scene-starter still present.",
+    "4": "Build-up enters at 0.6 as the arc rises; scene-starter crossfades down.",
+    "5": "Build-up at full gain carries the rising arc of loss.",
+    "6": "Near-silence (gain 0.05) — the scripted silence before the Bhikshu's key lines.",
+    "7": "Scene-starter returns at full gain for the peaceful resolution."
+  }
+}

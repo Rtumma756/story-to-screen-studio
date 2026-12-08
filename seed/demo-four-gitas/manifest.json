@@ -1,0 +1,34 @@
+{
+  "seed": "demo-four-gitas",
+  "version": 1,
+  "built": "2026-12-08",
+  "project": "The Many Gitas",
+  "screenplay_words": 667,
+  "scenes": 7,
+  "shots": 64,
+  "shots_by_scene": {
+    "1": 8,
+    "2": 6,
+    "3": 9,
+    "4": 10,
+    "5": 10,
+    "6": 12,
+    "7": 9
+  },
+  "stills": 11,
+  "hero_videos": 5,
+  "sources": {
+    "screenplay": "~/workspace/many-gitas/screenplay.md (FINAL SHOOTING SCRIPT — tightened 5:00)",
+    "shots_s1_s4": "~/workspace/many-gitas/shot-list-part1.md (round 9)",
+    "cast": "~/workspace/many-gitas/assets/voices/FINAL-CAST-SHEET.md (EN round 8, HI v3)",
+    "music_licence": "~/workspace/many-gitas/MUSIC-LICENSE.md (licence CLOSED Dec 7, 2026)",
+    "word_timings_en": "cue-tables-final-en-v2.json (copied as-is)",
+    "word_timings_hi": "cue-tables-final-hi-v4.json (copied as-is)",
+    "reference_renders": "assembly/part1-final-en-golden.mp4, part1-final-hi-v3-golden.mp4 (QA SHIP)"
+  },
+  "gaps": [
+    "S5–S7 shots are derived from screenplay lines (source_status planned) — no stills exist yet; stills land in Weeks 2–4.",
+    "Hero videos live in the seed as files; they move to Supabase Storage once the project exists.",
+    "HI v2/v3 narration audio (final-hi-v2/v3) is referenced by the cast sheet; seed ships v1 per-scene audio (final-hi/) as the reference."
+  ]
+}

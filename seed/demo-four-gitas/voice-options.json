@@ -1,0 +1,185 @@
+{
+  "options": [
+    {
+      "key": "calm-narrator",
+      "name": "Calm Narrator",
+      "style": "Serene, measured, contemplative — the shipped final cast.",
+      "status": "reference",
+      "audio": "real",
+      "cast": {
+        "narrator": {
+          "voice": "am_michael",
+          "speed": 0.9
+        },
+        "krishna": {
+          "voice": "bm_lewis",
+          "speed": 0.8
+        },
+        "arjuna": {
+          "voice": "am_liam",
+          "speed": 0.8
+        },
+        "uddhava": {
+          "voice": "am_echo",
+          "speed": 0.85
+        },
+        "bhikshu": {
+          "voice": "bm_george",
+          "speed": 0.85,
+          "note": "No Part 1 lines"
+        }
+      },
+      "narration_en_s": {
+        "1": 29.08,
+        "2": 30.48,
+        "3": 33.35,
+        "4": 40.35,
+        "5": 40.68,
+        "6": 79.11,
+        "7": 81.87
+      },
+      "narration_hi_s": {
+        "1": 24.6,
+        "2": 30.2,
+        "3": 40.69,
+        "4": 46.43,
+        "5": 44.43,
+        "6": 66.19,
+        "7": 47.09
+      },
+      "audio_files": {
+        "1": "assets/voices/final-en/narration-s1.mp3",
+        "2": "assets/voices/final-en/narration-s2.mp3",
+        "3": "assets/voices/final-en/narration-s3.mp3",
+        "4": "assets/voices/final-en/narration-s4.mp3"
+      },
+      "audio_files_hi": {
+        "1": "assets/voices/final-hi/narration-s1.mp3",
+        "2": "assets/voices/final-hi/narration-s2.mp3",
+        "3": "assets/voices/final-hi/narration-s3.mp3",
+        "4": "assets/voices/final-hi/narration-s4.mp3"
+      }
+    },
+    {
+      "key": "dramatic",
+      "name": "Dramatic",
+      "style": "Slower, weightier delivery; longer pauses on the revelations.",
+      "status": "mock",
+      "audio": "mock",
+      "cast": {
+        "narrator": {
+          "voice": "am_michael",
+          "speed": 0.81
+        },
+        "krishna": {
+          "voice": "bm_lewis",
+          "speed": 0.72
+        },
+        "arjuna": {
+          "voice": "am_liam",
+          "speed": 0.72
+        },
+        "uddhava": {
+          "voice": "am_echo",
+          "speed": 0.77
+        },
+        "bhikshu": {
+          "voice": "bm_george",
+          "speed": 0.77,
+          "note": "No Part 1 lines"
+        }
+      },
+      "narration_en_s": {
+        "1": 32.0,
+        "2": 33.5,
+        "3": 36.7,
+        "4": 44.4,
+        "5": 41.14,
+        "6": 61.29,
+        "7": 43.6
+      },
+      "narration_hi_s": {
+        "1": 27.1,
+        "2": 33.2,
+        "3": 44.8,
+        "4": 51.1,
+        "5": 44.43,
+        "6": 66.19,
+        "7": 47.09
+      },
+      "audio_files": {
+        "1": "assets/voices/final-en/narration-s1.mp3",
+        "2": "assets/voices/final-en/narration-s2.mp3",
+        "3": "assets/voices/final-en/narration-s3.mp3",
+        "4": "assets/voices/final-en/narration-s4.mp3"
+      },
+      "audio_files_hi": {
+        "1": "assets/voices/final-hi/narration-s1.mp3",
+        "2": "assets/voices/final-hi/narration-s2.mp3",
+        "3": "assets/voices/final-hi/narration-s3.mp3",
+        "4": "assets/voices/final-hi/narration-s4.mp3"
+      }
+    },
+    {
+      "key": "intimate",
+      "name": "Intimate",
+      "style": "Warmer, closer, a little quicker — as if told to one listener.",
+      "status": "mock",
+      "audio": "mock",
+      "cast": {
+        "narrator": {
+          "voice": "am_michael",
+          "speed": 0.97
+        },
+        "krishna": {
+          "voice": "bm_lewis",
+          "speed": 0.86
+        },
+        "arjuna": {
+          "voice": "am_liam",
+          "speed": 0.86
+        },
+        "uddhava": {
+          "voice": "am_echo",
+          "speed": 0.92
+        },
+        "bhikshu": {
+          "voice": "bm_george",
+          "speed": 0.92,
+          "note": "No Part 1 lines"
+        }
+      },
+      "narration_en_s": {
+        "1": 26.9,
+        "2": 28.2,
+        "3": 30.9,
+        "4": 37.3,
+        "5": 41.14,
+        "6": 61.29,
+        "7": 43.6
+      },
+      "narration_hi_s": {
+        "1": 22.8,
+        "2": 28.0,
+        "3": 37.7,
+        "4": 43.0,
+        "5": 44.43,
+        "6": 66.19,
+        "7": 47.09
+      },
+      "audio_files": {
+        "1": "assets/voices/final-en/narration-s1.mp3",
+        "2": "assets/voices/final-en/narration-s2.mp3",
+        "3": "assets/voices/final-en/narration-s3.mp3",
+        "4": "assets/voices/final-en/narration-s4.mp3"
+      },
+      "audio_files_hi": {
+        "1": "assets/voices/final-hi/narration-s1.mp3",
+        "2": "assets/voices/final-hi/narration-s2.mp3",
+        "3": "assets/voices/final-hi/narration-s3.mp3",
+        "4": "assets/voices/final-hi/narration-s4.mp3"
+      }
+    }
+  ],
+  "notes": "Option 1 (Calm Narrator) is the shipped Kokoro cast with real audio and measured timings. Options 2–3 are mock alternates for Gate 3 review; real audio lands when Kokoro is wired in Weeks 4–6."
+}
