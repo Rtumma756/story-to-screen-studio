@@ -6,7 +6,7 @@
 "use client";
 
 import type { ProjectSummary, SeedScreenplay } from "./seed";
-import { CHARACTER_BIBLE, type LibraryCharacter } from "./libraries";
+import { CHARACTER_BIBLE, stillById, type LibraryCharacter } from "./libraries";
 import { generateMockScreenplay, importScreenplay, reviewSummary } from "./mockgen";
 import { loadDemoDetail, loadJson } from "./store";
 
@@ -141,11 +141,17 @@ export function importForProject(project: ProjectSummary, text: string, genre: s
 export function updateCharacter(data: ProjectData, charKey: string, updates: Partial<ProjectCharacter>): ProjectData {
   const char = data.characters.find((c) => c.key === charKey);
   if (!char) throw new Error(`Character '${charKey}' is not in this project.`);
+  // Only a real change unlocks a locked look (QA B4): saving with no
+  // edits, or with the same values, keeps the lock.
+  let changed = false;
   for (const field of ["name", "look", "costume", "personality", "voice_style", "image_url"] as const) {
-    if (updates[field] !== undefined) (char as unknown as Record<string, unknown>)[field] = updates[field];
+    if (updates[field] !== undefined && char[field] !== updates[field]) {
+      (char as unknown as Record<string, unknown>)[field] = updates[field];
+      changed = true;
+    }
   }
   // Editing a locked character unlocks the look — it must be locked again.
-  if (char.locked) {
+  if (changed && char.locked) {
     char.locked = false;
     char.locked_reference = null;
   }
@@ -191,6 +197,11 @@ export function linkShotStill(data: ProjectData, shotId: string, stillId: string
   if (!sp) throw new Error("No screenplay yet — write one first.");
   const shot = sp.shots.find((s) => s.shot === shotId);
   if (!shot) throw new Error(`Shot ${shotId} was not found in this screenplay.`);
+  // The still must exist — in the library or the project's uploads (QA B6,
+  // mirroring the Python check). The gates page only offers real stills,
+  // so this is a guard, not a flow change.
+  const known = stillById(stillId) ?? data.uploads.find((u) => u.id === stillId);
+  if (!known) throw new Error(`Still '${stillId}' was not found in the library or your uploads.`);
   shot.scene_still_id = stillId;
   shot.source_status = "approved";
 }
@@ -304,6 +315,10 @@ export function approveGate(data: ProjectData, gate: 1 | 2): void {
   const status = gateStatus(data);
   if (!status.allScenesAccepted) {
     throw new Error("Every scene must be accepted before a gate can be approved. Finish the scene review first.");
+  }
+  // Gate 2 cannot be approved before Gate 1 (same rule as the API — QA B1).
+  if (gate === 2 && !status.gate1.approved) {
+    throw new Error("Gate 1 (character stills) must be approved before Gate 2.");
   }
   const check = gate === 1 ? status.gate1 : status.gate2;
   if (!check.complete) throw new Error(check.message);

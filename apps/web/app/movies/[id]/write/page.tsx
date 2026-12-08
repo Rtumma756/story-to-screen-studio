@@ -1,7 +1,10 @@
 /* Write the screenplay — Mode A (mock generation) or Mode B (import).
    W4 3-step wizard (TEMPLATES.md): one question per screen, big cards,
    a single Next button. Mock generation is canned content, $0, no real LLM;
-   import keeps the creator's structure and only adds genre notes. */
+   import keeps the creator's structure and only adds genre notes.
+   Save-and-resume (QA B7): the wizard draft is saved to localStorage on
+   every change (same pattern as the New Movie wizard), so leaving midway
+   and coming back restores the typed idea / pasted text. */
 "use client";
 
 import Link from "next/link";
@@ -15,6 +18,34 @@ import { generateForProject, importForProject, loadProjectData } from "@/lib/wri
 const GENRES = ["Spiritual storytelling", "Adventure", "Comedy", "Drama", "Mythology", "Sci-fi"];
 const TONES = ["Serene", "Playful", "Dramatic", "Warm"];
 const RUNTIMES = [60, 180, 300, 600];
+
+interface Draft {
+  step: number;
+  mode: "A" | "B";
+  idea: string;
+  text: string;
+  genre: string;
+  tone: string;
+  runtime: number;
+  audience: string;
+}
+
+const DRAFT_KEY_PREFIX = "s2s.write-draft.v1.";
+
+/* A draft only counts as a draft once the user has entered something —
+   a typed idea, pasted text, or progress past step 1. */
+function draftHasContent(d: Draft): boolean {
+  return d.idea.trim() !== "" || d.text.trim() !== "" || d.step > 1;
+}
+
+function loadDraft(id: string): Draft | null {
+  try {
+    const raw = window.localStorage.getItem(`${DRAFT_KEY_PREFIX}${id}`);
+    return raw ? (JSON.parse(raw) as Draft) : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function WritePage() {
   const params = useParams();
@@ -32,6 +63,7 @@ export default function WritePage() {
   const [audience, setAudience] = useState("General");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resumed, setResumed] = useState(false);
 
   useEffect(() => {
     if (!getSession()) {
@@ -51,7 +83,37 @@ export default function WritePage() {
     setAudience(found.audience || "General");
     const data = loadProjectData(id);
     setHasScreenplay(!!data?.screenplay);
+    // Resume a saved draft, if one exists.
+    const d = loadDraft(id);
+    if (d) {
+      if (d.mode) setMode(d.mode);
+      if (d.idea) setIdea(d.idea);
+      if (d.text) setText(d.text);
+      if (d.genre) setGenre(d.genre);
+      if (d.tone) setTone(d.tone);
+      if (d.runtime) setRuntime(d.runtime);
+      if (d.audience) setAudience(d.audience);
+      if (d.step >= 1 && d.step <= 3) setStep(d.step);
+      // Only announce a resume when the saved draft actually holds answers;
+      // an empty/default draft (e.g. from merely visiting) is not a resume.
+      if (draftHasContent(d)) setResumed(true);
+    }
   }, [id, router]);
+
+  // Save the draft on every change so a midway exit resumes — but only
+  // once the user has entered something (never persist an empty draft).
+  useEffect(() => {
+    try {
+      const draft: Draft = { step, mode, idea, text, genre, tone, runtime, audience };
+      if (draftHasContent(draft)) {
+        window.localStorage.setItem(`${DRAFT_KEY_PREFIX}${id}`, JSON.stringify(draft));
+      } else {
+        window.localStorage.removeItem(`${DRAFT_KEY_PREFIX}${id}`);
+      }
+    } catch {
+      // Draft saving is best-effort; the wizard still works without it.
+    }
+  }, [id, step, mode, idea, text, genre, tone, runtime, audience]);
 
   function onFile(file: File | undefined) {
     if (!file) return;
@@ -96,6 +158,12 @@ export default function WritePage() {
           : p,
       );
       writeProjects(all);
+      // The screenplay is written — the draft has served its purpose.
+      try {
+        window.localStorage.removeItem(`${DRAFT_KEY_PREFIX}${project.id}`);
+      } catch {
+        // Best-effort; a stale draft is harmless.
+      }
       router.push(`/movies/${project.id}/review`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "The screenplay could not be written. Try again.");
@@ -131,6 +199,11 @@ export default function WritePage() {
         <b>Mock writing — free.</b>
         Mode A writes from canned mock content ($0, no real AI yet). Mode B keeps your screenplay exactly as written and only adds genre notes.
       </p>
+      {resumed ? (
+        <p className="notice">
+          <b>Your earlier draft was restored.</b> Pick up where you left off — nothing you typed was lost.
+        </p>
+      ) : null}
 
       {step === 1 && (
         <>

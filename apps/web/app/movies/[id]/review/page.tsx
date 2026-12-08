@@ -152,7 +152,7 @@ export default function ReviewPage() {
                 <summary>
                   Scene {scene.order} — {scene.title} · {mmss(scene.duration_s)}
                   <span className="pill" style={{ marginLeft: "auto" }}>
-                    {accepted ? "Accepted" : scene.review_state === "edited" ? "Edited — accept again" : scene.review_state === "regenerated" ? "Regenerated — accept again" : "Waiting"}
+                    {accepted ? "Accepted" : scene.review_state === "edited" ? "Edited — accept again" : "Waiting"}
                   </span>
                 </summary>
                 <p style={{ color: "var(--muted)" }}>{scene.location || "No location set"} · {scene.emotion || "No feeling set"}</p>

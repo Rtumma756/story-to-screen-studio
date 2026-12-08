@@ -131,6 +131,59 @@ possible before acceptance."
 - **FastAPI HTTP suite still skips here** (fastapi not installed, no PyPI
   access) — must run green in CI before the API is called fully verified.
 
+## Fix round (Dec 8, 2026) — closes the independent QA verdict (CONDITIONAL SHIP)
+
+Independent QA (`docs/QA-REPORT-WEEKS-2-4.md`) found one blocking defect (B1)
+and eight non-blocking ones (B2–B9). All nine are fixed on this branch — no
+defers. Regression suite: **42 passed, 1 skipped** (was 38 + 1; +4 new tests).
+Web build clean, 10 routes. TS/Python engines re-verified to agree exactly
+(300 s Spiritual case still 7 scenes / 60 shots / 125 words, durations
+`[39,39,43,47,47,43,42]`; B1/B3/B4/B6 checks run against the compiled TS
+engine too). Nothing here is presented as shipped — independent re-QA follows.
+
+- **B1 (MEDIUM, blocking) — FIXED.** `Project.approve_gate` (`apps/api/app/store.py`)
+  now checks `all_scenes_accepted` for BOTH gates and requires Gate 1 approved
+  before Gate 2. Mirrored in the web engine (`apps/web/lib/writing.ts::approveGate`,
+  which already checked review for both gates but not the Gate 1 ordering).
+  Regression test `test_gates.py::test_gate2_approval_requires_review_and_gate1`
+  reproduces QA's exact proof (link all 60 shots, zero scenes accepted → refuse;
+  all accepted, Gate 1 unapproved → refuse; approve in order → both approve).
+- **B2 (LOW) — FIXED.** Minimum runtime raised 30 s → 60 s in validation in both
+  engines (matching the UI's smallest option), so the degenerate `[15, 15, 0]`
+  final scene is unreachable. Test `test_writing.py::test_mock_generation_never_produces_zero_duration_scenes`
+  sweeps 60–600 s: every scene/shot > 0 s, totals match, shots stay inside
+  their scene.
+- **B3 (LOW) — FIXED.** Imported explicit SHOT durations that overflow the scene
+  window are now scaled down proportionally (min 1 s each, half-up rounding in
+  both engines so the twins agree) in both `writing.py::_shots_for_scene` and
+  `mockgen.ts::shotsForScene`; the last shot absorbs rounding. QA repro
+  (60 s + 5 s in a 15 s scene) now gives `[14, 1]`, total 15. Test added.
+  Edge: a scene with more explicit shots than its duration in seconds (e.g.
+  20 shots in a 15 s scene) keeps every shot ≥ 1 s but can total over the
+  window — the 1 s floor wins over the window there.
+- **B4 (LOW) — FIXED.** `update_character` (Python) and `updateCharacter` (TS)
+  only unlock a locked look when at least one field value actually changed;
+  a no-op save or a same-value save keeps the lock. Test added.
+- **B5 (LOW) — FIXED.** Dropped the dead `review_state === "regenerated"` pill
+  branch on the review page — neither engine ever sets that state (regenerated
+  scenes return to `"pending"` and show "Waiting").
+- **B6 (LOW) — FIXED.** Web `linkShotStill` now validates the still exists in
+  the library (`stillById`) or the project's uploads, mirroring the Python
+  check. The gates page only ever offers real stills, so no flow changes.
+- **B7 (LOW) — FIXED.** The write wizard now saves its draft to localStorage
+  (`s2s.write-draft.v1.<project-id>`) on every change — same pattern and
+  empty-draft guard as the New Movie wizard — restores it on return with a
+  "Your earlier draft was restored" notice, and clears it once the
+  screenplay is written. Cancel/leaving no longer discards the typed idea
+  or pasted text.
+- **B8 (LOW) — FIXED (display).** My Movies now merges the on-device mirror's
+  scene/shot/word counts (updated by the write page) into Supabase-mode rows
+  when listing, so cards show the real numbers on the device where the
+  writing happened. Full remote persistence of writing/gates data is still
+  owed as a later step (needs the API live) — this fixes only the card display.
+- **B9 (LOW, docs) — FIXED.** `POST /stills:generate` is now listed in
+  `docs/API.md`'s "Not yet built" list (Weeks 8–10, with real image generation).
+
 ## What was NOT done
 
 - No merge to `main`; no production deploy (production stays on b842ecc).

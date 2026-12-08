@@ -260,7 +260,7 @@ export function generateMockScreenplay(inputs: GenerateInputs): SeedScreenplay {
   const tone = inputs.tone || "Warm";
   const audience = inputs.audience || "General";
   const runtime = inputs.runtime_target_s ?? 300;
-  if (runtime < 30 || runtime > 3600) throw new Error("Length must be between 30 seconds and 60 minutes.");
+  if (runtime < 60 || runtime > 3600) throw new Error("Length must be between 60 seconds and 60 minutes.");
 
   const fl = flavour(genre);
   const nScenes = clamp(Math.round(runtime / 45), 3, 8);
@@ -380,10 +380,27 @@ function shotsForScene(
 ): SeedShot[] {
   const shots: SeedShot[] = [];
   if (shotSpecs.length > 0) {
+    // Creator supplied shots: keep their order and stated durations,
+    // scaling only so the scene totals its duration.
+    const durations: number[] = shotSpecs.map((spec) =>
+      spec.duration_s ?? Math.max(3, Math.floor(durationS / shotSpecs.length)),
+    );
+    if (durations.reduce((a, b) => a + b, 0) > durationS) {
+      // Stated durations overflow the scene window (QA B3): scale them
+      // down proportionally so every shot fits inside the scene (min 1 s each).
+      const total = durations.reduce((a, b) => a + b, 0);
+      const scaled = durations.map((d) => Math.max(1, Math.round((d * durationS) / total)));
+      scaled[scaled.length - 1] += durationS - scaled.reduce((a, b) => a + b, 0);
+      if (scaled[scaled.length - 1] < 1) scaled[scaled.length - 1] = 1;
+      durations.splice(0, durations.length, ...scaled);
+    }
     let t = startS;
     shotSpecs.forEach((spec, i) => {
-      let dur = spec.duration_s ?? Math.max(3, Math.floor(durationS / shotSpecs.length));
-      if (i === shotSpecs.length - 1) dur = Math.max(3, startS + durationS - t);
+      let dur = durations[i];
+      if (i === shotSpecs.length - 1) {
+        // Last shot absorbs any rounding so the scene totals its duration.
+        dur = Math.max(1, startS + durationS - t);
+      }
       shots.push({
         shot: `S${order}-${String(i + 1).padStart(2, "0")}`, scene: order, number: i + 1,
         start_s: t, duration_s: dur, type: "narration", speaker: "narrator", text: spec.text,

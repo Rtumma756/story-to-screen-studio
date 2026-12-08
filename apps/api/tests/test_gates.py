@@ -68,6 +68,27 @@ def test_gate_approve_requires_review_then_completeness(store):
     assert project.gate_status()["render_blocked"] is True
 
 
+def test_gate2_approval_requires_review_and_gate1(store):
+    # QA B1 repro: link every shot, zero scenes accepted — Gate 2 must refuse.
+    project = store.create_project("demo-user", {"title": "Gated 2", "mode": "A"})
+    project.generate_screenplay({"idea": "A test story.", "genre": "Adventure"})
+    for shot in project.screenplay["shots"]:
+        project.link_shot_still(shot["shot"], "lib-still-s1-1")
+    with pytest.raises(ValueError, match="Every scene must be accepted"):
+        project.approve_gate(2)
+    # Accept every scene, but Gate 1 is still unapproved — Gate 2 must refuse.
+    for scene in project.screenplay["scenes"]:
+        project.accept_scene(scene["order"])
+    with pytest.raises(ValueError, match="Gate 1"):
+        project.approve_gate(2)
+    # Approve Gate 1 first, then Gate 2 succeeds.
+    for char in project.characters:
+        project.update_character(char["key"], {"look": f"{char['name']} — mock look."})
+        project.lock_character_look(char["key"])
+    assert project.approve_gate(1)["gate1"]["approved"] is True
+    assert project.approve_gate(2)["gate2"]["approved"] is True
+
+
 def test_gate3_cannot_be_approved(store):
     project = store.create_project("demo-user", {"title": "Gated", "mode": "A"})
     with pytest.raises(ValueError, match="Gate 3"):
@@ -86,6 +107,23 @@ def test_lock_look_requires_a_look_and_editing_unlocks(store):
     assert locked["locked"] is True
     assert locked["locked_reference"] == f"character:{hero['key']}"
     # Editing a locked character unlocks the look — it must be locked again.
+    project.update_character(hero["key"], {"costume": "Blue coat instead."})
+    assert project.get_character(hero["key"])["locked"] is False
+
+
+def test_noop_character_update_keeps_locked_look(store):
+    # QA B4: saving a locked character with no edits used to unlock it.
+    project = store.create_project("demo-user", {"title": "Cast", "mode": "A"})
+    project.generate_screenplay({"idea": "x", "genre": "Comedy"})
+    hero = project.characters[1]
+    project.update_character(hero["key"], {"look": "Tall, red coat, quick smile."})
+    project.lock_character_look(hero["key"])
+    assert project.get_character(hero["key"])["locked"] is True
+    project.update_character(hero["key"], {})
+    assert project.get_character(hero["key"])["locked"] is True
+    project.update_character(hero["key"], {"look": "Tall, red coat, quick smile."})
+    assert project.get_character(hero["key"])["locked"] is True
+    # A real change still unlocks the look — it must be locked again.
     project.update_character(hero["key"], {"costume": "Blue coat instead."})
     assert project.get_character(hero["key"])["locked"] is False
 

@@ -64,6 +64,23 @@ def test_mock_generation_scales_with_runtime():
     assert sum(s["duration_s"] for s in long["scenes"]) == 600
 
 
+def test_mock_generation_never_produces_zero_duration_scenes():
+    # QA B2: 30-44 s runtimes used to give a degenerate final scene
+    # ([15, 15, 0]). Runtimes under 60 s are now refused, and every
+    # accepted runtime must give every scene and shot a real duration.
+    with pytest.raises(ValueError, match="Length"):
+        w.generate_mock_screenplay({**INPUTS, "runtime_target_s": 30})
+    for runtime in (60, 61, 75, 90, 120, 180, 300, 600):
+        sp = w.generate_mock_screenplay({**INPUTS, "runtime_target_s": runtime})
+        assert sum(s["duration_s"] for s in sp["scenes"]) == runtime
+        assert all(s["duration_s"] > 0 for s in sp["scenes"])
+        assert all(sh["duration_s"] > 0 for sh in sp["shots"])
+        for scene in sp["scenes"]:
+            scene_shots = [sh for sh in sp["shots"] if sh["scene"] == scene["order"]]
+            assert sum(sh["duration_s"] for sh in scene_shots) == scene["duration_s"]
+            assert scene_shots[-1]["start_s"] + scene_shots[-1]["duration_s"] == scene["end_s"]
+
+
 def test_mock_generation_genre_changes_cast_and_locations(screenplay):
     scifi = w.generate_mock_screenplay({**INPUTS, "genre": "Sci-fi"})
     assert scifi["cast"][1]["name"] == "Pilot"
@@ -103,6 +120,25 @@ NARRATOR: Outside, the garden was still growing."""
     assert "Drama" not in sp["scenes"][0]["lines"][0]["text"]
     assert sp["genre_pass_notes"] == sp["scenes"][0]["genre_notes"]
     assert sp["full_text"] == text.strip()
+
+
+def test_import_shot_durations_never_overflow_scene():
+    # QA B3: SHOT 1 (60s) + SHOT 2 (5s) in a 15 s scene used to run
+    # 0-60 s and 60-63 s, overlapping the next scene. Stated durations
+    # are now scaled down so the shots fit inside the scene window.
+    text = """SCENE 1 - Too Long
+SHOT 1 - A very long shot (60s)
+SHOT 2 - A short one (5s)"""
+    sp = w.import_screenplay(text, {"title": "Overflow", "genre": "Drama"})
+    scene = sp["scenes"][0]
+    shots = [s for s in sp["shots"] if s["scene"] == 1]
+    assert scene["duration_s"] == 15
+    assert sum(s["duration_s"] for s in shots) == scene["duration_s"]
+    assert all(s["duration_s"] >= 1 for s in shots)
+    assert shots[-1]["start_s"] + shots[-1]["duration_s"] == scene["end_s"]
+    # The long shot keeps most of the scene; the short one keeps a share.
+    assert shots[0]["duration_s"] == 14
+    assert shots[1]["duration_s"] == 1
 
 
 def test_import_without_headings_is_one_scene():

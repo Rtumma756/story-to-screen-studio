@@ -286,8 +286,8 @@ def generate_mock_screenplay(inputs: dict) -> dict:
         runtime = int(inputs.get("runtime_target_s", 300))
     except (TypeError, ValueError):
         raise ValueError("How long should the movie be? Pick a length in seconds.") from None
-    if runtime < 30 or runtime > 3600:
-        raise ValueError("Length must be between 30 seconds and 60 minutes.")
+    if runtime < 60 or runtime > 3600:
+        raise ValueError("Length must be between 60 seconds and 60 minutes.")
 
     flavour = _flavour(genre)
     n_scenes = _clamp(round(runtime / 45), 3, 8)
@@ -419,15 +419,28 @@ def _shots_for_scene(order: int, start_s: int, duration_s: int,
     if shot_specs:
         # Creator supplied shots: keep their order and stated durations,
         # scaling only so the scene totals its duration.
-        t = start_s
-        for i, spec in enumerate(shot_specs):
+        durations: list[int] = []
+        for spec in shot_specs:
             if spec["duration_s"]:
-                dur = spec["duration_s"]
+                durations.append(spec["duration_s"])
             else:
                 # No duration stated: share the scene evenly across the shots.
-                dur = max(3, duration_s // len(shot_specs))
+                durations.append(max(3, duration_s // len(shot_specs)))
+        if sum(durations) > duration_s:
+            # Stated durations overflow the scene window (QA B3): scale
+            # them down proportionally so every shot fits inside the scene
+            # (min 1 s each). Half-up rounding, matching the web engine.
+            total = sum(durations)
+            durations = [max(1, int(d * duration_s / total + 0.5)) for d in durations]
+            durations[-1] += duration_s - sum(durations)
+            if durations[-1] < 1:
+                durations[-1] = 1
+        t = start_s
+        for i, spec in enumerate(shot_specs):
+            dur = durations[i]
             if i == len(shot_specs) - 1:
-                dur = max(3, start_s + duration_s - t)
+                # Last shot absorbs any rounding so the scene totals its duration.
+                dur = max(1, start_s + duration_s - t)
             shots.append({
                 "shot": f"S{order}-{i + 1:02d}", "scene": order, "number": i + 1,
                 "start_s": t, "duration_s": dur, "type": "narration",

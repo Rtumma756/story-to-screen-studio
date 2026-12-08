@@ -147,10 +147,15 @@ class Project:
                              "Gate 3 (voices and music) arrives in Weeks 4–6.")
         if not self.screenplay:
             raise ValueError("No screenplay yet — write one first.")
-        if gate == 1 and not writing_svc.all_scenes_accepted(self.screenplay):
+        # The scene-review rule applies to BOTH gates (QA B1): a project
+        # cannot advance until every scene is accepted, and Gate 2 cannot
+        # be approved before Gate 1.
+        if not writing_svc.all_scenes_accepted(self.screenplay):
             raise ValueError("Every scene must be accepted before a gate can be approved. "
                              "Finish the scene review first.")
         status = self.gate_status()
+        if gate == 2 and not status["gate1"]["approved"]:
+            raise ValueError("Gate 1 (character stills) must be approved before Gate 2.")
         check = status["gate1"] if gate == 1 else status["gate2"]
         if not check["complete"]:
             raise ValueError(check["message"])
@@ -167,14 +172,24 @@ class Project:
         char = self.get_character(key)
         if char is None:
             raise ValueError(f"Character '{key}' is not in this project.")
+        # Only a real change unlocks a locked look (QA B4): saving with no
+        # edits, or with the same values, keeps the lock.
+        changed = False
         for field_name in ("name", "look", "costume", "personality", "voice_style"):
             if field_name in updates and updates[field_name] is not None:
-                char[field_name] = updates[field_name]
+                if char.get(field_name) != updates[field_name]:
+                    char[field_name] = updates[field_name]
+                    changed = True
         if updates.get("image_url"):
+            if char.get("image_url") != updates["image_url"]:
+                changed = True
             char["image_url"] = updates["image_url"]
-            char["locked_reference"] = updates.get("locked_reference") or char.get("locked_reference")
+            new_reference = updates.get("locked_reference") or char.get("locked_reference")
+            if char.get("locked_reference") != new_reference:
+                changed = True
+            char["locked_reference"] = new_reference
         # Editing a locked character unlocks the look — it must be locked again.
-        if char.get("locked"):
+        if changed and char.get("locked"):
             char["locked"] = False
             char["locked_reference"] = None
         return char

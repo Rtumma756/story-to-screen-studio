@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ensureSeeded, getSession, signOut } from "@/lib/store";
+import { ensureSeeded, getSession, readProjects, signOut } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { STATUS_LABELS, mmss, stillUrl } from "@/lib/seed";
 import { getSupabaseSession, isSupabaseConfigured, listProjectsRemote } from "@/lib/supabase";
@@ -35,7 +35,20 @@ export default function MoviesPage() {
     remote
       .then((remoteProjects) => {
         if (remoteProjects) {
-          setProjects(remoteProjects);
+          // Supabase rows carry no scene/shot counts — the counts live in
+          // the on-device mirror updated by the write page (QA B8). Merge
+          // them in so the cards show the real numbers on this device.
+          // Full remote persistence of writing/gates data is still owed
+          // (needs the API live) — this only fixes the card display.
+          const local = readProjects();
+          const merged = remoteProjects.map((p) => {
+            const mirror = local.find((l) => l.id === p.id);
+            return mirror
+              ? { ...p, scene_count: mirror.scene_count ?? 0, shot_count: mirror.shot_count ?? 0,
+                  word_count: mirror.word_count ?? p.word_count }
+              : p;
+          });
+          setProjects(merged);
           setLoading(false);
           return;
         }

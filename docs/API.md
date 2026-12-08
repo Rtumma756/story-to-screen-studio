@@ -51,6 +51,7 @@ surface raw provider errors.
 ## Not yet built (their phases — listed so nothing is silently missing)
 
 - `GET /projects/{id}/plan`, `:render`, `/jobs`, `/jobs/{id}:retry` (Weeks 6–8)
+- `POST /projects/{id}/stills:generate` — regenerate a still (Weeks 8–10, with real image generation; plan §5 lists it alongside link-still and upload, which are built)
 - Edits / undo / versions, prompt bar (Weeks 9–12)
 - Memory endpoints (Weeks 4–6), settings/providers keys (Weeks 8–10)
 - Exports (Weeks 9–12)
