@@ -107,3 +107,7 @@ export function stillUrl(file: string): string {
 export function audioUrl(file: string): string {
   return `${mediaBase()}/demo/audio/${file}`;
 }
+
+export function videoUrl(file: string): string {
+  return `${mediaBase()}/demo/videos/${file}`;
+}

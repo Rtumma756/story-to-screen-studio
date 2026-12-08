@@ -18,6 +18,32 @@ const RUNTIMES = [60, 180, 300, 600];
    short selects with defaults. */
 const DRAFT_KEY = "s2s.new-draft.v1";
 
+/* A draft only counts as a draft once the user has entered something.
+   Defaults (no mode, empty title/idea, default selects) are not content:
+   writing them on mount created the B6 phantom "Draft resumed" notice. */
+const DEFAULT_DRAFT: Draft = {
+  step: 1,
+  mode: null,
+  title: "",
+  genre: GENRES[0],
+  tone: TONES[0],
+  runtime: 300,
+  audience: "General",
+  idea: "",
+};
+
+function draftHasContent(d: Draft): boolean {
+  return (
+    d.mode !== null ||
+    d.title.trim() !== "" ||
+    d.idea.trim() !== "" ||
+    d.genre !== DEFAULT_DRAFT.genre ||
+    d.tone !== DEFAULT_DRAFT.tone ||
+    d.runtime !== DEFAULT_DRAFT.runtime ||
+    d.audience !== DEFAULT_DRAFT.audience
+  );
+}
+
 interface Draft {
   step: number;
   mode: "A" | "B" | null;
@@ -68,15 +94,22 @@ export default function NewMoviePage() {
     if (d.audience) setAudience(d.audience);
     if (d.idea) setIdea(d.idea);
     if (d.step >= 1 && d.step <= 3) setStep(d.step);
-    setResumed(true);
+    // Only announce a resume when the saved draft actually holds answers;
+    // an empty/default draft (e.g. from merely visiting) is not a resume.
+    if (draftHasContent(d)) setResumed(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Save the draft on every change so a midway exit resumes.
+  // Save the draft on every change so a midway exit resumes — but only
+  // once the user has entered something (B6: never persist an empty draft).
   useEffect(() => {
     try {
       const draft: Draft = { step, mode, title, genre, tone, runtime, audience, idea };
-      window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      if (draftHasContent(draft)) {
+        window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } else {
+        window.localStorage.removeItem(DRAFT_KEY);
+      }
     } catch {
       // Draft saving is best-effort; the wizard still works without it.
     }
@@ -230,18 +263,10 @@ export default function NewMoviePage() {
         )}
       </div>
       <p style={{ textAlign: "center", marginTop: 12 }}>
-        <a
-          href="/movies"
-          onClick={() => {
-            try {
-              window.localStorage.removeItem(DRAFT_KEY);
-            } catch {
-              // ignore
-            }
-          }}
-        >
-          Cancel — back to My Movies
-        </a>
+        {/* Cancel keeps the draft: the page promises answers save as you go
+            and can be resumed, so leaving via Cancel must not discard them.
+            Creating the movie is what clears the draft. */}
+        <a href="/movies">Cancel — back to My Movies</a>
       </p>
     </main>
   );

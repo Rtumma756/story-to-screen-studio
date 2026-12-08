@@ -7,7 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSession, loadDemoDetail, loadJson, readProjects } from "@/lib/store";
 import type { ProjectSummary, SeedScreenplay, SeedShot } from "@/lib/seed";
-import { STATUS_LABELS, audioUrl, mmss, stillUrl } from "@/lib/seed";
+import { STATUS_LABELS, audioUrl, mmss, stillUrl, videoUrl } from "@/lib/seed";
 
 interface VoiceOption {
   key: string;
@@ -83,6 +83,14 @@ export default function ProjectDetailPage() {
 
   const isDemo = project.id === "demo-four-gitas";
   const shotsByScene = new Map<number, SeedShot[]>();
+
+  /* Single active playback: starting one track pauses any other, so
+     narration, music and hero videos can never play over each other. */
+  function pauseOtherMedia(current: HTMLAudioElement | HTMLVideoElement) {
+    document.querySelectorAll<HTMLAudioElement | HTMLVideoElement>("audio, video").forEach((m) => {
+      if (m !== current) m.pause();
+    });
+  }
   if (screenplay) {
     for (const sh of screenplay.shots) {
       const list = shotsByScene.get(sh.scene) ?? [];
@@ -176,12 +184,12 @@ export default function ProjectDetailPage() {
             <div className="card">
               <h3 style={{ margin: "0 0 4px" }}>Listen — English narration (Kokoro, real audio)</h3>
               <p>Scene 1 · {mmss(29.08)} · am_michael</p>
-              <audio controls preload="none" src={audioUrl("narration-en-s1.mp3")} />
+              <audio controls preload="metadata" onPlay={(e) => pauseOtherMedia(e.currentTarget)} src={audioUrl("narration-en-s1.mp3")} />
               <p>Scene 2 · {mmss(30.48)} · am_michael</p>
-              <audio controls preload="none" src={audioUrl("narration-en-s2.mp3")} />
+              <audio controls preload="metadata" onPlay={(e) => pauseOtherMedia(e.currentTarget)} src={audioUrl("narration-en-s2.mp3")} />
               <h3 style={{ margin: "16px 0 4px" }}>Listen — Hindi narration (Kokoro, real audio)</h3>
               <p>Scene 1 · {mmss(24.6)} · hm_psi</p>
-              <audio controls preload="none" src={audioUrl("narration-hi-s1.mp3")} />
+              <audio controls preload="metadata" onPlay={(e) => pauseOtherMedia(e.currentTarget)} src={audioUrl("narration-hi-s1.mp3")} />
             </div>
           ) : null}
 
@@ -189,25 +197,41 @@ export default function ProjectDetailPage() {
           <div className="card">
             <h3 style={{ margin: "0 0 4px" }}>Krishna Flute — echoes_of_lumen</h3>
             <p>Pixabay Content License — verified Dec 7, 2026. Opens the film (Scenes 1–3) and returns for Scene 7.</p>
-            <audio controls preload="none" src={audioUrl("track-scene-start-swear-on-thunder.mp3")} />
+            <audio controls preload="metadata" onPlay={(e) => pauseOtherMedia(e.currentTarget)} src={audioUrl("track-scene-start-swear-on-thunder.mp3")} />
             <h3 style={{ margin: "16px 0 4px" }}>Inspiring Krishna Light — Krasnoshchok</h3>
             <p>Pixabay Content License — verified Dec 7, 2026. Carries the rising arc (Scenes 4–5).</p>
-            <audio controls preload="none" src={audioUrl("track-buildup-inspiring-krishna-light.mp3")} />
+            <audio controls preload="metadata" onPlay={(e) => pauseOtherMedia(e.currentTarget)} src={audioUrl("track-buildup-inspiring-krishna-light.mp3")} />
           </div>
 
-          <h2>Hero videos — in the seed</h2>
+          <h2>Hero videos — 5 clips</h2>
           <p style={{ color: "var(--muted)" }}>
-            5 hero videos (opening, battlefield, chariot, palace, hermitage) live in the
-            seed at <code>seed/demo-four-gitas/assets/</code>. They move to Supabase
-            Storage once the project exists — they are too large to stream from this
-            free-tier preview.
+            Draft HD clips from the film, ambient sound only. Starting one
+            pauses any narration or music that is playing.
           </p>
+          {(stills?.hero_videos ?? []).map((v) => {
+            const poster = stills?.stills.find((s) => s.scene === v.scene)?.file;
+            return (
+              <figure key={v.file} style={{ margin: "0 0 16px" }}>
+                <video
+                  controls
+                  preload="metadata"
+                  poster={poster ? stillUrl(poster) : undefined}
+                  onPlay={(e) => pauseOtherMedia(e.currentTarget)}
+                  src={videoUrl(v.file)}
+                />
+                <figcaption style={{ fontSize: 13, color: "var(--muted)", paddingTop: 4 }}>
+                  Scene {v.scene} — {v.caption}
+                  {v.role !== "Hero video" ? ` · ${v.role}` : ""}
+                </figcaption>
+              </figure>
+            );
+          })}
         </>
       ) : null}
 
-      <div className="btnrow" style={{ position: "sticky", bottom: 72 }}>
-        <Link className="btn" href="/movies">Back to My Movies</Link>
-      </div>
+      {/* Back navigation lives in the bottom nav ("My Movies"); a second
+          sticky Back button here overlapped page content and duplicated the
+          empty-state button on non-demo movies. */}
       <nav className="bottomnav" aria-label="Main">
         <Link href="/movies" className="active">My Movies</Link>
         <Link href="/new">New Movie</Link>

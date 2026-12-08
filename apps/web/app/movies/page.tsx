@@ -130,9 +130,13 @@ export default function MoviesPage() {
         </>
       )}
 
-      <div className="btnrow">
-        <Link className="btn" href="/new">+ New Movie</Link>
-      </div>
+      {/* The empty state above already offers "New Movie"; a second one
+          here stacked directly under it in the empty-filter case. */}
+      {visible.length > 0 ? (
+        <div className="btnrow">
+          <Link className="btn" href="/new">+ New Movie</Link>
+        </div>
+      ) : null}
 
       <nav className="bottomnav" aria-label="Main">
         <Link href="/movies" className="active">My Movies</Link>
