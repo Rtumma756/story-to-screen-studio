@@ -88,10 +88,22 @@ export function mmss(totalSeconds: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+export function mediaBase(): string {
+  // Weeks 1-2 preview: heavy media (stills, narration, music) lives in the
+  // public GitHub repo and is served from raw.githubusercontent.com until
+  // Supabase Storage is wired (docs/SUPABASE-SETUP.md). Set
+  // NEXT_PUBLIC_MEDIA_BASE to the Storage URL when it exists; unset means
+  // relative /demo/... paths (local dev).
+  if (typeof process !== "undefined" && process.env.NEXT_PUBLIC_MEDIA_BASE) {
+    return process.env.NEXT_PUBLIC_MEDIA_BASE.replace(/\/$/, "");
+  }
+  return "";
+}
+
 export function stillUrl(file: string): string {
-  return `/demo/stills/${file}`;
+  return `${mediaBase()}/demo/stills/${file}`;
 }
 
 export function audioUrl(file: string): string {
-  return `/demo/audio/${file}`;
+  return `${mediaBase()}/demo/audio/${file}`;
 }
