@@ -62,7 +62,7 @@ unless the regression suite below is green, and no fix compromises the basics.
 
 ```sh
 PYTHONPATH=$HOME/.local/lib/python3.12/site-packages:apps/api python3 -m pytest apps/api/tests -q
-# 38 passed, 1 skipped (test_api_http.py — needs fastapi installed; runs in CI)
+# 42 passed, 1 skipped (test_api_http.py — needs fastapi installed; runs in CI)
 ```
 
 Note (Dec 8, 2026): this VM shell has no PyPI access, so `fastapi` could not
