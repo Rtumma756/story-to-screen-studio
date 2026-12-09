@@ -121,8 +121,8 @@
   },
   {
     "file": "app/components/viewer/ReelScene.tsx",
-    "sha": "7412f8d50922f4c01dea18fbb1226902be44c788",
-    "size": 14385
+    "sha": "aba764ef22bb69f2d809123ccde4ba0cab0cb3d7",
+    "size": 15114
   },
   {
     "file": "app/components/viewer/ViewerCanvas.tsx",
@@ -151,8 +151,8 @@
   },
   {
     "file": "app/components/hero3d/AssetLoader.tsx",
-    "sha": "c65856c0dfb57a08ca3ad3c86a90f048cf33720a",
-    "size": 1087
+    "sha": "bd8189ecb5c6454103b659d1332a3993e9277b6c",
+    "size": 1869
   },
   {
     "file": "app/components/hero3d/CameraController.tsx",
