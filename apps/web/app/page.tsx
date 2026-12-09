@@ -22,6 +22,8 @@
    (existing behaviour in app/new/page.tsx); sign-in returns to /movies. */
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { CinematicHero3D } from "@/app/components/hero3d/CinematicHero3D";
 import { mmss, stillUrl, videoUrl } from "@/lib/seed";
 
 /* Demo film playlist — the 5 hero videos in scene order, captions verbatim
@@ -131,21 +133,42 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Dark cinematic hero (W6) */}
+      {/* Dark cinematic hero (W6, Phase 2): headline + 3D hero stage.
+          The 3D stage is Reel, the mechanical director — an original
+          Studio character who transforms into a cinema camera. Poster
+          first, canvas lazy; a designed 2D poster shows if 3D is off. */}
       <section className="hero-dark">
         <p className="hero-badge">✦ A production studio for animated shorts</p>
-        <h1>
-          Turn Ideas into <span className="hero-gradient">Stunning Movies</span>
-        </h1>
-        <p className="hero-sub">
-          Type an idea or bring your own screenplay. The Studio writes the script,
-          draws the scenes, casts the voices — and you just say yes.
-        </p>
-        <div className="hero-ctas">
-          <Link className="btn hero-primary" href="/new">▶ Start Creating Free →</Link>
-          <button className="btn hero-ghost" type="button" onClick={() => playClip(0)}>
-            ◉ Watch Demo
-          </button>
+        <div className="hero-grid">
+          <motion.div
+            className="hero-copy"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h1>
+              From Imagination to <span className="hero-gradient">the Big Screen.</span>
+            </h1>
+            <p className="hero-sub">
+              Create stories, build worlds, direct characters and bring your imagination
+              to life with one intelligent filmmaking studio.
+            </p>
+            <div className="hero-ctas">
+              <Link className="btn hero-primary" href="/new">Create Your Film →</Link>
+              <Link className="btn hero-ghost" href="/movies">Explore the Studio</Link>
+            </div>
+            <button className="hero-watch" type="button" onClick={() => playClip(0)}>
+              ◉ Watch the demo film — The Many Gitas, scenes 1–4
+            </button>
+          </motion.div>
+          <motion.div
+            className="hero-stage-col"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <CinematicHero3D />
+          </motion.div>
         </div>
 
         {/* Demo film player — the hero "monitor". Poster first, play on demand. */}

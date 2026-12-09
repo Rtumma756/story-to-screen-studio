@@ -22,6 +22,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <script
           dangerouslySetInnerHTML={{
+            /* Reduced-motion single source of truth (AURI fix3 lesson):
+               the stored "studio-motion" override wins ("on" -> reduce,
+               "off" -> no reduce); otherwise the OS query decides. The
+               3D hero reads ONLY documentElement.dataset.reduceMotion —
+               no second, disagreeing matchMedia read anywhere. */
+            __html: `try { var m = null; try { m = localStorage.getItem("studio-motion"); } catch (e) {} document.documentElement.dataset.reduceMotion = m === "on" ? "true" : m === "off" ? "false" : (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "true" : "false"); } catch (e) {}`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
             __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }`,
           }}
         />

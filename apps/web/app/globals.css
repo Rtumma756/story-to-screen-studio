@@ -286,6 +286,58 @@ audio { width: 100%; margin: 8px 0; }
 .notice { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; }
 .notice b { display: block; margin-bottom: 2px; }
 
+/* Hero grid (Phase 2): copy left, 3D stage right on desktop; stacked on phones. */
+.hero-grid { display: grid; gap: 8px; text-align: left; align-items: center; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 460px; gap: 24px; } }
+.hero-copy { text-align: center; }
+@media (min-width: 1024px) { .hero-copy { text-align: left; } .hero-copy .hero-ctas { margin-left: 0; justify-content: flex-start; } }
+.hero-watch {
+  background: none; border: none; color: #c9c3d6; font-weight: 600; font-size: 15px;
+  padding: 12px 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px;
+}
+.hero-watch:hover { color: #f2ede3; }
+.hero-stage-col { min-width: 0; }
+
+/* Cinematic 3D hero stage (Phase 2) — Reel, the mechanical director.
+   Square stage; the poster tier sits under the canvas and is the loading
+   cover, the reduced-motion presentation, and the WebGL-failure fallback.
+   The poster is animated (float + crossfade + glow) so a long GLB load
+   reads as alive, never as a broken hero (AURI fix4). */
+.hero3d-stage {
+  position: relative; width: 100%; max-width: 460px; margin: 0 auto;
+  aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 30%, #221b3a 0%, #14101f 55%, #0d0a18 100%);
+  border: 1px solid rgba(211, 171, 110, 0.25);
+}
+.hero3d-poster { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.6s ease; animation: hero3d-float 6s ease-in-out infinite; }
+.hero3d-poster-hidden { opacity: 0; pointer-events: none; }
+@keyframes hero3d-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero3d-poster-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.hero3d-poster-img.active { opacity: 1; }
+.hero3d-poster-glow {
+  position: absolute; left: 50%; bottom: 12%; width: 60%; height: 60px; transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(211, 171, 110, 0.35), transparent 70%);
+  animation: hero3d-glow 3s ease-in-out infinite; pointer-events: none;
+}
+@keyframes hero3d-glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+.hero3d-poster-caption {
+  position: absolute; left: 0; right: 0; bottom: 68px; margin: 0; padding: 28px 16px 8px;
+  text-align: center; font-size: 13px; color: #c9c3d6;
+  background: linear-gradient(180deg, transparent, rgba(12, 10, 18, 0.85));
+}
+.hero3d-canvas-wrap { position: absolute; inset: 0; }
+.hero3d-canvas-wrap canvas { display: block; touch-action: pan-y; }
+.hero3d-controls {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 0 12px 10px; pointer-events: none;
+}
+.hero3d-transform { pointer-events: auto; width: auto; min-height: 44px; background: var(--surface-glass); color: var(--text); border: 1px solid var(--border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero3d-note { margin: 0; font-size: 12px; color: #a49db8; text-align: center; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+
 /* App shell (Phase 1 rebuild) — directive §6 nav:
    My Projects, New Film, Story & Screenplay, Storyboard, Characters,
    Scene Library, Voice & Music, Production, Final Films, Settings.
