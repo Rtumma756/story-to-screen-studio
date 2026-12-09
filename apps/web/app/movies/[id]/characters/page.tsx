@@ -190,6 +190,9 @@ export default function CharactersPage() {
           {chars.map((c) => {
             const draft = drafts[c.key] ?? {};
             const app = appearances[c.key] ?? { scenes: [], lines: 0 };
+            // B-QA5-3: same guard as the gates page — Lock stays disabled
+            // until the look is saved (lockCharacterLook reads saved data).
+            const hasUnsavedLook = draft.look !== undefined && draft.look !== c.look;
             const val = (f: keyof ProjectCharacter) =>
               (draft[f] as string | undefined) ?? (c[f] as string);
             const set = (f: keyof ProjectCharacter) => (e: { target: { value: string } }) =>
@@ -228,7 +231,7 @@ export default function CharactersPage() {
                 <div className="btnrow">
                   <button className="btn secondary" type="button" onClick={() => saveCharacter(c.key)}>Save changes</button>
                   {c.locked ? null : (
-                    <button className="btn" type="button" onClick={() => doLock(c.key)}>Lock this look</button>
+                    <button className="btn" type="button" disabled={!c.look.trim() || hasUnsavedLook} title={hasUnsavedLook ? "Save the look first, then lock it." : undefined} onClick={() => doLock(c.key)}>Lock this look</button>
                   )}
                 </div>
                 {c.locked ? (

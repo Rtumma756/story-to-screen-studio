@@ -247,6 +247,10 @@ export default function GatesPage() {
           {data?.characters.map((char) => {
             const draft = drafts[char.key] ?? {};
             const look = draft.look ?? char.look;
+            // B-QA5-3: Lock must stay disabled until the look is SAVED —
+            // lockCharacterLook reads the saved look, so enabling on a
+            // typed-but-unsaved draft promised an action it could not do.
+            const hasUnsavedLook = draft.look !== undefined && draft.look !== char.look;
             const costume = draft.costume ?? char.costume;
             const personality = draft.personality ?? char.personality;
             const voiceStyle = draft.voice_style ?? char.voice_style;
@@ -275,7 +279,7 @@ export default function GatesPage() {
                 </div>
                 <div className="btnrow">
                   <button className="btn secondary" onClick={() => saveCharacter(char.key)}>Save</button>
-                  <button className="btn" disabled={char.locked || !look.trim()} onClick={() => doLock(char.key)}>
+                  <button className="btn" disabled={char.locked || !char.look.trim() || hasUnsavedLook} title={hasUnsavedLook ? "Save the look first, then lock it." : undefined} onClick={() => doLock(char.key)}>
                     {char.locked ? "Locked" : "Lock this look"}
                   </button>
                 </div>
