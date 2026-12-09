@@ -1,0 +1,134 @@
+▲ Next.js 16.5.0
+- Local:         http://localhost:3199
+- Network:       http://198.19.0.2:3199
+✓ Ready in 2.4s
+✓ Running next.config.ts took 1884ms
+⨯ Error [ChunkLoadError]: Failed to load chunk server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js from module 81395
+    at requireChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:913:23)
+    at Context.loadChunkAsync [as l] (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:882:21)
+    at Object.loadChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:2643)
+    at globalThis.__next_chunk_load__ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:3341)
+    at d (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:155132)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:176878
+    at ek (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:177090)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179612
+    at e_ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179639)
+    at Readable.<anonymous> (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:184416) {
+  digest: '3717095613',
+  [cause]: Error: Cannot find module '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js'
+  Require stack:
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1564:15)
+      at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:68:36
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1341:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1674:12)
+      at mod.require (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:79:28)
+      at require (node:internal/modules/helpers:157:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js'
+    ]
+  }
+}
+⨯ Error [ChunkLoadError]: Failed to load chunk server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js from module 81395
+    at requireChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:913:23)
+    at Context.loadChunkAsync [as l] (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:882:21)
+    at Object.loadChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:2643)
+    at globalThis.__next_chunk_load__ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:3341)
+    at d (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:155132)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:176878
+    at ek (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:177090)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179612
+    at e_ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179639)
+    at Readable.<anonymous> (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:184416) {
+  digest: '3717095613',
+  [cause]: Error: Cannot find module '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js'
+  Require stack:
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1564:15)
+      at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:68:36
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1341:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1674:12)
+      at mod.require (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:79:28)
+      at require (node:internal/modules/helpers:157:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js'
+    ]
+  }
+}
+⨯ Error [ChunkLoadError]: Failed to load chunk server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js from module 81395
+    at requireChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:913:23)
+    at Context.loadChunkAsync [as l] (/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js:882:21)
+    at Object.loadChunk (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:2643)
+    at globalThis.__next_chunk_load__ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:227:3341)
+    at d (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:155132)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:176878
+    at ek (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:177090)
+    at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179612
+    at e_ (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:179639)
+    at Readable.<anonymous> (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:184416) {
+  digest: '3717095613',
+  [cause]: Error: Cannot find module '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/node_modules_next_dist_client_components_server-async-storage_0t1datokkgym0.js'
+  Require stack:
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js
+  - /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1564:15)
+      at /home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:68:36
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1341:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1674:12)
+      at mod.require (/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require-hook.js:79:28)
+      at require (node:internal/modules/helpers:157:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/chunks/ssr/[turbopack]_runtime.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/.next/server/app/_global-error/page.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/require.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/next.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/server/lib/start-server.js',
+      '/home/hatch/workspace/story-to-screen-studio/apps/web/node_modules/next/dist/cli/next-start.js'
+    ]
+  }
+}

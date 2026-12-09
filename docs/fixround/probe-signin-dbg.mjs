@@ -1,0 +1,18 @@
+import { chromium } from '/home/hatch/workspace/story-to-screen-studio/docs/phase5/node_modules/playwright-core/index.mjs';
+const BASE = 'https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app';
+const browser = await chromium.launch({ executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args: ['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader'], proxy: { server: 'http://127.0.0.1:18084' } });
+const page = await (await browser.newContext({ ignoreHTTPSErrors: true })).newPage();
+page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 200)));
+page.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 300)));
+page.on('response', (r) => { if (r.status() >= 400) console.log('HTTP>=400', r.status(), r.url().slice(0, 120)); });
+await page.goto(BASE + '/signin', { waitUntil: 'domcontentloaded', timeout: 90000 });
+await page.waitForTimeout(8000);
+console.log('BEFORE:', (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 400));
+await page.fill('#email', 'fixround-dbg@test.local');
+await page.fill('#password', 'password123');
+await page.click('button[type="submit"]');
+await page.waitForTimeout(10000);
+console.log('AFTER url:', page.url());
+console.log('AFTER:', (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600));
+console.log('localStorage:', await page.evaluate(() => JSON.stringify(Object.keys(localStorage))));
+await browser.close();

@@ -1,0 +1,124 @@
+{
+ "base": "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app",
+ "favicon": {
+  "status": 200,
+  "contentType": "image/vnd.microsoft.icon"
+ },
+ "faviconConsoleErrors": [],
+ "signedInVia": "localStorage s2s.session.v1",
+ "freshId": "proj-mxgh42zj",
+ "freshReviewScenes": 7,
+ "acceptedPills": 17,
+ "gatesLockTest": {
+  "narratorInitial": {
+   "found": true,
+   "lookValue": "",
+   "btns": [
+    {
+     "text": "Save",
+     "disabled": false
+    },
+    {
+     "text": "Lock this look",
+     "disabled": true
+    }
+   ],
+   "pill": "Not locked"
+  },
+  "lockDisabledBeforeTyping": true,
+  "lockDisabledAfterTypingUnsaved": true,
+  "lockTitleWhenUnsaved": "Save the look first, then lock it.",
+  "lockDisabledAfterSave": false,
+  "afterLock": {
+   "found": true,
+   "lookValue": "Tall, weathered, grey beard, oilskin coat.",
+   "btns": [
+    {
+     "text": "Save",
+     "disabled": false
+    },
+    {
+     "text": "Locked",
+     "disabled": true
+    }
+   ],
+   "pill": "Look locked"
+  },
+  "errorTextAfterLock": null
+ },
+ "charactersLockTest": {
+  "seekerInitial": {
+   "found": true,
+   "lookValue": "",
+   "btns": [
+    {
+     "text": "Save changes",
+     "disabled": false
+    },
+    {
+     "text": "Lock this look",
+     "disabled": true
+    }
+   ],
+   "pill": "Not locked"
+  },
+  "lockDisabledBeforeTyping": true,
+  "lockDisabledAfterTypingUnsaved": true,
+  "lockDisabledAfterSave": false,
+  "afterLock": {
+   "found": true,
+   "lookValue": "Young seeker, curious eyes, travelling cloak.",
+   "btns": [
+    {
+     "text": "Save changes",
+     "disabled": false
+    }
+   ],
+   "pill": "Look locked"
+  }
+ },
+ "bug1": {
+  "settingsUrl": "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/signin",
+  "pass": true
+ },
+ "overflow390": {
+  "/": "ok",
+  "/movies": "ok",
+  "/movies/demo-four-gitas": "ok",
+  "/movies/demo-four-gitas/story": "ok",
+  "/movies/demo-four-gitas/characters": "ok",
+  "/movies/demo-four-gitas/gates": "ok",
+  "/signin": "ok",
+  "/settings": "ok",
+  "/new": "ok"
+ },
+ "pageErrors": [],
+ "failedRequests": [
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-1.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/videos/hero-1-opening.mp4 :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s2-2.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s3-2.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s4-2.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-2.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-3.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-4.png :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s2-1.png :: net::ERR_ABORTED",
+  "https://vercel.live/_next-live/feedback/feedback.js :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/?_rsc=5CB68i4pnAekjehf :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/new?_rsc=5CB68i4pnAekjehf :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/signin?_rsc=5CB68i4pnAekjehf :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/movies?_rsc=5CB68i4pnAekjehf :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/_next/static/immutable/chunks/1odxadgn2wg72.js :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/_next/static/immutable/chunks/1-qmlqk3fuoth.js :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/_next/static/immutable/chunks/2_o6-q0udxnpv.js :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/_next/static/immutable/chunks/0n68fkutkeg1f.js :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/_next/static/immutable/chunks/3ydxeh0rg3p4o.js :: net::ERR_ABORTED",
+  "https://vercel.live/_next-live/feedback/feedback.js :: net::ERR_ABORTED",
+  "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-3.png :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/movies/demo-four-gitas?_rsc=91uPUjpQuXZ5OaCS :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/new?_rsc=zODegOWqTQ25a5H1 :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/movies/films?_rsc=DFopVYiYg0K7_Qy9 :: net::ERR_ABORTED",
+  "https://story-to-screen-studio-13hkvbudx-rtumma756.vercel.app/settings?_rsc=JDdqshVKnGd4Mk6W :: net::ERR_ABORTED"
+ ],
+ "allConsoleErrors": []
+}

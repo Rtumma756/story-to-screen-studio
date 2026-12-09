@@ -1,0 +1,88 @@
+uploaded package.json (496 B, sha 4d1b4ca9)
+uploaded package-lock.json (67875 B, sha 70aa0c1a)
+uploaded next.config.ts (122 B, sha 01119fab)
+uploaded tsconfig.json (698 B, sha c5dd61df)
+uploaded app/layout.tsx (1767 B, sha db074183)
+uploaded app/globals.css (28230 B, sha 95944280)
+uploaded app/page.tsx (14317 B, sha 28bc6458)
+uploaded app/signin/page.tsx (6251 B, sha 17d8e9c1)
+uploaded app/movies/page.tsx (6122 B, sha cb59bd66)
+uploaded app/movies/[id]/page.tsx (16606 B, sha 70f67913)
+uploaded app/movies/[id]/write/page.tsx (13234 B, sha 1b8a01ec)
+uploaded app/movies/[id]/review/page.tsx (9861 B, sha a8e00f55)
+uploaded app/movies/[id]/gates/page.tsx (19837 B, sha cf3c2c26)
+uploaded app/movies/[id]/story/page.tsx (10151 B, sha f161b1c4)
+uploaded app/movies/[id]/characters/page.tsx (13530 B, sha 10e83a2f)
+uploaded app/movies/[id]/library/page.tsx (7856 B, sha 8205e2f4)
+uploaded app/movies/[id]/storyboard/page.tsx (14844 B, sha 463c041b)
+uploaded app/movies/[id]/voices/page.tsx (12783 B, sha 86467bc9)
+uploaded app/movies/[id]/production/page.tsx (12464 B, sha fa0f7c5e)
+uploaded app/movies/films/page.tsx (6655 B, sha a15565e1)
+uploaded app/components/AppShell.tsx (10502 B, sha d1bf9e9a)
+uploaded app/components/CinematicTransition.tsx (3368 B, sha 1ca0604e)
+uploaded app/components/viewer/AnimationStateManager.tsx (6616 B, sha f6e63f7b)
+uploaded app/components/viewer/LightingAndEffects.tsx (2157 B, sha 98f33934)
+uploaded app/components/viewer/ReelScene.tsx (14385 B, sha 7412f8d5)
+uploaded app/components/viewer/ViewerCanvas.tsx (6337 B, sha 89201ff6)
+uploaded app/components/viewer/ViewerControls.tsx (7077 B, sha a28a6456)
+uploaded app/components/viewer/InteractiveCharacterViewer.tsx (6085 B, sha 1cdd8d0a)
+uploaded app/components/viewer/Storyboard3DViewer.tsx (2806 B, sha 931e5c08)
+uploaded app/components/viewer/CinematicScenePreview.tsx (2751 B, sha 71ffde4b)
+uploaded app/components/hero3d/AssetLoader.tsx (1087 B, sha c65856c0)
+uploaded app/components/hero3d/CameraController.tsx (1347 B, sha 5dc96637)
+uploaded app/components/hero3d/CinematicHero3D.tsx (6267 B, sha 173b1a9a)
+uploaded app/components/hero3d/HeroCanvas.tsx (2805 B, sha ae02f8f4)
+uploaded app/components/hero3d/MechanicalTransformationEngine.tsx (8245 B, sha c547d510)
+uploaded app/new/page.tsx (11557 B, sha eaa797f0)
+uploaded app/settings/page.tsx (3282 B, sha 59c1b778)
+uploaded lib/seed.ts (3160 B, sha 3eb88049)
+uploaded lib/store.ts (3768 B, sha d0aa8ac4)
+uploaded lib/mockgen.ts (24172 B, sha bf0ee712)
+uploaded lib/writing.ts (15161 B, sha c8fa0f5c)
+uploaded lib/libraries.ts (6541 B, sha 4cc59c10)
+uploaded lib/supabase.ts (5578 B, sha 35e0aef8)
+uploaded public/manifest.json (350 B, sha 3f3a4a1a)
+uploaded public/icon.svg (166 B, sha 050dd59b)
+uploaded public/favicon.ico (2632 B, sha d2a4a699)
+uploaded public/sw.js (529 B, sha a78aa6c3)
+uploaded public/hero3d/director.glb (85152 B, sha 43eb4577)
+uploaded public/hero3d/poster-director.jpg (25619 B, sha 7586afb5)
+uploaded public/hero3d/poster-camera.jpg (26260 B, sha aa9e214a)
+uploaded public/demo/screenplay.json (39355 B, sha 74745006)
+uploaded public/demo/characters.json (4309 B, sha f6185376)
+uploaded public/demo/voice-options.json (4869 B, sha 4dae44d7)
+uploaded public/demo/music.json (3032 B, sha 72027af1)
+uploaded public/demo/stills.json (2747 B, sha 6f6245b2)
+uploaded public/demo/manifest.json (1320 B, sha c12b35e0)
+uploaded public/demo/cue-timings-en.json (10286 B, sha 1b1076e6)
+uploaded public/demo/cue-timings-hi.json (13072 B, sha 57e72cf0)
+refs written to /home/hatch/workspace/story-to-screen-studio/scripts/../apps/web/.deploy-refs-preview.json
+{
+  "result": {
+    "deployment": {
+      "id": "dpl_CJj57pTgVnXwdYaWaaecqp3uVNRG",
+      "name": "story-to-screen-studio",
+      "url": "story-to-screen-studio-13hkvbudx-rtumma756.vercel.app",
+      "type": "LAMBDAS",
+      "state": "INITIALIZING",
+      "createdAt": 1796839093106,
+      "creator": {
+        "uid": "vStI0IhBZpuP3RgHz1H4dvPp",
+        "username": "rtumma756"
+      },
+      "project": {
+        "id": "prj_P2ahpxYR9ujbLI7fXV71TVD9kgRc",
+        "name": "story-to-screen-studio",
+        "framework": "nextjs"
+      },
+      "meta": {},
+      "alias": [],
+      "target": null,
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1796839093106,
+      "readyState": "INITIALIZING"
+    }
+  }
+}
