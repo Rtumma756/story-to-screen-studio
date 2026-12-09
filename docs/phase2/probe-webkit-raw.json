@@ -1,0 +1,211 @@
+{
+  "variant": "webkit-iphone",
+  "url": "http://127.0.0.1:3129/",
+  "waitMs": 75000,
+  "samples": [
+    {
+      "t": 6123,
+      "label": "5s",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 31860,
+      "label": "30s",
+      "state": {
+        "tier": "canvas",
+        "form": "camera",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 37698,
+      "label": "after-toggle",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 68880,
+      "label": "final",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2re9e0dzbulg3.css"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/34uj27_zmv66t.js"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2m7z1zbibcxn9.js"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3s36tl2-_917d.js"
+    },
+    {
+      "t": 92,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3f59deov-4q1z.js"
+    },
+    {
+      "t": 95,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/turbopack-2lihmh2pdnr2x.js"
+    },
+    {
+      "t": 95,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3kd0gwfm-w7nu.js"
+    },
+    {
+      "t": 95,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/01rxweprzb2l1.js"
+    },
+    {
+      "t": 95,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1s11c4jv19h_7.js"
+    },
+    {
+      "t": 479,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg",
+      "status": 200
+    },
+    {
+      "t": 485,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg",
+      "status": 200
+    },
+    {
+      "t": 2051,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3t639ewl1y0fw.js"
+    },
+    {
+      "t": 2051,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2u72it9usegg9.js"
+    },
+    {
+      "t": 2091,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/32q9a-y0wkd89.js"
+    },
+    {
+      "t": 2303,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2raswj4ycj52a.js"
+    },
+    {
+      "t": 2304,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2jsnlmyyl_dn3.js"
+    },
+    {
+      "t": 2307,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1-gy37_-wc5r-.js"
+    },
+    {
+      "t": 2307,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3_4n5dfio52dp.js"
+    },
+    {
+      "t": 2479,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/director.glb"
+    },
+    {
+      "t": 2564,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/director.glb",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    {
+      "t": 2780,
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "variant": "chromium-iphone",
+  "url": "http://127.0.0.1:3129/",
+  "waitMs": 75000,
+  "samples": [
+    {
+      "t": 5493,
+      "label": "5s",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 46184,
+      "label": "30s",
+      "state": {
+        "tier": "canvas",
+        "form": "camera",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 115894,
+      "label": "after-toggle",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 161783,
+      "label": "final",
+      "state": {
+        "tier": "canvas",
+        "form": "director",
+        "canvas": true,
+        "canvasSize": {
+          "w": 474,
+          "h": 474
+        },
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "false",
+        "scrollW": 390,
+        "innerW": 390,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2re9e0dzbulg3.css"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/34uj27_zmv66t.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2m7z1zbibcxn9.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3s36tl2-_917d.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3f59deov-4q1z.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/turbopack-2lihmh2pdnr2x.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3kd0gwfm-w7nu.js"
+    },
+    {
+      "t": 163,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/432poslseiwsc.js"
+    },
+    {
+      "t": 164,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1s11c4jv19h_7.js"
+    },
+    {
+      "t": 221,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg",
+      "status": 200
+    },
+    {
+      "t": 221,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg",
+      "status": 200
+    },
+    {
+      "t": 1016,
+      "kind": "FAILED",
+      "url": "http://127.0.0.1:3129/demo/videos/hero-1-opening.mp4",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "t": 1195,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2c3j69gj8a7_r.js"
+    },
+    {
+      "t": 1197,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2u72it9usegg9.js"
+    },
+    {
+      "t": 1198,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/32q9a-y0wkd89.js"
+    },
+    {
+      "t": 3992,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2jsnlmyyl_dn3.js"
+    },
+    {
+      "t": 3992,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1-gy37_-wc5r-.js"
+    },
+    {
+      "t": 3999,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3_4n5dfio52dp.js"
+    },
+    {
+      "t": 4008,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2raswj4ycj52a.js"
+    },
+    {
+      "t": 4204,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/director.glb"
+    },
+    {
+      "t": 4280,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/director.glb",
+      "status": 200
+    },
+    {
+      "t": 4295,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/draco/draco_wasm_wrapper.js"
+    },
+    {
+      "t": 4295,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/draco/draco_decoder.wasm"
+    },
+    {
+      "t": 4307,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/draco/draco_decoder.wasm",
+      "status": 200
+    },
+    {
+      "t": 4307,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/draco/draco_wasm_wrapper.js",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "consoleWarnings": [
+    {
+      "t": 4379,
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

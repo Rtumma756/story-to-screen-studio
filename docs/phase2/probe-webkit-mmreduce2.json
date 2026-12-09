@@ -1,0 +1,167 @@
+{
+  "variant": "webkit-mm-reduce",
+  "url": "http://127.0.0.1:3129/",
+  "waitMs": 60000,
+  "samples": [
+    {
+      "t": 6223,
+      "label": "5s",
+      "state": {
+        "tier": "poster-reduced-motion",
+        "form": "director",
+        "canvas": false,
+        "canvasSize": null,
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "true",
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 31932,
+      "label": "30s",
+      "state": {
+        "tier": "poster-reduced-motion",
+        "form": "director",
+        "canvas": false,
+        "canvasSize": null,
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "true",
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 36492,
+      "label": "after-toggle",
+      "state": {
+        "tier": "poster-reduced-motion",
+        "form": "camera",
+        "canvas": false,
+        "canvasSize": null,
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "true",
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    {
+      "t": 60003,
+      "label": "final",
+      "state": {
+        "tier": "poster-reduced-motion",
+        "form": "camera",
+        "canvas": false,
+        "canvasSize": null,
+        "h1": "From Imagination to the Big Screen.",
+        "reduceMotionAttr": "true",
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false,
+        "webgl2_exact": true,
+        "renderer": "WebKit WebGL"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "t": 69,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg"
+    },
+    {
+      "t": 69,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg"
+    },
+    {
+      "t": 69,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2re9e0dzbulg3.css"
+    },
+    {
+      "t": 69,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/34uj27_zmv66t.js"
+    },
+    {
+      "t": 72,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2m7z1zbibcxn9.js"
+    },
+    {
+      "t": 72,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3s36tl2-_917d.js"
+    },
+    {
+      "t": 72,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3f59deov-4q1z.js"
+    },
+    {
+      "t": 73,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/turbopack-2lihmh2pdnr2x.js"
+    },
+    {
+      "t": 73,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3kd0gwfm-w7nu.js"
+    },
+    {
+      "t": 73,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/432poslseiwsc.js"
+    },
+    {
+      "t": 73,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1s11c4jv19h_7.js"
+    },
+    {
+      "t": 259,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-director.jpg",
+      "status": 200
+    },
+    {
+      "t": 260,
+      "kind": "res",
+      "url": "http://127.0.0.1:3129/hero3d/poster-camera.jpg",
+      "status": 200
+    },
+    {
+      "t": 2259,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2jsnlmyyl_dn3.js"
+    },
+    {
+      "t": 2259,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/1-gy37_-wc5r-.js"
+    },
+    {
+      "t": 2262,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/2raswj4ycj52a.js"
+    },
+    {
+      "t": 2265,
+      "kind": "req",
+      "url": "http://127.0.0.1:3129/_next/static/chunks/3_4n5dfio52dp.js"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "consoleWarnings": []
+}
