@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "gates1": {
+      "projectId": "proj-mxgckxxe",
+      "charKeys": [
+        "narrator",
+        "teacher",
+        "seeker"
+      ],
+      "perChar": [
+        {
+          "key": "narrator",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        },
+        {
+          "key": "teacher",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        },
+        {
+          "key": "seeker",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        }
+      ],
+      "pills": [
+        "In review",
+        "Ready to approve",
+        "Look locked",
+        "Look locked",
+        "Look locked"
+      ],
+      "approveEnabled": true,
+      "approved": true,
+      "approvedShown": true
+    },
+    "gates2": {
+      "autoLinked": true,
+      "linked": [
+        "8/8",
+        "8/8",
+        "9/9",
+        "9/9",
+        "9/9",
+        "9/9",
+        "8/8"
+      ],
+      "approveEnabled": true,
+      "gate2Approved": true,
+      "approvedShown": true
+    },
+    "summary": {
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Gate Test 2\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nApproval gates\n\nPhase 5 Gate Test 2\n\nStep 3 of 3 — Summary — is it ready to render?\n\nGates summary\nSCENES ACCEPTED\nAll\nGATE 1 — CHARACTERS\nApproved\nGATE 2 — SCENE STILLS\nApproved\nGATE 3 — VOICES & MUSIC\nWeeks 4–6\n\nEvery character has a locked look.\n\nEvery shot links to a scene still.\n\nGate 3 (voices and music) arrives in Weeks 4–6 — it cannot be approved yet.\n\nRender this movie\n\nRendering is locked until all three gates are approved. Still waiting: Gate 3 (dialogue and music) is not approved yet.\n\nRender — locked until all three gates pass\n\nThere is no render pipeline yet — rendering is not possible before acceptance, by design. Gate "
+    },
+    "production": {
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Gate Test 2\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nProduction\n\nPhase 5 Gate Test 2\n\nProduction timeline\n✓ Story & screenplay\n114 words\n✓ Scene review\n7 of 7 scenes accepted\n✓ Gate 1 — characters\nEvery character has a locked look.\n✓ Gate 2 — scene stills\nEvery shot links to a scene still.\n○ Gate 3 — voices & music\nWeeks 4–6\n○ Render\nNo render pipeline yet (Weeks 6–8)\n○ Final film\nNot rendered yet\nWhere this film stands\nIn review\nSCENES ACCEPTED\n7 of 7\nSHOTS\n60 (60 ready · 0 planned)\nSTILLS LINKED\n60 of 60\nGATE 1 — CHARACTERS\nApproved\nGATE 2 — SCENE STILLS\nApproved\nGATE 3 — VOICES & MUSIC\nWeeks 4–6\nRUNTIME TARGET\n5:00\n\nRendering is locked until all three gates are approved. Still waitin"
+    }
+  }
+}

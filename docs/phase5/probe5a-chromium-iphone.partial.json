@@ -1,0 +1,94 @@
+{
+  "variant": "chromium-iphone",
+  "base": "http://127.0.0.1:3131",
+  "sections": {
+    "signedOut": {
+      "signedOutSettings": {
+        "url": "http://127.0.0.1:3131/signin",
+        "bodyLen": 10327,
+        "hasSignin": true
+      },
+      "signedOutMovies": {
+        "url": "http://127.0.0.1:3131/signin",
+        "bodyLen": 10323
+      }
+    },
+    "signedInSettings": {
+      "url": "http://127.0.0.1:3131/settings",
+      "bodyLen": 12925,
+      "hasProviders": true
+    },
+    "acts": {
+      "Act I — Beginning": 2,
+      "Act II — Middle": 3,
+      "Act III — End": 2
+    },
+    "move": {
+      "beforeOrder": [
+        "Scene 1 — The Question Nobody Asks · 0:38",
+        "Scene 2 — The First Revelation · 0:31",
+        "Scene 3 — The Gita After the Gita · 0:34",
+        "Scene 4 — A Different Seeker · 0:44",
+        "Scene 5 — The Man Who Lost Everything · 0:41",
+        "Scene 6 — The Greatest Battle Is Within · 1:07",
+        "Scene 7 — One Eternal Truth · 0:45"
+      ],
+      "moveClicked": true,
+      "notice": "Scene 3 — “The First Revelation” moved later — timeline and shots updated.",
+      "afterOrder": [
+        "Scene 1 — The Question Nobody Asks · 0:38",
+        "Scene 2 — The Gita After the Gita · 0:34",
+        "Scene 3 — The First Revelation · 0:31",
+        "Scene 4 — A Different Seeker · 0:44",
+        "Scene 5 — The Man Who Lost Everything · 0:41",
+        "Scene 6 — The Greatest Battle Is Within · 1:07",
+        "Scene 7 — One Eternal Truth · 0:45"
+      ],
+      "movedBack": true,
+      "noticeBack": "Scene 2 — “The First Revelation” moved earlier — timeline and shots updated.",
+      "restoredOrder": [
+        "Scene 1 — The Question Nobody Asks · 0:38",
+        "Scene 2 — The First Revelation · 0:31",
+        "Scene 3 — The Gita After the Gita · 0:34",
+        "Scene 4 — A Different Seeker · 0:44",
+        "Scene 5 — The Man Who Lost Everything · 0:41",
+        "Scene 6 — The Greatest Battle Is Within · 1:07",
+        "Scene 7 — One Eternal Truth · 0:45"
+      ]
+    },
+    "jsBytes": {
+      "movies-no3d": {
+        "total": 667787,
+        "files": [
+          "34uj27_zmv66t.js:13247",
+          "2m7z1zbibcxn9.js:26131",
+          "3s36tl2-_917d.js:165619",
+          "3f59deov-4q1z.js:229533",
+          "turbopack-2lihmh2pdnr2x.js:10548",
+          "3kd0gwfm-w7nu.js:13756",
+          "3_4n5dfio52dp.js:15411",
+          "2q3m_hvjqve-e.js:31194",
+          "3p4a0jv3pmqcl.js:18966",
+          "24jpder8kdm0n.js:143382"
+        ]
+      },
+      "characters-with-viewer": {
+        "total": 1455010,
+        "files": [
+          "34uj27_zmv66t.js:13247",
+          "2m7z1zbibcxn9.js:26131",
+          "3s36tl2-_917d.js:165619",
+          "3f59deov-4q1z.js:229533",
+          "turbopack-2lihmh2pdnr2x.js:10548",
+          "3kd0gwfm-w7nu.js:13756",
+          "2q3m_hvjqve-e.js:31194",
+          "3ylz29fd7bsla.js:24077",
+          "032saqa6j6nod.js:11924",
+          "2i4eh3q48hy_e.js:16532",
+          "0n0z9h7gz3v2-.js:907248",
+          "1k3yygkz39z_u.js:5201"
+        ]
+      }
+    }
+  }
+}

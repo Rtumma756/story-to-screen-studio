@@ -1,0 +1,32 @@
+{
+  "variant": "chromium-iphone",
+  "base": "http://127.0.0.1:3131",
+  "legs": [
+    {
+      "leg": "characters-1-mounted",
+      "usedJSHeapSizeMB": 14,
+      "totalJSHeapSizeMB": 21,
+      "canvases": 1
+    },
+    {
+      "leg": "movies-after-1",
+      "usedJSHeapSizeMB": 14,
+      "totalJSHeapSizeMB": 21,
+      "canvases": 0
+    },
+    {
+      "leg": "characters-2-mounted",
+      "usedJSHeapSizeMB": 14,
+      "totalJSHeapSizeMB": 21,
+      "canvases": 1
+    },
+    {
+      "leg": "movies-after-2",
+      "usedJSHeapSizeMB": 14,
+      "totalJSHeapSizeMB": 21,
+      "canvases": 0
+    }
+  ],
+  "pageErrors": [],
+  "crashes": []
+}

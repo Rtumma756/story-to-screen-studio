@@ -1,0 +1,64 @@
+{
+  "variant": "chromium-iphone",
+  "base": "http://127.0.0.1:3131",
+  "sections": {
+    "phase4": {
+      "charViewer5s": {
+        "tier": "poster-loading",
+        "canvas": true,
+        "viewerState": "idle/director/playing"
+      },
+      "refCards": [
+        {
+          "name": "Narrator",
+          "pill": "3D model not yet built",
+          "canvas": false
+        },
+        {
+          "name": "Krishna",
+          "pill": "3D model not yet built",
+          "canvas": false
+        },
+        {
+          "name": "Arjuna",
+          "pill": "3D model not yet built",
+          "canvas": false
+        },
+        {
+          "name": "Uddhava",
+          "pill": "3D model not yet built",
+          "canvas": false
+        },
+        {
+          "name": "Avanti Brahmin (Bhikshu)",
+          "pill": "3D model not yet built",
+          "canvas": false
+        }
+      ],
+      "charViewerTransformed": {
+        "tier": "canvas",
+        "canvas": true,
+        "viewerState": "transform/camera/playing"
+      },
+      "charViewerPresets": {
+        "tier": "canvas",
+        "canvas": true,
+        "viewerState": "transform/camera/playing"
+      },
+      "sceneViewer5s": {
+        "tier": "poster-loading",
+        "canvas": false,
+        "viewerState": "idle/director/orbit/playing"
+      },
+      "moveClicked2": true,
+      "sceneViewerMove": {
+        "tier": "poster-loading",
+        "canvas": false,
+        "viewerState": "idle/director/move/playing"
+      },
+      "ctaClicked": true,
+      "overlaySeen": true,
+      "afterTransitionUrl": "http://127.0.0.1:3131/new"
+    }
+  }
+}

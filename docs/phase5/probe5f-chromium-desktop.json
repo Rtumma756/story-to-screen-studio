@@ -1,0 +1,48 @@
+{
+  "base": "http://127.0.0.1:3131",
+  "projectId": "proj-mxgcjw9t",
+  "sections": {
+    "gates1": {
+      "projectId": "proj-mxgcjw9t",
+      "charKeys": [
+        "narrator",
+        "teacher",
+        "seeker"
+      ],
+      "perChar": [
+        {
+          "key": "narrator",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        },
+        {
+          "key": "teacher",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        },
+        {
+          "key": "seeker",
+          "filled": true,
+          "saved": true,
+          "locked": true
+        }
+      ],
+      "pills": [
+        "In review",
+        "Ready to approve",
+        "Look locked",
+        "Look locked",
+        "Look locked"
+      ],
+      "approveEnabled": true,
+      "approved": true,
+      "approvedShown": true
+    },
+    "production": {
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Gate Test 2\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nProduction\n\nPhase 5 Gate Test 2\n\nProduction timeline\n✓ Story & screenplay\n114 words\n✓ Scene review\n7 of 7 scenes accepted\n✓ Gate 1 — characters\nEvery character has a locked look.\n○ Gate 2 — scene stills\n60 shot(s) still need a scene still: S1-01, S1-02, S1-03, S1-04, S1-05, S1-06, S1-07, S1-08, S2-01, S2-02, S2-03, S2-04….\n○ Gate 3 — voices & music\nWeeks 4–6\n○ Render\nNo render pipeline yet (Weeks 6–8)\n○ Final film\nNot rendered yet\nWhere this film stands\nIn review\nSCENES ACCEPTED\n7 of 7\nSHOTS\n60 (0 ready · 60 planned)\nSTILLS LINKED\n0 of 60\nGATE 1 — CHARACTERS\nApproved\nGATE 2 — SCENE STILLS\nNot approved\nGATE 3 — VOICES & MUSIC\nWeeks 4–6"
+    }
+  },
+  "pageErrors": []
+}

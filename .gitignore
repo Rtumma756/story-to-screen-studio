@@ -13,3 +13,5 @@ apps/web/.env.local
 **/__pycache__/
 *.pyc
 .DS_Store
+docs/phase5/node_modules
+docs/phase5/*.log

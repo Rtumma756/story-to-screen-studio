@@ -1,0 +1,138 @@
+{
+  "variant": "chromium-desktop",
+  "base": "http://127.0.0.1:3131",
+  "sections": {
+    "new": {
+      "pickedA": true,
+      "created": true,
+      "afterCreateUrl": "http://127.0.0.1:3131/movies/proj-mxgccfoq/write",
+      "projectId": "proj-mxgccfoq"
+    },
+    "write": {
+      "writeStep1": true,
+      "wrote": true,
+      "screenplayWritten": true,
+      "url": "http://127.0.0.1:3131/movies/proj-mxgccfoq/review"
+    },
+    "review": {
+      "accepted": 7,
+      "allAccepted": true,
+      "continueEnabled": null
+    },
+    "gates1": {
+      "gate1Before": "Gate 1 — Character stills",
+      "locked": 0,
+      "gate1ApproveEnabled": false,
+      "gate1Approved": false,
+      "approvedShown": false
+    },
+    "gates2": {
+      "gate2ApproveEnabled": null,
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Test Film\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nApproval gates\n\nPhase 5 Test Film\n\nStep 1 of 3 — Gate 1 — Character stills\n\nGate 1 — Character stills\nWaiting\n\nEach character gets one locked look — stored once, reused in every shot. Edit any field, then lock the look. Editing a locked character unlocks it again.\n\nThese characters still need a locked look: Narrator, Teacher, Seeker.\n\nNarrator\nNot locked\n\nThe voice of the film\n\nLook\nCostume\nPersonality\nVoice style\nSave\nLock this look\nTeacher\nNot locked\n\nThe one who knows\n\nLook\nCostume\nPersonality\nVoice style\nSave\nLock this look\nSeeker\nNot locked\n\nThe one who asks\n\nLook\nCostume\nPersonality\nVoice style\nSave\nLock this look\nAdd a character\n"
+    },
+    "voices": {
+      "gate3": [
+        {
+          "disabled": true,
+          "title": "Voice choices are approved at Gate 3, which arrives in Weeks 4–6."
+        },
+        {
+          "disabled": true,
+          "title": "Voice choices are approved at Gate 3, which arrives in Weeks 4–6."
+        },
+        {
+          "disabled": true,
+          "title": "Voice choices are approved at Gate 3, which arrives in Weeks 4–6."
+        },
+        {
+          "disabled": true,
+          "title": "Music choices are approved at Gate 3, which arrives in Weeks 4–6."
+        },
+        {
+          "disabled": true,
+          "title": "Music choices are approved at Gate 3, which arrives in Weeks 4–6."
+        },
+        {
+          "disabled": true,
+          "title": "Music choices are approved at Gate 3, which arrives in Weeks 4–6."
+        }
+      ],
+      "audio": {
+        "present": true,
+        "src": "0.0.1:3131/demo/audio/track-scene-start-swear-on-thunder.mp3",
+        "playedTo": 0.541486,
+        "volume": 0.5,
+        "paused": true
+      },
+      "volumeSlider": {
+        "moved": true
+      },
+      "audioVolumeAfter": 0.3
+    },
+    "production": {
+      "renderDisabled": {
+        "disabled": true,
+        "text": "Render — locked until all three gates pass"
+      },
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Test Film\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nProduction\n\nPhase 5 Test Film\n\nProduction timeline\n✓ Story & screenplay\n114 words\n✓ Scene review\n7 of 7 scenes accepted\n○ Gate 1 — characters\nThese characters still need a locked look: Narrator, Teacher, Seeker.\n○ Gate 2 — scene stills\n60 shot(s) still need a scene still: S1-01, S1-02, S1-03, S1-04, S1-05, S1-06, S1-07, S1-08, S2-01, S2-02, S2-03, S2-04….\n○ Gate 3 — voices & music\nWeeks 4–6\n○ Render\nNo render pipeline yet (Weeks 6–8)\n○ Fina"
+    },
+    "films": {
+      "honestlyEmpty": true,
+      "snippet": "Story Studio\nSTUDIO\nMy Projects\nNew Film\nFinal Films\nSettings\nTHIS FILM\nStory & Screenplay\nStoryboard\nCharacters\nScene Library\nVoice & Music\nProduction\nTHIS FILM\nPhase 5 Test Film\nIn review\n\n7 of 7 scenes accepted\n\nOpen overview →\nSigned in as qa\nSign out\nFinal Films\n\nFinished films, ready to watch and share.\n\nNo finished films yet\n\nA film lands here once it has been rendered. Rendering arrives in Weeks 6–8 — until then, every film is still being written, reviewed or gated. Nothing here is a fin"
+    },
+    "overflowDesktop": {
+      "/": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/story": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/storyboard": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/characters": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/library": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/voices": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/production": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/write": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/review": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      },
+      "/gates": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "overflowX": false
+      }
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
