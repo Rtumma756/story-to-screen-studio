@@ -5,6 +5,8 @@ node_modules/
 docs/phase2/node_modules
 docs/phase4/node_modules
 docs/phase2/probe-*.png
+docs/phase4/probe*.png
+docs/phase4/qa-independent/*.png
 .next/
 apps/api/.venv/
 apps/api/__pycache__/
