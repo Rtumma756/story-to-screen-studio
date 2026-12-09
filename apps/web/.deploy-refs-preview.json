@@ -26,8 +26,8 @@
   },
   {
     "file": "app/globals.css",
-    "sha": "d4a6a3531536f39d358cbcabde3052f6c8c5916c",
-    "size": 24532
+    "sha": "dae4275ca759c2ed84c76a75e159fc19eab3a318",
+    "size": 25660
   },
   {
     "file": "app/page.tsx",
@@ -46,8 +46,8 @@
   },
   {
     "file": "app/movies/[id]/page.tsx",
-    "sha": "abe56338afbd4832a5204c4e9e4e2d9fb577c155",
-    "size": 12105
+    "sha": "70f6791307bbec91eb39e64a002969b1a68ab04e",
+    "size": 16606
   },
   {
     "file": "app/movies/[id]/write/page.tsx",
@@ -65,29 +65,44 @@
     "size": 19428
   },
   {
+    "file": "app/movies/[id]/story/page.tsx",
+    "sha": "b9e10f14cd17ba41de1e585b4043c8bb1571eb34",
+    "size": 9889
+  },
+  {
+    "file": "app/movies/[id]/characters/page.tsx",
+    "sha": "d62135828460b89c67e378c55e58189dad2b13db",
+    "size": 11914
+  },
+  {
+    "file": "app/movies/[id]/library/page.tsx",
+    "sha": "8205e2f4ba5476ae2fe13d7102a286b9ae34097e",
+    "size": 7856
+  },
+  {
     "file": "app/movies/[id]/storyboard/page.tsx",
-    "sha": "3dbe311c8fccf6f93825785ff9088d0eb9d45ec8",
-    "size": 5993
+    "sha": "00ae5fd1b8901a1372c44783f30a6aa50954e969",
+    "size": 13198
   },
   {
     "file": "app/movies/[id]/voices/page.tsx",
-    "sha": "47dc024732a71326fbfffade63880e68a9682732",
-    "size": 8013
+    "sha": "86467bc9da37b7b20a9b4a7ac4cc987b1334de15",
+    "size": 12783
   },
   {
     "file": "app/movies/[id]/production/page.tsx",
-    "sha": "3c7388f513f7c4127a2b237f70d459b5b6ead529",
-    "size": 6385
+    "sha": "fa0f7c5eeec5323cc718b8073a851de0bf793564",
+    "size": 12464
   },
   {
     "file": "app/movies/films/page.tsx",
-    "sha": "d72539653d4e5be36e713cc9d4433491aad24dc7",
-    "size": 3745
+    "sha": "a15565e13399cfe618d3c80517ea88848f282b3c",
+    "size": 6655
   },
   {
     "file": "app/components/AppShell.tsx",
-    "sha": "b75fecb4d875914acdec570f8386bf8eaeffc13f",
-    "size": 10135
+    "sha": "d1bf9e9a941470ab30717f7b30a63dcb6396b96e",
+    "size": 10502
   },
   {
     "file": "app/components/hero3d/AssetLoader.tsx",
@@ -141,8 +156,8 @@
   },
   {
     "file": "lib/writing.ts",
-    "sha": "8d8e5f3b758ece24e9473fa24e492a6316ca0a7a",
-    "size": 12930
+    "sha": "c8fa0f5c553d494f35a64733e1472e04da87c80e",
+    "size": 15161
   },
   {
     "file": "lib/libraries.ts",
