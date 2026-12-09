@@ -1,7 +1,7 @@
 # Phase 4 Build Notes — Advanced interactive experiences (rebuild-premium)
 
-**HEAD:** (see commits below) · **Preview:** (see deploy refs)
-**Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
+**HEAD:** `d4ec320` · **Preview:** https://story-to-screen-studio-nl46qp12r-rtumma756.vercel.app
+**Deployment:** `dpl_4bjKWuncmsm5p7Awoh29mTTyYjmb` (READY — all checked routes 200) · **Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
 
 ## What was built
 
