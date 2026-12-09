@@ -1,0 +1,216 @@
+{
+  "variant": "routes-signin",
+  "startedAt": "2026-12-09T15:10:54.440Z",
+  "checks": {
+    "routes-sweep-signed-out": {
+      "pass": false,
+      "bad": [
+        [
+          "settings",
+          {
+            "path": "/settings",
+            "initialStatus": 200,
+            "finalUrl": "/settings",
+            "bodyChars": 0
+          }
+        ]
+      ],
+      "all": {
+        "landing": {
+          "path": "/",
+          "initialStatus": 200,
+          "finalUrl": "/",
+          "bodyChars": 3080
+        },
+        "signin": {
+          "path": "/signin",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "movies": {
+          "path": "/movies",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "movie-detail": {
+          "path": "/movies/demo-four-gitas",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "write": {
+          "path": "/movies/demo-four-gitas/write",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "review": {
+          "path": "/movies/demo-four-gitas/review",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "gates": {
+          "path": "/movies/demo-four-gitas/gates",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "storyboard": {
+          "path": "/movies/demo-four-gitas/storyboard",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "voices": {
+          "path": "/movies/demo-four-gitas/voices",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "production": {
+          "path": "/movies/demo-four-gitas/production",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "films": {
+          "path": "/movies/films",
+          "initialStatus": 200,
+          "finalUrl": "/signin",
+          "bodyChars": 176
+        },
+        "new": {
+          "path": "/new",
+          "initialStatus": 200,
+          "finalUrl": "/signin?next=/new",
+          "bodyChars": 176
+        },
+        "settings": {
+          "path": "/settings",
+          "initialStatus": 200,
+          "finalUrl": "/settings",
+          "bodyChars": 0
+        }
+      }
+    },
+    "signin-demo-redirects-to-movies": {
+      "pass": false,
+      "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin"
+    },
+    "signed-in-shell-renders": {
+      "pass": false,
+      "sidebar": false,
+      "navItems": [],
+      "bodyHasMovies": false,
+      "blankShell": false
+    },
+    "signed-in-film-pages-render": {
+      "pass": false,
+      "filmBad": [
+        [
+          "/movies/demo-four-gitas",
+          {
+            "url": "/signin",
+            "shell": false,
+            "bodyChars": 176,
+            "heading": "Story-to-Screen Studio"
+          }
+        ],
+        [
+          "/movies/demo-four-gitas/storyboard",
+          {
+            "url": "/signin",
+            "shell": false,
+            "bodyChars": 176,
+            "heading": "Story-to-Screen Studio"
+          }
+        ],
+        [
+          "/movies/demo-four-gitas/voices",
+          {
+            "url": "/signin",
+            "shell": false,
+            "bodyChars": 176,
+            "heading": "Story-to-Screen Studio"
+          }
+        ],
+        [
+          "/movies/demo-four-gitas/production",
+          {
+            "url": "/signin",
+            "shell": false,
+            "bodyChars": 176,
+            "heading": "Story-to-Screen Studio"
+          }
+        ]
+      ],
+      "filmResults": {
+        "/movies/demo-four-gitas": {
+          "url": "/signin",
+          "shell": false,
+          "bodyChars": 176,
+          "heading": "Story-to-Screen Studio"
+        },
+        "/movies/demo-four-gitas/storyboard": {
+          "url": "/signin",
+          "shell": false,
+          "bodyChars": 176,
+          "heading": "Story-to-Screen Studio"
+        },
+        "/movies/demo-four-gitas/voices": {
+          "url": "/signin",
+          "shell": false,
+          "bodyChars": 176,
+          "heading": "Story-to-Screen Studio"
+        },
+        "/movies/demo-four-gitas/production": {
+          "url": "/signin",
+          "shell": false,
+          "bodyChars": 176,
+          "heading": "Story-to-Screen Studio"
+        }
+      }
+    },
+    "signin-page-errors": {
+      "pass": true,
+      "errors": []
+    },
+    "landing-internal-links": {
+      "pass": false,
+      "dead": [
+        [
+          "/",
+          "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+        ],
+        [
+          "/new",
+          "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+        ],
+        [
+          "/signin",
+          "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+        ],
+        [
+          "/movies",
+          "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+        ],
+        [
+          "/settings",
+          "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+        ]
+      ],
+      "checked": {
+        "/": "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r",
+        "/new": "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r",
+        "/signin": "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r",
+        "/movies": "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r",
+        "/settings": "ERR Error: apiRequestContext.get: write EPROTO 408D77ACB3710000:error:0A00010B:SSL r"
+      }
+    }
+  },
+  "notes": [],
+  "finishedAt": "2026-12-09T15:11:56.361Z"
+}

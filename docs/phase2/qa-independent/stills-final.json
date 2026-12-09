@@ -1,0 +1,83 @@
+{
+  "total": 15,
+  "bad": [],
+  "failedRequests": [],
+  "pass": true,
+  "stills": [
+    {
+      "src": "s1-1.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s2-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s3-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s4-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s1-1.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s1-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s1-3.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s1-4.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s2-1.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s2-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s2-3.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s3-1.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s3-2.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s4-1.png",
+      "ok": true,
+      "w": 1360
+    },
+    {
+      "src": "s4-2.png",
+      "ok": true,
+      "w": 1360
+    }
+  ]
+}

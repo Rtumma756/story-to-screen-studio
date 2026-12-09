@@ -62,10 +62,16 @@ export default function StoryPage() {
   const review = reviewSummary(sp);
   const appearances = characterAppearances(sp);
   const scenes = sp?.scenes ?? [];
-  // Acts are a reading aid: the film's scenes split into beginning,
-  // middle and end by position. They are not stored anywhere.
-  const actOf = (i: number, n: number): string =>
-    n <= 1 ? "Act I" : i < Math.ceil(n / 3) ? "Act I — Beginning" : i < n - Math.ceil(n / 3) ? "Act II — Middle" : "Act III — End";
+  // Acts are a reading aid: the film's scenes split into even thirds by
+  // position (beginning, middle, end). They are not stored anywhere.
+  // Boundaries round to the nearest scene so no act is a single scene
+  // while the others hold three (7 scenes -> 2 / 3 / 2, not 3 / 1 / 3).
+  const actOf = (i: number, n: number): string => {
+    if (n <= 1) return "Act I";
+    const first = Math.round(n / 3);
+    const second = Math.round((2 * n) / 3);
+    return i < first ? "Act I — Beginning" : i < second ? "Act II — Middle" : "Act III — End";
+  };
   const acts = ["Act I — Beginning", "Act II — Middle", "Act III — End"];
 
   return (
@@ -109,7 +115,7 @@ export default function StoryPage() {
             <h2 style={{ marginTop: 0 }}>Story structure</h2>
             <p>
               {scenes.length} scenes · {sp.shots.length} shots · {sp.screenplay_word_count} words · {mmss(sp.runtime_target_s)} target.
-              Acts below are a reading aid from scene position — beginning, middle, end — not stored data.
+              Acts below are a reading aid from scene position — beginning, middle, end, split into even thirds — not stored data.
             </p>
             {acts.map((act) => {
               const inAct = scenes.filter((_, i) => actOf(i, scenes.length) === act);

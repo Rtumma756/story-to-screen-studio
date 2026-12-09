@@ -1,0 +1,225 @@
+{
+  "variant": "chromium-desktop",
+  "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app",
+  "startedAt": "2026-12-09T15:17:21.757Z",
+  "checks": {
+    "headline-exact": {
+      "pass": true,
+      "text": "From Imagination to the Big Screen."
+    },
+    "sub-exact": {
+      "pass": true,
+      "text": "Create stories, build worlds, direct characters and bring your imagination to life with one intelligent filmmaking studio."
+    },
+    "ctas": {
+      "pass": true,
+      "cta1": "Create Your Film → -> /new",
+      "cta2": "Explore the Studio -> /movies"
+    },
+    "hero-layout-desktop-two-col": {
+      "pass": true,
+      "display": "grid",
+      "columns": "564px 460px",
+      "copyTop": 222.28125,
+      "stageTop": 161.5,
+      "copyLeft": 116,
+      "stageLeft": 704
+    },
+    "no-horizontal-overflow": {
+      "pass": true,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": 0
+    },
+    "asset-requests-seen": {
+      "pass": true,
+      "glbRequested": true,
+      "postersRequested": 2
+    },
+    "tier-canvas-mounts": {
+      "pass": true,
+      "tier": "canvas",
+      "form": "camera",
+      "canvas": true,
+      "canvasCount": 1,
+      "glb": {
+        "status": 200,
+        "bytes": 85152
+      },
+      "posters": {
+        "poster-director.jpg": {
+          "status": 200,
+          "bytes": 25619
+        },
+        "poster-camera.jpg": {
+          "status": 200,
+          "bytes": 26260
+        }
+      },
+      "msToCanvas": 37782
+    },
+    "glb-200": {
+      "pass": true,
+      "status": 200,
+      "bytes": 85152
+    },
+    "posters-200": {
+      "pass": true,
+      "poster-director.jpg": {
+        "status": 200,
+        "bytes": 25619
+      },
+      "poster-camera.jpg": {
+        "status": 200,
+        "bytes": 26260
+      }
+    },
+    "lazy-three-chunk-fetched-on-canvas": {
+      "pass": true,
+      "threeChunksFetched": [
+        "0p1-2nzrx0c7z.js",
+        "301mj15unhwf1.js",
+        "2_h0of1dlgj9c.js"
+      ]
+    },
+    "auto-transform-director-to-camera": {
+      "pass": true,
+      "tier": "canvas",
+      "form": "camera",
+      "canvas": true,
+      "canvasCount": 1
+    },
+    "manual-toggle-back-to-director": {
+      "pass": true,
+      "buttonBefore": "⇄ Transform back to director",
+      "tier": "canvas",
+      "form": "director",
+      "canvas": true,
+      "canvasCount": 1
+    },
+    "manual-toggle-to-camera-again": {
+      "pass": true,
+      "tier": "canvas",
+      "form": "camera",
+      "canvas": true,
+      "canvasCount": 1
+    },
+    "pointer-parallax-changes-render": {
+      "pass": false,
+      "note": "parallax probe error (screenshot/timeout under software GL)",
+      "error": "page.screenshot: Timeout 20000ms exceeded."
+    },
+    "storyboard-stills-loaded": {
+      "pass": false,
+      "count": 15,
+      "bad": [
+        {
+          "src": "s2-3.png",
+          "ok": false,
+          "w": 0,
+          "loading": "lazy"
+        },
+        {
+          "src": "s3-1.png",
+          "ok": false,
+          "w": 0,
+          "loading": "lazy"
+        },
+        {
+          "src": "s3-2.png",
+          "ok": false,
+          "w": 1360,
+          "loading": "lazy"
+        },
+        {
+          "src": "s4-1.png",
+          "ok": false,
+          "w": 0,
+          "loading": "lazy"
+        },
+        {
+          "src": "s4-2.png",
+          "ok": false,
+          "w": 1360,
+          "loading": "lazy"
+        }
+      ]
+    },
+    "demo-player-plays": {
+      "pass": true,
+      "paused": false,
+      "time": 1.616159,
+      "readyState": 4,
+      "src": "hero-1-opening.mp4",
+      "error": null
+    },
+    "console-errors": {
+      "pass": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "cta-create-redirects-signin": {
+      "pass": true,
+      "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin?next=/new"
+    },
+    "cta-explore-redirects-signin": {
+      "pass": true,
+      "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin"
+    },
+    "load-ms": {
+      "pass": true,
+      "ms": 14488
+    }
+  },
+  "notes": [
+    "screenshot /tmp/qa-phase2/chromium-desktop-canvas.png skipped: page.screenshot: Timeout 15000ms exceeded.",
+    "screenshot /tmp/qa-phase2/chromium-desktop-toggled.png skipped: page.screenshot: Timeout 15000ms exceeded.",
+    "real click on .hero-ghost timed out (locator.click: Timeout 12000ms exceeded.); falling back to DOM click"
+  ],
+  "requestUrls": [
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/icon.svg",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/hero3d/poster-director.jpg",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/hero3d/poster-camera.jpg",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/35ejclz1ez0rd.css",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/3cgj4troyf26w.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/0-wvlbv3f1gam.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/3ux1gsz0vbic7.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/006qkg50ofnex.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/turbopack-19dr8k-3m82lf.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/2sqgif55e-srk.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/0imhrjg0hjopv.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/3a2k9ha4hilz6.js",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-1.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/videos/hero-1-opening.mp4",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s2-2.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s3-2.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s4-2.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-2.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-3.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s1-4.png",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/stills/s2-1.png",
+    "https://vercel.live/_next-live/feedback/feedback.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/?_rsc=5CB68i4pnAekjehf",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/new?_rsc=5CB68i4pnAekjehf",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin?_rsc=5CB68i4pnAekjehf",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/movies?_rsc=5CB68i4pnAekjehf",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/0p1-2nzrx0c7z.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/301mj15unhwf1.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/2_h0of1dlgj9c.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/new?_rsc=q0pihU2nssNLn_Mu",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin?_rsc=E1dnBHL8kGn0RgvK",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/?_rsc=8nTjltbQWvg6NcbE",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/movies?_rsc=v27dTnOtqwv9AyOU",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/hero3d/director.glb",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/1oxxwh4fhx-bd.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/3ih20brhkf12m.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/2fdd5up3zb1_i.js",
+    "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/_next/static/immutable/chunks/1n20sj6hg8w4i.js",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/videos/hero-2-battlefield.mp4",
+    "https://raw.githubusercontent.com/Rtumma756/story-to-screen-studio/main/apps/web/public/demo/videos/hero-3-chariot.mp4"
+  ],
+  "finishedAt": "2026-12-09T15:20:36.048Z"
+}

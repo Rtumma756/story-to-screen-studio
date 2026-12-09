@@ -1,4 +1,10 @@
 node_modules/
+# Probe toolchain symlinks (playwright-core, shared from the AURI probe dir)
+# and regenerable probe screenshots — structured evidence lives in the
+# committed probe-*.json files and the QA reports, not in these.
+docs/phase2/node_modules
+docs/phase4/node_modules
+docs/phase2/probe-*.png
 .next/
 apps/api/.venv/
 apps/api/__pycache__/

@@ -1,0 +1,24 @@
+{
+  "settingsSignedOut": {
+    "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/settings",
+    "bodyChars": 0,
+    "bodyText": "",
+    "shellBlank": true,
+    "hasH1": false
+  },
+  "signinPage": {
+    "hasCreateAccount": true,
+    "bodyText": "Story-to-Screen Studio | Sign in to make your movie. | Email | Password | Sign in | New here? Create an account | Studio sign-in. | Your account is checked against the Studio's database."
+  },
+  "fakeCreds": {
+    "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin",
+    "error": "Invalid login credentials",
+    "localStorage": []
+  },
+  "signup": {
+    "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin",
+    "error": "Email address \"qa-phase2-test@example.com\" is invalid",
+    "bodyText": "Story-to-Screen Studio | Sign in to make your movie. | Email | Password | Email address \"qa-phase2-test@example.com\" is invalid | Create account | Already have an account? Sign in | Studio sign-in. | Your account is checked against the Studio's database. Creating an account signs you straight in — u",
+    "localStorage": []
+  }
+}

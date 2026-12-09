@@ -3,6 +3,13 @@
 **Builder:** Phase 2 builder · **Date:** Dec 9, 2026 · **Scope:** landing + first
 wow (3D hero) only. No Phase 3/4 work. No self-certification — independent QA
 verifies this afterwards.
+**Preview:** https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app
+**Deployment:** `dpl_GAUxzNr33nCEHQdpHzcf8LKoFwwW` (READY) · **Production untouched**
+(main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
+
+> Note (Phase 5): the deployment ID above was missing from these notes — it
+> lived only in commit `f00d124` and the Phase 2 QA report. Added here so
+> every phase's build notes carry its deployment ID.
 
 ## What was built
 

@@ -1,0 +1,8 @@
+{
+  "signup": {
+    "url": "https://story-to-screen-studio-8619jx5ih-rtumma756.vercel.app/signin",
+    "error": "Account created — check your email to confirm it, then sign in.",
+    "bodyText": "Story-to-Screen Studio | Sign in to make your movie. | Email | Password | Account created — check your email to confirm it, then sign in. | Create account | Already have an account? Sign in | Studio sign-in. | Your account is checked against the Studio's database. Creating an account signs you straight in — unless email confirmation is on, in which case check your email first.",
+    "localStorage": []
+  }
+}

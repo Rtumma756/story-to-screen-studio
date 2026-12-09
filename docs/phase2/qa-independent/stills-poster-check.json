@@ -1,0 +1,87 @@
+{
+  "stills-chromium-desktop": {
+    "total": 15,
+    "bad": [
+      {
+        "src": "s2-3.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s3-1.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s3-2.png",
+        "ok": false,
+        "w": 1360
+      },
+      {
+        "src": "s4-1.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s4-2.png",
+        "ok": false,
+        "w": 1360
+      }
+    ],
+    "failedRequests": [],
+    "pass": false
+  },
+  "stills-webkit-iphone": {
+    "total": 15,
+    "bad": [
+      {
+        "src": "s1-3.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s1-4.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s2-1.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s2-3.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s3-1.png",
+        "ok": false,
+        "w": 0
+      },
+      {
+        "src": "s4-1.png",
+        "ok": false,
+        "w": 0
+      }
+    ],
+    "failedRequests": [],
+    "pass": false
+  },
+  "webkit-mmreduce-toggle": {
+    "tier": "poster-reduced-motion",
+    "form0": "director",
+    "formAfterToggle": "camera",
+    "activePosterIndex": 1,
+    "formAfterToggleBack": "director",
+    "pass": true
+  },
+  "webkit-webglblocked-toggle": {
+    "tier": "poster-failed",
+    "form0": "director",
+    "formAfterToggle": "camera",
+    "activePosterIndex": 1,
+    "formAfterToggleBack": "director",
+    "pass": true
+  }
+}

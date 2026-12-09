@@ -66,10 +66,13 @@ export default function StoryboardPage() {
 
   function doMove(order: number, direction: -1 | 1) {
     if (!data) return;
+    // Capture the title before the move; the notice names the scene's NEW
+    // position (order + direction), not the stale pre-move number.
+    const movedTitle = data.screenplay?.scenes.find((s) => s.order === order)?.title;
     try {
       moveScene(data, order, direction);
       persist(data);
-      setNotice(`Scene ${order} moved ${direction === -1 ? "earlier" : "later"} — timeline and shots updated.`);
+      setNotice(`Scene ${order + direction}${movedTitle ? ` — “${movedTitle}”` : ""} moved ${direction === -1 ? "earlier" : "later"} — timeline and shots updated.`);
       setError("");
     } catch (e) {
       setError(e instanceof Error ? e.message : "That scene could not be moved.");
