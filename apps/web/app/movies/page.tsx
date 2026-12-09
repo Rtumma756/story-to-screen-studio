@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ensureSeeded, getSession, readProjects, signOut } from "@/lib/store";
+import AppShell from "@/app/components/AppShell";
+import { ensureSeeded, getSession, readProjects } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { STATUS_LABELS, mmss, stillUrl } from "@/lib/seed";
 import { getSupabaseSession, isSupabaseConfigured, listProjectsRemote } from "@/lib/supabase";
@@ -69,19 +70,9 @@ export default function MoviesPage() {
   });
 
   return (
-    <main className="page">
-      <header className="topbar">
-        <div>
-          <div className="brand">
-            <img src="/icon.svg" alt="" />
-            Story Studio
-          </div>
-          <div className="hello">Hello, {session.name} — what story today?</div>
-        </div>
-        <button className="linkbtn" onClick={() => { signOut(); router.replace("/signin"); }}>
-          Sign out
-        </button>
-      </header>
+    <AppShell>
+      <h1 style={{ marginBottom: 4 }}>My Movies</h1>
+      <p style={{ color: "var(--muted)", marginTop: 0 }}>Hello, {session.name} — what story today?</p>
 
       <input
         className="search"
@@ -165,11 +156,6 @@ export default function MoviesPage() {
         </div>
       ) : null}
 
-      <nav className="bottomnav" aria-label="Main">
-        <Link href="/movies" className="active">My Movies</Link>
-        <Link href="/new">New Movie</Link>
-        <Link href="/settings">Settings</Link>
-      </nav>
-    </main>
+    </AppShell>
   );
 }

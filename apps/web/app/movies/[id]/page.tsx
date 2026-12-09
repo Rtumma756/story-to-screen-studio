@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { getSession, loadDemoDetail, loadJson, readProjects } from "@/lib/store";
 import type { ProjectSummary, SeedScreenplay, SeedShot } from "@/lib/seed";
 import { STATUS_LABELS, audioUrl, mmss, stillUrl, videoUrl } from "@/lib/seed";
@@ -75,17 +76,17 @@ export default function ProjectDetailPage() {
   }, [id, router]);
 
   if (loading) {
-    return <main className="page"><div className="card"><p>Opening the movie…</p></div></main>;
+    return <AppShell projectId={id}><div className="card"><p>Opening the movie…</p></div></AppShell>;
   }
   if (error || !project) {
     return (
-      <main className="page">
+      <AppShell projectId={id}>
         <div className="empty">
           <h2>Could not open this movie</h2>
           <p>{error || "Something went wrong."}</p>
           <Link className="btn" href="/movies">Back to My Movies</Link>
         </div>
-      </main>
+      </AppShell>
     );
   }
 
@@ -113,7 +114,7 @@ export default function ProjectDetailPage() {
   const gates = pdata ? gateStatus(pdata) : null;
 
   return (
-    <main className="page">
+    <AppShell projectId={id}>
       {isDemo ? (
         <img className="hero" src={stillUrl("s1-3.png")} alt="The Many Gitas — a starfield with one faint golden light" />
       ) : null}
@@ -269,15 +270,6 @@ export default function ProjectDetailPage() {
           })}
         </>
       ) : null}
-
-      {/* Back navigation lives in the bottom nav ("My Movies"); a second
-          sticky Back button here overlapped page content and duplicated the
-          empty-state button on non-demo movies. */}
-      <nav className="bottomnav" aria-label="Main">
-        <Link href="/movies" className="active">My Movies</Link>
-        <Link href="/new">New Movie</Link>
-        <Link href="/settings">Settings</Link>
-      </nav>
-    </main>
+    </AppShell>
   );
 }

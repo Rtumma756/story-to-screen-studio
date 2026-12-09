@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { getSession, readProjects } from "@/lib/store";
 import type { ProjectSummary, SeedScene } from "@/lib/seed";
 import { mmss } from "@/lib/seed";
@@ -109,7 +110,7 @@ export default function ReviewPage() {
   }
 
   if (loading) {
-    return <main className="page"><div className="card"><p>Opening the review…</p></div></main>;
+    return <AppShell projectId={id}><div className="card"><p>Opening the review…</p></div></AppShell>;
   }
   if (!project) return null;
 
@@ -119,7 +120,7 @@ export default function ReviewPage() {
   (sp?.shots ?? []).forEach((s) => shotsByScene.set(s.scene, (shotsByScene.get(s.scene) ?? 0) + 1));
 
   return (
-    <main className="page">
+    <AppShell projectId={id}>
       <h1 style={{ marginBottom: 4 }}>Review the screenplay</h1>
       <p style={{ color: "var(--muted)", marginTop: 0 }}>{project.title}</p>
 
@@ -225,12 +226,6 @@ export default function ReviewPage() {
           ) : null}
         </>
       )}
-
-      <nav className="bottomnav" aria-label="Main">
-        <Link href="/movies">My Movies</Link>
-        <Link href="/new">New Movie</Link>
-        <Link href="/settings">Settings</Link>
-      </nav>
-    </main>
+    </AppShell>
   );
 }

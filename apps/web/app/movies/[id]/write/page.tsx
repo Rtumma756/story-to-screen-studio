@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { getSession, readProjects, writeProjects } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { mmss } from "@/lib/seed";
@@ -172,11 +173,11 @@ export default function WritePage() {
   }
 
   if (!project) {
-    return <main className="page"><div className="card"><p>Opening the movie…</p></div></main>;
+    return <AppShell projectId={id}><div className="card"><p>Opening the movie…</p></div></AppShell>;
   }
 
   return (
-    <main className="page">
+    <AppShell projectId={id}>
       <h1 style={{ marginBottom: 4 }}>Write the screenplay</h1>
       <p style={{ color: "var(--muted)", marginTop: 0 }}>{project.title}</p>
       <div className="steps" aria-hidden="true">
@@ -310,6 +311,6 @@ export default function WritePage() {
       <p style={{ textAlign: "center", marginTop: 12 }}>
         <Link href={`/movies/${project.id}`}>Cancel — back to the movie</Link>
       </p>
-    </main>
+    </AppShell>
   );
 }

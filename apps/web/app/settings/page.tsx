@@ -2,8 +2,8 @@
 
 /* P9 settings pattern (TEMPLATES.md): grouped sections, provider list with
    plain-words status. No keys are stored in Weeks 1-2 — mock providers only. */
-import Link from "next/link";
 import { useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 const PROVIDERS = [
@@ -17,7 +17,7 @@ const PROVIDERS = [
 export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   return (
-    <main className="page">
+    <AppShell>
       <h1 style={{ marginBottom: 4 }}>Settings</h1>
       <p style={{ color: "var(--muted)", marginTop: 0 }}>Providers, account, and the demo.</p>
 
@@ -56,12 +56,6 @@ export default function SettingsPage() {
         No provider keys are stored in Weeks 1–2, and no paid service is wired.
         Keys land in Settings only when a free-tier provider is connected.
       </div>
-
-      <nav className="bottomnav" aria-label="Main">
-        <Link href="/movies">My Movies</Link>
-        <Link href="/new">New Movie</Link>
-        <Link href="/settings" className="active">Settings</Link>
-      </nav>
-    </main>
+    </AppShell>
   );
 }

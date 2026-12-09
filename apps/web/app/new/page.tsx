@@ -4,6 +4,7 @@
    a single Next button, step indicator naming the current step. */
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { addProject, getSession } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { createProjectRemote, getSupabaseSession, isSupabaseConfigured } from "@/lib/supabase";
@@ -179,7 +180,7 @@ export default function NewMoviePage() {
   }
 
   return (
-    <main className="page">
+    <AppShell>
       <h1 style={{ marginBottom: 4 }}>New Movie</h1>
       <div className="steps" aria-hidden="true">
         <div className={`step${step >= 1 ? " done" : ""}`} />
@@ -293,6 +294,6 @@ export default function NewMoviePage() {
             Creating the movie is what clears the draft. */}
         <a href="/movies">Cancel — back to My Movies</a>
       </p>
-    </main>
+    </AppShell>
   );
 }

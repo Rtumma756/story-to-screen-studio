@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppShell from "@/app/components/AppShell";
 import { getSession, readProjects } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { mmss, stillUrl } from "@/lib/seed";
@@ -39,6 +40,13 @@ export default function GatesPage() {
       router.replace("/signin");
       return;
     }
+    // Deep link from the shell nav (?step=1 Characters, ?step=2 Scene
+    // Library, ?step=3 Summary). The shell uses a plain <a> for these
+    // links so this mount effect runs on every step change.
+    try {
+      const s = new URLSearchParams(window.location.search).get("step");
+      if (s === "1" || s === "2" || s === "3") setStep(Number(s));
+    } catch { /* malformed query — stay on step 1 */ }
     const found = readProjects().find((p) => p.id === id);
     if (!found) {
       router.replace("/movies");
@@ -171,7 +179,7 @@ export default function GatesPage() {
   }
 
   if (loading) {
-    return <main className="page"><div className="card"><p>Opening the gates…</p></div></main>;
+    return <AppShell projectId={id}><div className="card"><p>Opening the gates…</p></div></AppShell>;
   }
   if (!project) return null;
 
@@ -195,7 +203,7 @@ export default function GatesPage() {
   };
 
   return (
-    <main className="page">
+    <AppShell projectId={id}>
       <h1 style={{ marginBottom: 4 }}>Approval gates</h1>
       <p style={{ color: "var(--muted)", marginTop: 0 }}>{project.title}</p>
       <div className="steps" aria-hidden="true">
@@ -411,12 +419,6 @@ export default function GatesPage() {
           <Link href={`/movies/${id}`}>Cancel — back to the movie</Link>
         </p>
       ) : null}
-
-      <nav className="bottomnav" aria-label="Main">
-        <Link href="/movies">My Movies</Link>
-        <Link href="/new">New Movie</Link>
-        <Link href="/settings">Settings</Link>
-      </nav>
-    </main>
+    </AppShell>
   );
 }
