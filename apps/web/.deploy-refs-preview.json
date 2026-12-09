@@ -26,13 +26,13 @@
   },
   {
     "file": "app/globals.css",
-    "sha": "dae4275ca759c2ed84c76a75e159fc19eab3a318",
-    "size": 25660
+    "sha": "95944280d7eb9bf3c60af89acba8bb33ee3853aa",
+    "size": 28230
   },
   {
     "file": "app/page.tsx",
-    "sha": "4192d28dd93e1183cafa6e02c9f27cecbdb6c229",
-    "size": 14014
+    "sha": "28bc6458cf668a1472e61ae906c23b37198e6860",
+    "size": 14317
   },
   {
     "file": "app/signin/page.tsx",
@@ -71,8 +71,8 @@
   },
   {
     "file": "app/movies/[id]/characters/page.tsx",
-    "sha": "d62135828460b89c67e378c55e58189dad2b13db",
-    "size": 11914
+    "sha": "6af6321c6cfe6e2f2bfdc94ebc3281858636b612",
+    "size": 13172
   },
   {
     "file": "app/movies/[id]/library/page.tsx",
@@ -81,8 +81,8 @@
   },
   {
     "file": "app/movies/[id]/storyboard/page.tsx",
-    "sha": "00ae5fd1b8901a1372c44783f30a6aa50954e969",
-    "size": 13198
+    "sha": "42d0a99f52cba5feb0664216a1dd91582085ea7e",
+    "size": 14556
   },
   {
     "file": "app/movies/[id]/voices/page.tsx",
@@ -103,6 +103,51 @@
     "file": "app/components/AppShell.tsx",
     "sha": "d1bf9e9a941470ab30717f7b30a63dcb6396b96e",
     "size": 10502
+  },
+  {
+    "file": "app/components/CinematicTransition.tsx",
+    "sha": "1ca0604e3c0f0bb5d5ecaef112a96c09fcb2c724",
+    "size": 3368
+  },
+  {
+    "file": "app/components/viewer/AnimationStateManager.tsx",
+    "sha": "f6e63f7b326c115d666b72234745144e4a39d494",
+    "size": 6616
+  },
+  {
+    "file": "app/components/viewer/LightingAndEffects.tsx",
+    "sha": "98f339344f842ed935f5cbc863a0620de3dd0274",
+    "size": 2157
+  },
+  {
+    "file": "app/components/viewer/ReelScene.tsx",
+    "sha": "7412f8d50922f4c01dea18fbb1226902be44c788",
+    "size": 14385
+  },
+  {
+    "file": "app/components/viewer/ViewerCanvas.tsx",
+    "sha": "89201ff60ff2532d94166dac8afbcde0dca67dd7",
+    "size": 6337
+  },
+  {
+    "file": "app/components/viewer/ViewerControls.tsx",
+    "sha": "a28a6456e27cbf91a8325ab52645dc84f611ecf9",
+    "size": 7077
+  },
+  {
+    "file": "app/components/viewer/InteractiveCharacterViewer.tsx",
+    "sha": "1cdd8d0a817b398e96cda83732683f062a95cbe8",
+    "size": 6085
+  },
+  {
+    "file": "app/components/viewer/Storyboard3DViewer.tsx",
+    "sha": "931e5c083b5c11ce91358714642cdb37b0c34316",
+    "size": 2806
+  },
+  {
+    "file": "app/components/viewer/CinematicScenePreview.tsx",
+    "sha": "71ffde4b1ceca3f8ad1fae200819224775f51a45",
+    "size": 2751
   },
   {
     "file": "app/components/hero3d/AssetLoader.tsx",
@@ -131,8 +176,8 @@
   },
   {
     "file": "app/new/page.tsx",
-    "sha": "6aaec04c594ab775f2aa267bf612452876ba138d",
-    "size": 11299
+    "sha": "eaa797f0700c60362b109ccf3107e22f48047d95",
+    "size": 11557
   },
   {
     "file": "app/settings/page.tsx",
