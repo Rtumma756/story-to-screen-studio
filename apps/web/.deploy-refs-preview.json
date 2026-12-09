@@ -1,13 +1,13 @@
 [
   {
     "file": "package.json",
-    "sha": "38776b88338796fc75b0b482a1f2cbdf64549357",
-    "size": 348
+    "sha": "4d1b4ca939f54da58ee34dbbadedee7819f541ad",
+    "size": 496
   },
   {
     "file": "package-lock.json",
-    "sha": "11ee53b57ae04209bfd3528299f464b5beb4e9d5",
-    "size": 40050
+    "sha": "70aa0c1aead7b3fe156f3411ca574deffaa2e9a5",
+    "size": 67875
   },
   {
     "file": "next.config.ts",
@@ -21,18 +21,18 @@
   },
   {
     "file": "app/layout.tsx",
-    "sha": "2cabfb2e2766358fadf8af77ad1141a253d465b1",
-    "size": 891
+    "sha": "a6cc008081eb4c96568a0a166195fe407425fee1",
+    "size": 1628
   },
   {
     "file": "app/globals.css",
-    "sha": "b29d14ad2eeb0f243074f32f152aa0e854db4480",
-    "size": 21395
+    "sha": "d4a6a3531536f39d358cbcabde3052f6c8c5916c",
+    "size": 24532
   },
   {
     "file": "app/page.tsx",
-    "sha": "a1725af464fa0e81f8426ffaf92f040210bd22de",
-    "size": 12936
+    "sha": "4192d28dd93e1183cafa6e02c9f27cecbdb6c229",
+    "size": 14014
   },
   {
     "file": "app/signin/page.tsx",
@@ -86,8 +86,33 @@
   },
   {
     "file": "app/components/AppShell.tsx",
-    "sha": "3921cbc46d34e0630867897bc9ca90db3a4dc619",
-    "size": 9618
+    "sha": "b75fecb4d875914acdec570f8386bf8eaeffc13f",
+    "size": 10135
+  },
+  {
+    "file": "app/components/hero3d/AssetLoader.tsx",
+    "sha": "c65856c0dfb57a08ca3ad3c86a90f048cf33720a",
+    "size": 1087
+  },
+  {
+    "file": "app/components/hero3d/CameraController.tsx",
+    "sha": "5dc96637eb4e11046335d399831420c2a160a434",
+    "size": 1347
+  },
+  {
+    "file": "app/components/hero3d/CinematicHero3D.tsx",
+    "sha": "173b1a9a010e8b495a2f9b398fc99762684c8ea2",
+    "size": 6267
+  },
+  {
+    "file": "app/components/hero3d/HeroCanvas.tsx",
+    "sha": "ae02f8f4a8a5e9a599c19fac13843636e91d3a30",
+    "size": 2805
+  },
+  {
+    "file": "app/components/hero3d/MechanicalTransformationEngine.tsx",
+    "sha": "c547d510a2ec8085ad92d34e941134057190fd6b",
+    "size": 8245
   },
   {
     "file": "app/new/page.tsx",
@@ -143,6 +168,21 @@
     "file": "public/sw.js",
     "sha": "a78aa6c3dd8f4046fe867f8a4d0572a0f7e4b876",
     "size": 529
+  },
+  {
+    "file": "public/hero3d/director.glb",
+    "sha": "43eb4577243d1b8a79741fd74cefc0051ee896c0",
+    "size": 85152
+  },
+  {
+    "file": "public/hero3d/poster-director.jpg",
+    "sha": "7586afb541cba2b6d91d9da7f666ac6702ef3f53",
+    "size": 25619
+  },
+  {
+    "file": "public/hero3d/poster-camera.jpg",
+    "sha": "aa9e214a1aaa035585da1ccfc98a023e9f503763",
+    "size": 26260
   },
   {
     "file": "public/demo/screenplay.json",
