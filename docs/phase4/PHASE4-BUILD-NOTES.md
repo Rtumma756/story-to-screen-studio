@@ -1,7 +1,13 @@
 # Phase 4 Build Notes — Advanced interactive experiences (rebuild-premium)
 
-**HEAD:** `d4ec320` · **Preview:** https://story-to-screen-studio-nl46qp12r-rtumma756.vercel.app
-**Deployment:** `dpl_4bjKWuncmsm5p7Awoh29mTTyYjmb` (READY — all checked routes 200) · **Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
+**HEAD:** `a2fa188` (Phase 4) + BUG-1 fix below · **Preview (Phase 4):** https://story-to-screen-studio-nl46qp12r-rtumma756.vercel.app
+**Deployment (Phase 4):** `dpl_4bjKWuncmsm5p7Awoh29mTTyYjmb` (READY — all checked routes 200) · **Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
+
+## BUG-1 fix (Phase 2 QA, High) — signed-out /settings was a blank page
+- **Bug:** signed-out `/settings` rendered a completely blank page (URL stayed `/settings`, body 0 chars, only a blank AppShell div). Root cause: `settings/page.tsx` had no session redirect, while the Phase 2 AppShell sliver fix returns a blank shell when signed out, assuming "the page itself still redirects" — false here. In Phase 1 the page rendered content. The landing links `/settings`, so a public visitor hit a blank page in one click.
+- **Fix** (commit `4e3a3f2`): added the same `useEffect` + `router.replace("/signin")` redirect `/movies` uses to `settings/page.tsx`. One file, no other change.
+- **Re-probe** (`docs/phase4/probe-bug1.mjs`, WebKit): local build — signed-out `/settings` → `/signin` (434 body chars, sign-in form present), signed-in `/settings` → renders Settings with providers (1,290 chars), 0 errors. **Preview re-deploy** `dpl_6dvfR6BnJM4F4cB5QT2xjLaS8Jh8` (https://story-to-screen-studio-kdmirofxl-rtumma756.vercel.app, READY) — signed-out → `/signin` (sign-in form present), signed-in → Settings with providers (1,296 chars), 0 errors. Note: the fresh Preview was slow on first hit (cold start ~42 s for the first curl; the probe needed its goto timeout raised 60 s → 180 s). That is cold-start latency, not the bug.
+- **Current Preview (with BUG-1 fix):** https://story-to-screen-studio-kdmirofxl-rtumma756.vercel.app — QA should use this one, not the Phase 4-only Preview above.
 
 ## What was built
 

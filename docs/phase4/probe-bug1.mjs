@@ -19,7 +19,7 @@ const ctxOut = await browser.newContext({ viewport: { width: 390, height: 844 },
 const pageOut = await ctxOut.newPage();
 const errorsOut = [];
 pageOut.on("pageerror", (e) => errorsOut.push(String(e).slice(0, 300)));
-await pageOut.goto(`${base}/settings`, { waitUntil: "domcontentloaded", timeout: 60000 });
+await pageOut.goto(`${base}/settings`, { waitUntil: "domcontentloaded", timeout: 180000 });
 await sleep(4000);
 const signedOut = await pageOut.evaluate(() => ({
   url: location.pathname,
@@ -27,7 +27,7 @@ const signedOut = await pageOut.evaluate(() => ({
   h1: document.querySelector("h1")?.textContent?.trim() || null,
   hasSigninForm: !!document.querySelector('form, input[type="email"]'),
 }));
-await pageOut.screenshot({ timeout: 60000, path: `${outPrefix}-signedout.png` });
+await pageOut.screenshot({ timeout: 180000, path: `${outPrefix}-signedout.png` });
 await ctxOut.close();
 
 // Signed IN: demo session in localStorage.
@@ -40,7 +40,7 @@ await ctxIn.addInitScript(() => {
 const pageIn = await ctxIn.newPage();
 const errorsIn = [];
 pageIn.on("pageerror", (e) => errorsIn.push(String(e).slice(0, 300)));
-await pageIn.goto(`${base}/settings`, { waitUntil: "domcontentloaded", timeout: 60000 });
+await pageIn.goto(`${base}/settings`, { waitUntil: "domcontentloaded", timeout: 180000 });
 await sleep(4000);
 const signedIn = await pageIn.evaluate(() => ({
   url: location.pathname,
@@ -48,7 +48,7 @@ const signedIn = await pageIn.evaluate(() => ({
   h1: document.querySelector("h1")?.textContent?.trim() || null,
   hasProviders: document.body.innerText.includes("Model providers"),
 }));
-await pageIn.screenshot({ timeout: 60000, path: `${outPrefix}-signedin.png` });
+await pageIn.screenshot({ timeout: 180000, path: `${outPrefix}-signedin.png` });
 await ctxIn.close();
 await browser.close();
 
