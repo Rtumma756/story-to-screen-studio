@@ -21,8 +21,8 @@
   },
   {
     "file": "app/layout.tsx",
-    "sha": "a6cc008081eb4c96568a0a166195fe407425fee1",
-    "size": 1628
+    "sha": "db074183eb34fc5608bd1cd992a76824174fd55d",
+    "size": 1767
   },
   {
     "file": "app/globals.css",
@@ -61,8 +61,8 @@
   },
   {
     "file": "app/movies/[id]/gates/page.tsx",
-    "sha": "745af1a7a8d5f65587241f71d6be24d87d23585a",
-    "size": 19428
+    "sha": "cf3c2c26ca8948b45642c15076b3d02a8a0c5a3a",
+    "size": 19837
   },
   {
     "file": "app/movies/[id]/story/page.tsx",
@@ -71,8 +71,8 @@
   },
   {
     "file": "app/movies/[id]/characters/page.tsx",
-    "sha": "6af6321c6cfe6e2f2bfdc94ebc3281858636b612",
-    "size": 13172
+    "sha": "10e83a2f20e44b65104ff9ba26fbe01ae56eb18b",
+    "size": 13530
   },
   {
     "file": "app/movies/[id]/library/page.tsx",
@@ -221,8 +221,13 @@
   },
   {
     "file": "public/icon.svg",
-    "sha": "dc90dfda3adebd55ec3498859218b6d2c6042d5c",
-    "size": 163
+    "sha": "050dd59b1ff59d9052d57ba0cd74dcb1caafcf89",
+    "size": 166
+  },
+  {
+    "file": "public/favicon.ico",
+    "sha": "d2a4a6991c9d13717c4f959fc380de767ea7f204",
+    "size": 2632
   },
   {
     "file": "public/sw.js",
