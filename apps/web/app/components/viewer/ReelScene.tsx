@@ -29,6 +29,7 @@ import {
   useAnimationState,
   type CameraPreset,
   type ClipName,
+  type DirectorForm,
 } from "./AnimationStateManager";
 import { lightingSpec } from "./LightingAndEffects";
 
@@ -36,17 +37,26 @@ const CLIP = { entrance: "entrance", idle: "idle", transform: "transform" } as c
 
 /** Camera preset positions + what each one looks at. The close-up
     looks at the FACE (y ≈ 1.9, the lens), not the chest — looking at
-    the chest from 2.6 away cropped the head out of frame. */
+    the chest from 2.6 away cropped the head out of frame. In camera
+    form the lens sits LOWER (y ≈ 1.15 at the transform end pose,
+    measured from the GLB), so the close-up looks at the lens there
+    instead — the director-form target cropped it half out of frame
+    (Phase 4 QA BUG-2). No other preset is per-form. */
 const PRESET_POSITIONS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
   wide: { pos: [0, 1.3, 6.5], target: [0, 1.1, 0] },
   front: { pos: [0, 1.15, 4.4], target: [0, 1.15, 0] },
   side: { pos: [5.2, 1.3, 0.8], target: [0, 1.1, 0] },
   close: { pos: [0, 1.9, 2.8], target: [0, 1.9, 0] },
 };
-function presetView(preset: CameraPreset, zoom: number): { pos: THREE.Vector3; target: THREE.Vector3 } {
+function presetView(preset: CameraPreset, zoom: number, form: DirectorForm = "director"): { pos: THREE.Vector3; target: THREE.Vector3 } {
   const p = PRESET_POSITIONS[preset];
-  const target = new THREE.Vector3(...p.target);
-  const pos = new THREE.Vector3(...p.pos);
+  // Close-up is per-form: director form looks at the face (y ≈ 1.9),
+  // camera form looks at the lens (y ≈ 1.15). The camera height moves
+  // with the target so the framing stays level.
+  const lookY = preset === "close" && form === "camera" ? 1.15 : p.target[1];
+  const camY = preset === "close" && form === "camera" ? 1.15 : p.pos[1];
+  const target = new THREE.Vector3(p.target[0], lookY, p.target[2]);
+  const pos = new THREE.Vector3(p.pos[0], camY, p.pos[2]);
   // zoom > 1 moves the camera closer along the preset ray.
   return { pos: target.clone().add(pos.sub(target).divideScalar(zoom)), target };
 }
@@ -154,7 +164,7 @@ function CameraRig({ controlsRef }: { controlsRef: React.RefObject<OrbitControls
   // then hand back to orbit.
   useFrame((_, delta) => {
     if (state.cameraMode !== "preset") return;
-    const { pos, target } = presetView(state.cameraPreset, state.zoom);
+    const { pos, target } = presetView(state.cameraPreset, state.zoom, state.form);
     const k = 1 - Math.exp(-delta * 3);
     camera.position.lerp(pos, k);
     camera.lookAt(target);
@@ -173,7 +183,7 @@ function CameraRig({ controlsRef }: { controlsRef: React.RefObject<OrbitControls
     const controls = controlsRef.current;
     if (controls) controls.enabled = false;
     const proxy = { t: 0 };
-    const views = (["wide", "close", "side"] as const).map((p) => presetView(p, state.zoom));
+    const views = (["wide", "close", "side"] as const).map((p) => presetView(p, state.zoom, state.form));
     camera.position.copy(views[0].pos);
     camera.lookAt(views[0].target);
     moveTween.current = gsap.to(proxy, {

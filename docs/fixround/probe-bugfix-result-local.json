@@ -1,0 +1,108 @@
+{
+ "base": "http://127.0.0.1:3211",
+ "mode": "local",
+ "favicon": {
+  "status": 200,
+  "contentType": "image/x-icon"
+ },
+ "landingConsoleErrors": [],
+ "bug2": {
+  "beforeTransform": {
+   "state": "idle/director/playing",
+   "tier": "canvas",
+   "chips": [
+    "Drafting",
+    "Gate 1 ready to approve",
+    "Real 3D · 3 clips",
+    "3D model not yet built",
+    "3D model not yet built",
+    "3D model not yet built"
+   ]
+  },
+  "afterTransform": {
+   "state": "transform/camera/playing",
+   "tier": "canvas",
+   "chips": [
+    "Drafting",
+    "Gate 1 ready to approve",
+    "Real 3D · 3 clips",
+    "3D model not yet built",
+    "3D model not yet built",
+    "3D model not yet built"
+   ]
+  },
+  "cameraCloseup": {
+   "state": "transform/camera/playing",
+   "tier": "canvas",
+   "chips": [
+    "Drafting",
+    "Gate 1 ready to approve",
+    "Real 3D · 3 clips",
+    "3D model not yet built",
+    "3D model not yet built",
+    "3D model not yet built"
+   ]
+  },
+  "afterTransformBack": {
+   "state": "idle/director/playing",
+   "tier": "canvas",
+   "chips": [
+    "Drafting",
+    "Gate 1 ready to approve",
+    "Real 3D · 3 clips",
+    "3D model not yet built",
+    "3D model not yet built",
+    "3D model not yet built"
+   ]
+  },
+  "directorCloseup": {
+   "state": "idle/director/playing",
+   "tier": "canvas",
+   "chips": [
+    "Drafting",
+    "Gate 1 ready to approve",
+    "Real 3D · 3 clips",
+    "3D model not yet built",
+    "3D model not yet built",
+    "3D model not yet built"
+   ]
+  },
+  "overflow390": {
+   "sw": 390,
+   "iw": 390
+  }
+ },
+ "bug3": {
+  "tier": "poster-failed",
+  "state": "idle/director/playing",
+  "glbReqs": [],
+  "glbFetchCount": 0
+ },
+ "bug1": {
+  "settingsUrl": "http://127.0.0.1:3211/signin",
+  "pass": true
+ },
+ "routes": {
+  "/": 200,
+  "/movies": 200,
+  "/movies/demo-four-gitas": 200,
+  "/movies/demo-four-gitas/characters": 200,
+  "/movies/demo-four-gitas/story": 200,
+  "/movies/demo-four-gitas/storyboard": 200,
+  "/movies/demo-four-gitas/voices": 200,
+  "/movies/demo-four-gitas/library": 200,
+  "/movies/demo-four-gitas/production": 200,
+  "/movies/demo-four-gitas/write": 200,
+  "/movies/demo-four-gitas/review": 200,
+  "/movies/demo-four-gitas/gates": 200,
+  "/movies/films": 200,
+  "/new": 200,
+  "/settings": 200,
+  "/signin": 200
+ },
+ "pageErrors": [],
+ "failedRequests": [
+  "http://127.0.0.1:3211/demo/videos/hero-1-opening.mp4 :: net::ERR_ABORTED"
+ ],
+ "allConsoleErrors": []
+}
