@@ -30,7 +30,7 @@
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -171,14 +171,27 @@ audio { width: 100%; margin: 8px 0; }
   padding: 12px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
   background: var(--bg);
 }
-.hero-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); white-space: nowrap; }
+.hero-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
 .hero-brand img { width: 32px; height: 32px; border-radius: 8px; }
 .hero-links { display: none; gap: 4px; margin-left: 8px; }
 .hero-links a { color: var(--muted); font-weight: 600; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
 .hero-links a:hover { color: var(--text); }
-.hero-nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.hero-nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .hero-signin { color: var(--text); font-weight: 600; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
 .hero-cta { width: auto; }
+.hero-cta-short { display: none; }
+/* D1 (QA hero landing): at 390px the full brand text (~230px) + "Sign In"
+   + "Start Creating Free" CTA is ~500px of flex content in a 390px
+   viewport. On small screens the brand collapses to its icon and the nav
+   CTA shortens to "Start Free" — measured fit: 32 (icon) + 12 (gap) +
+   ~72 (Sign In) + 8 (gap) + ~107 (Start Free) ≈ 231px ≤ 358px of nav
+   content width at 390px. The overflow-x guard above is a backstop only. */
+@media (max-width: 767px) {
+  .hero-nav { gap: 12px; }
+  .hero-brand-text { display: none; }
+  .hero-cta-full { display: none; }
+  .hero-cta-short { display: inline; }
+}
 @media (min-width: 768px) { .hero-links { display: flex; } }
 .hero-dark {
   background: radial-gradient(120% 100% at 50% 0%, #2b2350 0%, #171226 45%, #0d0a18 100%);

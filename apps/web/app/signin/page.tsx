@@ -10,6 +10,34 @@ import { isSupabaseConfigured, signInWithPassword, signUpWithPassword } from "@/
 
 const SUPABASE_MODE = isSupabaseConfigured();
 
+/* D2 (QA hero landing) + D4/D5 (re-QA): /new bounces signed-out users
+   here with ?next=/new, and sign-in should return them to the wizard
+   they asked for. Only same-origin internal paths are honoured. The
+   value is never trusted raw: it is parsed with new URL() against the
+   current origin, which normalises backslashes and percent-encoded
+   slashes the way the browser will — so "/\evil.com" parses to
+   http://evil.com/ (rejected: foreign origin) and "/%2Fevil.com"
+   decodes to "//evil.com" (rejected: not a real internal route).
+   Anything else falls back to /movies. No param → /movies, as before. */
+function safeReturnTo(): string {
+  try {
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (!next) return "/movies";
+    const parsed = new URL(next, window.location.origin);
+    if (parsed.origin !== window.location.origin) return "/movies";
+    // Decode the pathname the way the browser will see it, then require
+    // a plain single-slash internal route shape.
+    const decoded = decodeURIComponent(parsed.pathname);
+    if (!decoded.startsWith("/") || decoded.startsWith("//") || decoded.includes("\\")) {
+      return "/movies";
+    }
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch {
+    // Malformed value (e.g. undecodable % escapes) → default.
+    return "/movies";
+  }
+}
+
 export default function SignInPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -41,7 +69,7 @@ export default function SignInPage() {
         } else {
           await signInWithPassword(email.trim(), password);
         }
-        router.push("/movies");
+        router.push(safeReturnTo());
       } catch (err) {
         setError(err instanceof Error ? err.message : "Sign-in did not work. Try again.");
         setBusy(false);
@@ -49,7 +77,7 @@ export default function SignInPage() {
       return;
     }
     signInDemo(email.trim());
-    router.push("/movies");
+    router.push(safeReturnTo());
   }
 
   return (

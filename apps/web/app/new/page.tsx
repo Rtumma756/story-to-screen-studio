@@ -80,7 +80,7 @@ export default function NewMoviePage() {
   const [resumed, setResumed] = useState(false);
 
   useEffect(() => {
-    if (!getSession()) router.replace("/signin");
+    if (!getSession()) router.replace("/signin?next=/new");
   }, [router]);
 
   // Resume a saved draft, if one exists.

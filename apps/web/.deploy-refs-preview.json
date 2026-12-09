@@ -26,18 +26,18 @@
   },
   {
     "file": "app/globals.css",
-    "sha": "d5922d3f1600afd0f03f98e65bb5460cc07933af",
-    "size": 9676
+    "sha": "ae095e017231781e429b07c3543ae74c7c7dd6af",
+    "size": 16763
   },
   {
     "file": "app/page.tsx",
-    "sha": "57681329f8e1de238439a36b2a2af9e10400f9be",
-    "size": 1658
+    "sha": "e7c3372dcd1b170a5b998084d9569e50a9aef0cc",
+    "size": 12370
   },
   {
     "file": "app/signin/page.tsx",
-    "sha": "e7591ffdb1e975096bac0a51e9e151f0ab77d898",
-    "size": 4879
+    "sha": "17d8e9c1ed634b22b31d47569c8cf12f3b78c067",
+    "size": 6251
   },
   {
     "file": "app/movies/page.tsx",
@@ -66,8 +66,8 @@
   },
   {
     "file": "app/new/page.tsx",
-    "sha": "4cfb74ac23d6ced31f4fedfe859ad782aaf1c812",
-    "size": 11248
+    "sha": "76f3ec86d579f4e15a317abeea419592a6e6a415",
+    "size": 11258
   },
   {
     "file": "app/settings/page.tsx",

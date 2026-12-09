@@ -108,7 +108,7 @@ export default function LandingPage() {
       <header className="hero-nav">
         <Link className="hero-brand" href="/">
           <img src="/icon.svg" alt="" width={32} height={32} />
-          <span>Story-to-Screen Studio</span>
+          <span className="hero-brand-text">Story-to-Screen Studio</span>
         </Link>
         <nav className="hero-links" aria-label="Main">
           <Link href="/new">Create</Link>
@@ -117,7 +117,10 @@ export default function LandingPage() {
         </nav>
         <div className="hero-nav-actions">
           <Link className="hero-signin" href="/signin">Sign In</Link>
-          <Link className="btn small hero-cta" href="/new">Start Creating Free</Link>
+          <Link className="btn small hero-cta" href="/new">
+            <span className="hero-cta-full">Start Creating Free</span>
+            <span className="hero-cta-short">Start Free</span>
+          </Link>
         </div>
       </header>
 
