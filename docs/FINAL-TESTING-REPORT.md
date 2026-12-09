@@ -99,7 +99,7 @@ Vercel connector (`query day connector grant`) — see §5.
 | GLB (`director.glb`) | 85,152 B |
 | Posters | 25,619 B + 26,260 B |
 | Local first hit (`next start`) | **1.55 s** |
-| Fresh Preview first hit | **~42 s (Phase 4, not re-measured in Phase 5)** — consistent with Vercel cold start, not app code; needs re-timing on the new Preview |
+| Fresh Preview first hit | **7.6 s** (200) on the Phase 5 Preview — the Phase 4 ~42 s figure was **not reproduced**; warm landing 5.2 s, warm storyboard 2.4 s (via this VM's egress proxy — upper bounds) |
 | Mount/unmount leak check | JS heap 14 → 14 → 14 → 14 MB over 2 viewer cycles; canvases 1 → 0 → 1 → 0 — **no leak** |
 | DPR caps / offscreen pause / disposal | Verified in code and live: DPR 1.5 mobile / 2 desktop, `frameloop="never"` offscreen, PMREM + GSAP tweens disposed on unmount, GLB cached once (85 KB, shared) |
 
@@ -111,7 +111,7 @@ WebP/JPEG would save ~70–80%. Hero videos are 5–12.7 MB each
 ## 6. Not tested (owed — the SHIP condition)
 
 - **WebKit variants** (iPhone, reduced-motion, WebGL-blocked): WebKit cannot launch in this VM incarnation (missing system gstreamer libs after a VM restart mid-session). Must be re-run where WebKit works.
-- **Live Preview (Phase 5 deploy):** the deploy was still uploading at report time (see §7); all 19 routes + first-hit timing on the new Preview are owed by QA. The previous Preview with the BUG-1 fix is https://story-to-screen-studio-kdmirofxl-rtumma756.vercel.app (`dpl_6dvfR6BnJM4F4cB5QT2xjLaS8Jh8`) — it does **not** contain the Phase 5 fixes.
+- **Live Preview (Phase 5 deploy):** verified — https://story-to-screen-studio-qca7mg74y-rtumma756.vercel.app (`dpl_8icBpThK3d5XeqYnsN66Si2dSSop`): 19/19 routes 200, N1/N2 code present in the served chunks, GLB/poster/media 200, first hit 7.6 s. Interactive live-browser UAT on the Preview is still owed by QA. The previous Preview with the BUG-1 fix is https://story-to-screen-studio-kdmirofxl-rtumma756.vercel.app (`dpl_6dvfR6BnJM4F4cB5QT2xjLaS8Jh8`) — it does **not** contain the Phase 5 fixes.
 - **Supabase-mode sign-in:** unchanged code path, not re-exercised (no env vars in this VM).
 - **Mode B import tap-through:** not re-driven live in Phase 5 (code + pytest unchanged since earlier QA).
 - **Real-Safari phone test (user):** final proof for the 3D viewers — Playwright Chromium is software GL and cannot settle it.
@@ -127,16 +127,22 @@ WebP/JPEG would save ~70–80%. Hero videos are 5–12.7 MB each
 | 3 | https://story-to-screen-studio-kyskmtrb7-rtumma756.vercel.app | `dpl_GhZYeYB32mV7asWzGtTVUH5TBxG8` |
 | 4 | https://story-to-screen-studio-nl46qp12r-rtumma756.vercel.app | `dpl_4bjKWuncmsm5p7Awoh29mTTyYjmb` |
 | 4 + BUG-1 fix | https://story-to-screen-studio-kdmirofxl-rtumma756.vercel.app | `dpl_6dvfR6BnJM4F4cB5QT2xjLaS8Jh8` |
-| 5 | _pending — deploy in flight at report time_ | _pending_ |
+| 5 | https://story-to-screen-studio-qca7mg74y-rtumma756.vercel.app | `dpl_8icBpThK3d5XeqYnsN66Si2dSSop` |
 
 Phase 5 deploy notes: `scripts/deploy_vercel.py --deploy --target preview`
 uploads ~60 files at ~15 s each (~15 min total). The first attempt failed
 on the 2nd file (`upload_file failed: Error: query day connector grant`);
-a single-file upload then succeeded, so a second full attempt was started
-in the background. If the grant error recurs, the deploy is blocked on
-the Vercel connector, not on the code. `NEXT_PUBLIC_MEDIA_BASE` was not
-changed; the deploy script's FILES list needed no extension (only
-existing files changed; new files are docs-only).
+a single-file upload then succeeded, and a second full attempt completed:
+deployment `dpl_8icBpThK3d5XeqYnsN66Si2dSSop`,
+https://story-to-screen-studio-qca7mg74y-rtumma756.vercel.app. Live-verified
+after deploy: 19/19 routes 200; the served story chunk contains "even
+thirds" (N1) and the storyboard chunk contains the new move-notice code
+(N2); GLB 200 (85,152 B), poster 200 (25,619 B), GitHub-raw still 200
+(904,539 B); first hit 7.6 s, warm landing 5.2 s, warm storyboard 2.4 s
+(measured through this VM's egress proxy — upper bounds, not clean
+Vercel numbers). `NEXT_PUBLIC_MEDIA_BASE` was not changed; the deploy
+script's FILES list needed no extension (only existing files changed;
+new files are docs-only).
 
 ## 8. Remaining work
 

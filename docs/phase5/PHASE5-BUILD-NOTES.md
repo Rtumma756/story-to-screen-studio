@@ -4,9 +4,10 @@
 the four Phase 3 QA nits, optimization audit, full testing sweep, final
 testing report. **No new features.** No self-certification — independent QA
 verifies this afterwards.
-**HEAD:** `052591b` (fix round; testing-report commit follows) ·
-**Preview:** _pending — deploy in progress, see below_ ·
-**Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
+**HEAD:** `052591b` (fix round) + `0aab7d8` (report + probes) ·
+**Preview:** https://story-to-screen-studio-qca7mg74y-rtumma756.vercel.app
+**Deployment:** `dpl_8icBpThK3d5XeqYnsN66Si2dSSop` (READY — all 19 routes
+200; see §5) · **Production untouched** (main / `dpl_8AJf1ASrY2PLDwowzgwv8e4iE78n`).
 
 ## 1. Fix round — the four Phase 3 QA nits (commit `052591b`, pushed)
 
@@ -66,13 +67,14 @@ verifies this afterwards.
   The GLB stays cached by drei's `useGLTF` (one 85 KB copy shared by
   hero + both viewers — a deliberate cache, not a leak).
 - **Cold start:** the Phase 4 builder's ~42 s first hit on a fresh Preview
-  could **not** be re-measured in Phase 5 (VM egress to the public web
-  was down for most of the session; `git push` worked intermittently).
-  Local `next start` first hit: **1.55 s**. Nothing in the app explains
-  42 s — first paint serves static chunks + one JSON — so the Phase 4
-  figure remains consistent with a Vercel cold start of a fresh Preview
-  deployment, not app code. QA should time the first hit on the new
-  Preview and record it.
+  was **not reproduced**: first hit on the Phase 5 Preview was **7.6 s**
+  (200), warm landing 5.2 s, warm storyboard 2.4 s (all measured from
+  this VM through its egress proxy, which dominates these timings — treat
+  them as upper bounds, not clean Vercel numbers). Local `next start`
+  first hit: **1.55 s**. Nothing in the app explains 42 s — first paint
+  serves static chunks + one JSON — so the Phase 4 figure remains
+  consistent with a Vercel cold start of a fresh Preview deployment, not
+  app code.
 - **Low-end / reduced-motion / fallback tiers:** reduced-motion and
   WebGL-blocked tiers could **not** be re-run in Phase 5 — the VM was
   restarted mid-session and the new incarnation lacks the system
@@ -138,9 +140,9 @@ Probe scripts + JSON evidence in `docs/phase5/` (`probe-phase5*.mjs`,
   VM restart (`probe4-webkit-iphone-characters-5s.png`: Reel renders in
   3D on the characters page at 390 px). Phase 4's own probes covered
   these tiers; they need a re-run where WebKit works.
-- **Live Preview routes + cold-start timing:** the Phase 5 Preview deploy
-  was still in flight at report time (see §5); routes + first-hit timing
-  on the new Preview are owed by QA.
+- **Live Preview routes + cold-start timing:** verified on the Phase 5
+  Preview in §5 (19/19 routes 200; first hit 7.6 s). Interactive
+  live-browser UAT on the Preview is still owed by QA.
 - **Supabase-mode sign-in:** unchanged code path, not re-exercised (no
   env vars in this VM — demo mode only).
 - **Real-Safari phone test (user):** still the final proof for the 3D
@@ -156,12 +158,16 @@ Probe scripts + JSON evidence in `docs/phase5/` (`probe-phase5*.mjs`,
 - Preview deploy via `scripts/deploy_vercel.py --deploy --target preview`:
   first attempt failed on the 2nd file (`upload_file failed: Error: query
   day connector grant`); a single-file upload re-test then succeeded in
-  ~15 s, so a second full attempt was started in the background. **At
-  report time it is still uploading (~60 files × ~15 s each).** The
-  deployment ID + URL will be recorded in
-  `docs/FINAL-TESTING-REPORT.md` and these notes once it lands — if the
-  grant error recurs, the deploy is blocked on the Vercel connector, not
-  on the code (the build is green and the routes are verified locally).
+  ~15 s, and a second full attempt completed: **deployment
+  `dpl_8icBpThK3d5XeqYnsN66Si2dSSop`**,
+  https://story-to-screen-studio-qca7mg74y-rtumma756.vercel.app.
+  Live-verified after deploy: **all 19 routes 200**; the served story
+  chunk contains "even thirds" (N1) and the storyboard chunk contains the
+  new move-notice code (N2); GLB 200 (85,152 B), poster 200 (25,619 B),
+  GitHub-raw still 200 (904,539 B — matches the Phase 1 figure); landing
+  HTML carries `raw.githubusercontent.com` media URLs, so
+  `NEXT_PUBLIC_MEDIA_BASE` is set on the deployment. First hit 7.6 s,
+  warm landing 5.2 s, warm storyboard 2.4 s (via this VM's egress proxy).
 - `NEXT_PUBLIC_MEDIA_BASE` was not changed (still set on the Vercel
   project from earlier phases); the deploy script's FILES list needed no
   extension (only existing files changed; new files are docs-only).

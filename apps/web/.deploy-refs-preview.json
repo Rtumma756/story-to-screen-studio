@@ -66,8 +66,8 @@
   },
   {
     "file": "app/movies/[id]/story/page.tsx",
-    "sha": "b9e10f14cd17ba41de1e585b4043c8bb1571eb34",
-    "size": 9889
+    "sha": "f161b1c44f0fe8a601bf94c2ec45795e0e263f50",
+    "size": 10151
   },
   {
     "file": "app/movies/[id]/characters/page.tsx",
@@ -81,8 +81,8 @@
   },
   {
     "file": "app/movies/[id]/storyboard/page.tsx",
-    "sha": "42d0a99f52cba5feb0664216a1dd91582085ea7e",
-    "size": 14556
+    "sha": "463c041ba1dbca77cfb79f0e10c95cbabfe8a1b9",
+    "size": 14844
   },
   {
     "file": "app/movies/[id]/voices/page.tsx",
