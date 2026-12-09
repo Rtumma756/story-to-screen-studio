@@ -5,8 +5,7 @@
    (/movies/[id]/characters, /movies/[id]/library); the gates wizard
    (/movies/[id]/gates) is still where approval happens and is linked
    from the workspaces. A gates page open on step 1 or 2 still lights
-   the matching nav item. */
-
+   the matching nav item.
    Project-scoped items resolve to the film in the URL (/movies/[id]/…).
    Anywhere else they resolve to the last film opened on this device
    (localStorage `s2s.last-project.v1`, set whenever a film page opens);
