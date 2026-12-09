@@ -307,7 +307,7 @@ audio { width: 100%; margin: 8px 0; }
 .shell-film-name { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
 .shell-topbar .linkbtn { margin-left: auto; flex-shrink: 0; }
 .shell-navstrip {
-  position: sticky; top: 53px; z-index: 19;
+  position: sticky; top: 65px; z-index: 19;
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
 }

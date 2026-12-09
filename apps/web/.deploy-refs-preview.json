@@ -21,18 +21,18 @@
   },
   {
     "file": "app/layout.tsx",
-    "sha": "92111e6ae44f2fe8a4c84467b16d56e0dc68e67b",
+    "sha": "2cabfb2e2766358fadf8af77ad1141a253d465b1",
     "size": 891
   },
   {
     "file": "app/globals.css",
-    "sha": "ae095e017231781e429b07c3543ae74c7c7dd6af",
-    "size": 16763
+    "sha": "7c8d77f97629975bfd57d2559c082ff79beb9e41",
+    "size": 21395
   },
   {
     "file": "app/page.tsx",
-    "sha": "e7c3372dcd1b170a5b998084d9569e50a9aef0cc",
-    "size": 12370
+    "sha": "a1725af464fa0e81f8426ffaf92f040210bd22de",
+    "size": 12936
   },
   {
     "file": "app/signin/page.tsx",
@@ -41,38 +41,63 @@
   },
   {
     "file": "app/movies/page.tsx",
-    "sha": "983eec5c3725bf708bb11b0afa2bcbd03d92aea4",
-    "size": 6565
+    "sha": "cb59bd665e9ed9405cb7034fe5028788bd26d417",
+    "size": 6122
   },
   {
     "file": "app/movies/[id]/page.tsx",
-    "sha": "406a1ccf46e3f4c51754b08fe0b567c9462f3074",
-    "size": 12462
+    "sha": "abe56338afbd4832a5204c4e9e4e2d9fb577c155",
+    "size": 12105
   },
   {
     "file": "app/movies/[id]/write/page.tsx",
-    "sha": "ee9e1862222f9642b875327edec1e00acd51e439",
-    "size": 13172
+    "sha": "1b8a01ec4a3a97e550acf2928d9fc5e3ab0ec93b",
+    "size": 13234
   },
   {
     "file": "app/movies/[id]/review/page.tsx",
-    "sha": "48e8f01312f9ca77b198fe61c978a05d2cd924fc",
-    "size": 10001
+    "sha": "a8e00f55e941d85a99e051dd3cfbbb983948a179",
+    "size": 9861
   },
   {
     "file": "app/movies/[id]/gates/page.tsx",
-    "sha": "2ce4682fd3f0b3c4a835325eb6df1559b2126d4d",
-    "size": 19158
+    "sha": "745af1a7a8d5f65587241f71d6be24d87d23585a",
+    "size": 19428
+  },
+  {
+    "file": "app/movies/[id]/storyboard/page.tsx",
+    "sha": "3dbe311c8fccf6f93825785ff9088d0eb9d45ec8",
+    "size": 5993
+  },
+  {
+    "file": "app/movies/[id]/voices/page.tsx",
+    "sha": "47dc024732a71326fbfffade63880e68a9682732",
+    "size": 8013
+  },
+  {
+    "file": "app/movies/[id]/production/page.tsx",
+    "sha": "3c7388f513f7c4127a2b237f70d459b5b6ead529",
+    "size": 6385
+  },
+  {
+    "file": "app/movies/films/page.tsx",
+    "sha": "d72539653d4e5be36e713cc9d4433491aad24dc7",
+    "size": 3745
+  },
+  {
+    "file": "app/components/AppShell.tsx",
+    "sha": "3921cbc46d34e0630867897bc9ca90db3a4dc619",
+    "size": 9618
   },
   {
     "file": "app/new/page.tsx",
-    "sha": "76f3ec86d579f4e15a317abeea419592a6e6a415",
-    "size": 11258
+    "sha": "6aaec04c594ab775f2aa267bf612452876ba138d",
+    "size": 11299
   },
   {
     "file": "app/settings/page.tsx",
-    "sha": "832aa2328ccd998daf088493f178bca9f81e55d3",
-    "size": 2984
+    "sha": "4801c35dea5fb03013d36e10af284b0de82b39e1",
+    "size": 2774
   },
   {
     "file": "lib/seed.ts",
