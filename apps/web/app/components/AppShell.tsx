@@ -70,6 +70,7 @@ export default function AppShell({
   const params = useParams();
   const router = useRouter();
   const [session, setSession] = useState<{ email: string; name: string } | null>(null);
+  const [checked, setChecked] = useState(false);
   const [pid, setPid] = useState<string | null>(null);
   const [gatesStep, setGatesStep] = useState<number | null>(null);
 
@@ -77,6 +78,7 @@ export default function AppShell({
   // last film opened on this device. The gates step comes from ?step=.
   useEffect(() => {
     setSession(getSession());
+    setChecked(true);
     const fromUrl = (projectId ?? (typeof params.id === "string" ? params.id : null)) || null;
     if (fromUrl) {
       try { window.localStorage.setItem(LAST_PROJECT_KEY, fromUrl); } catch { /* best-effort */ }
@@ -146,6 +148,15 @@ export default function AppShell({
         {item.label}
       </Link>
     );
+  }
+
+  // Sliver fix (Phase 2 nit): before the session check runs, the shell
+  // used to flash its top bar + nav strip for a frame while the page
+  // redirected to /signin — a transient ~14px sliver under the top bar.
+  // Until the check completes, or when signed out, render a blank shell
+  // (the page itself still redirects); no chrome ever flashes.
+  if (!checked || !session) {
+    return <div className="shell" aria-hidden="true" />;
   }
 
   return (
