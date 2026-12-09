@@ -1,6 +1,11 @@
-/* App shell (Phase 1 rebuild) — directive §6 primary navigation:
+/* App shell (Phase 1 rebuild, nav re-routed in Phase 3) — directive §6 primary navigation:
    My Projects, New Film, Story & Screenplay, Storyboard, Characters,
    Scene Library, Voice & Music, Production, Final Films, Settings.
+   Characters and Scene Library now point at their Phase 3 workspaces
+   (/movies/[id]/characters, /movies/[id]/library); the gates wizard
+   (/movies/[id]/gates) is still where approval happens and is linked
+   from the workspaces. A gates page open on step 1 or 2 still lights
+   the matching nav item. */
 
    Project-scoped items resolve to the film in the URL (/movies/[id]/…).
    Anywhere else they resolve to the last film opened on this device
@@ -41,14 +46,14 @@ const NAV: NavItem[] = [
     active: (p) => p === "/movies" },
   { label: "New Film", group: "studio", href: () => "/new",
     active: (p) => p === "/new" },
-  { label: "Story & Screenplay", group: "film", href: (pid) => (pid ? `/movies/${pid}/review` : "/movies"),
-    active: (p) => p.endsWith("/review") || p.endsWith("/write") },
+  { label: "Story & Screenplay", group: "film", href: (pid) => (pid ? `/movies/${pid}/story` : "/movies"),
+    active: (p) => p.endsWith("/story") || p.endsWith("/review") || p.endsWith("/write") },
   { label: "Storyboard", group: "film", href: (pid) => (pid ? `/movies/${pid}/storyboard` : "/movies"),
     active: (p) => p.endsWith("/storyboard") },
-  { label: "Characters", group: "film", href: (pid) => (pid ? `/movies/${pid}/gates?step=1` : "/movies"),
-    active: (p, s) => p.endsWith("/gates") && s === 1, plainAnchor: true },
-  { label: "Scene Library", group: "film", href: (pid) => (pid ? `/movies/${pid}/gates?step=2` : "/movies"),
-    active: (p, s) => p.endsWith("/gates") && s === 2, plainAnchor: true },
+  { label: "Characters", group: "film", href: (pid) => (pid ? `/movies/${pid}/characters` : "/movies"),
+    active: (p, s) => p.endsWith("/characters") || (p.endsWith("/gates") && s === 1) },
+  { label: "Scene Library", group: "film", href: (pid) => (pid ? `/movies/${pid}/library` : "/movies"),
+    active: (p, s) => p.endsWith("/library") || (p.endsWith("/gates") && s === 2) },
   { label: "Voice & Music", group: "film", href: (pid) => (pid ? `/movies/${pid}/voices` : "/movies"),
     active: (p) => p.endsWith("/voices") },
   { label: "Production", group: "film", href: (pid) => (pid ? `/movies/${pid}/production` : "/movies"),

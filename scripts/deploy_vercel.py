@@ -42,6 +42,8 @@ FILES = [
     "app/signin/page.tsx", "app/movies/page.tsx", "app/movies/[id]/page.tsx",
     "app/movies/[id]/write/page.tsx", "app/movies/[id]/review/page.tsx",
     "app/movies/[id]/gates/page.tsx",
+    "app/movies/[id]/story/page.tsx", "app/movies/[id]/characters/page.tsx",
+    "app/movies/[id]/library/page.tsx",
     "app/movies/[id]/storyboard/page.tsx", "app/movies/[id]/voices/page.tsx",
     "app/movies/[id]/production/page.tsx",
     "app/movies/films/page.tsx",

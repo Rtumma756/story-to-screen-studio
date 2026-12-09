@@ -417,3 +417,25 @@ audio { width: 100%; margin: 8px 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Phase 3 workspaces — visual timeline + production journey.
+   Timeline: one segment per scene, width by share of total duration,
+   gold fill; the label is text, never colour alone. Journey: a plain
+   checklist; done stages carry a check and gold text. */
+.timeline { display: flex; gap: 4px; margin: 12px 0 4px; }
+.timeline-seg {
+  flex-basis: 0; min-width: 0; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-weight: 700; font-size: 13px;
+  overflow: hidden; white-space: nowrap; padding: 0 4px;
+}
+.timeline-seg:hover { border-color: var(--accent); }
+.journey { list-style: none; margin: 8px 0; padding: 0; }
+.journey li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px;
+}
+.journey li:first-child { border-top: none; }
+.journey li span { color: var(--muted); font-size: 13px; text-align: right; flex-shrink: 0; }
+.journey li.done b { color: var(--accent-strong); }

@@ -102,6 +102,66 @@ export async function ensureDemoData(): Promise<ProjectData> {
   return data;
 }
 
+// -- scene order (Storyboard Studio, Phase 3) ---------------------------
+
+/** Move one scene one step earlier (-1) or later (+1) in the film.
+    The two scenes swap order numbers, their shots follow them, and the
+    timeline (scene + shot start/end times) is recomputed from durations.
+    Persisted by the caller with saveProjectData. */
+export function moveScene(data: ProjectData, order: number, direction: -1 | 1): void {
+  const sp = data.screenplay;
+  if (!sp) throw new Error("No screenplay yet — write one first.");
+  const scenes = [...sp.scenes].sort((a, b) => a.order - b.order);
+  const idx = scenes.findIndex((s) => s.order === order);
+  const swapIdx = idx + direction;
+  if (idx < 0 || swapIdx < 0 || swapIdx >= scenes.length) {
+    throw new Error("That scene cannot move any further in that direction.");
+  }
+  const a = scenes[idx];
+  const b = scenes[swapIdx];
+  // Shots follow their scene, not the order number: remap first.
+  for (const shot of sp.shots) {
+    if (shot.scene === a.order) shot.scene = b.order;
+    else if (shot.scene === b.order) shot.scene = a.order;
+  }
+  const tmp = a.order;
+  a.order = b.order;
+  b.order = tmp;
+  sp.scenes.sort((x, y) => x.order - y.order);
+  let t = 0;
+  for (const sc of sp.scenes) {
+    sc.start_s = t;
+    sc.end_s = t + sc.duration_s;
+    t = sc.end_s;
+    let st = sc.start_s;
+    for (const shot of sp.shots
+      .filter((s) => s.scene === sc.order)
+      .sort((x, y) => x.number - y.number)) {
+      shot.start_s = st;
+      st += shot.duration_s;
+    }
+  }
+}
+
+/** Per-character appearances from the screenplay's dialogue lines,
+    keyed by the speaker name lower-cased (matches character keys). */
+export function characterAppearances(
+  sp: SeedScreenplay | null,
+): Record<string, { scenes: number[]; lines: number }> {
+  const out: Record<string, { scenes: number[]; lines: number }> = {};
+  if (!sp) return out;
+  for (const scene of sp.scenes) {
+    for (const ln of scene.lines) {
+      const key = ln.speaker.trim().toLowerCase();
+      const entry = out[key] ?? { scenes: [], lines: 0 };
+      entry.lines += 1;
+      if (!entry.scenes.includes(scene.order)) entry.scenes.push(scene.order);
+      out[key] = entry;
+    }
+  }
+  return out;
+}
+
 // -- writing ---------------------------------------------------------------
 
 export function generateForProject(
