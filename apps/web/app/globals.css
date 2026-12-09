@@ -226,10 +226,11 @@ audio { width: 100%; margin: 8px 0; }
 .demo-meta { padding: 16px 4px 0; }
 .demo-title { color: #f2efec; margin: 0 0 4px; font-size: 15px; }
 .demo-facts { color: #a49db8; margin: 0; font-size: 14px; }
-.playlist { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 8px; scrollbar-width: none; }
-.playlist::-webkit-scrollbar { display: none; }
+.playlist { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 8px; }
+/* All 5 clips visible without scrolling: items wrap to a second row on
+   narrow screens instead of the 5th being cut off at the container edge. */
 .playlist-item {
-  flex: 0 0 auto; display: flex; align-items: center; gap: 10px; text-align: left;
+  flex: 1 1 150px; display: flex; align-items: center; gap: 10px; text-align: left;
   min-height: 52px; padding: 8px 14px 8px 8px; border-radius: 12px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: #e8e4f2;
 }

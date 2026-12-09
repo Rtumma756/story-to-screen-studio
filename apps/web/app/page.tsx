@@ -12,7 +12,12 @@
    Stills/video exist only for scenes 1-4; scenes 5-7 have no stills yet, so the
    storyboard shows scenes 1-4 and says so. No golden MP4s are referenced.
    The hero never auto-downloads video: poster frame first, play on demand
-   (preload="none"); the lightest clip (hero-1-opening, 5,091,921 bytes) plays first.
+   (preload="metadata" — headers only, so the video element is a valid,
+   playable element in the accessibility tree on fresh load; the media
+   itself downloads only after Play); the lightest clip (hero-1-opening, 5,091,921 bytes) plays first.
+   The demo film is PUBLIC: the nav "Demo movie" link points at the on-page
+   player (#demo-player) and starts clip 1 — /movies is the signed-in
+   library and must never be the target of a public demo link.
    "Start Creating Free" -> /new, which redirects to /signin when signed out
    (existing behaviour in app/new/page.tsx); sign-in returns to /movies. */
 import Link from "next/link";
@@ -113,7 +118,9 @@ export default function LandingPage() {
         <nav className="hero-links" aria-label="Main">
           <Link href="/new">Create</Link>
           <Link href="#features">Features</Link>
-          <Link href="/movies">Demo movie</Link>
+          {/* Public demo: the on-page player, NOT /movies (signed-in library).
+              Clicking starts clip 1 so signed-out visitors see the demo, never /signin. */}
+          <Link href="#demo-player" onClick={() => playClip(0)}>Demo movie</Link>
         </nav>
         <div className="hero-nav-actions">
           <Link className="hero-signin" href="/signin">Sign In</Link>
@@ -147,10 +154,10 @@ export default function LandingPage() {
             <video
               key={current.file}
               ref={videoRef}
-              src={started ? videoUrl(current.file) : undefined}
+              src={videoUrl(current.file)}
               poster={stillUrl(current.poster)}
               controls={started}
-              preload="none"
+              preload="metadata"
               playsInline
               onEnded={playNext}
               aria-label={`Demo film clip ${clip + 1} of ${CLIPS.length}: ${current.caption}`}
@@ -193,7 +200,7 @@ export default function LandingPage() {
       <section className="landing-section" id="storyboard">
         <h2>From the storyboard</h2>
         <p className="section-sub">
-          Every frame below is a real still from the demo film, <Link href="/movies">The Many Gitas</Link>.
+          Every frame below is a real still from the demo film, <Link href="#demo-player">The Many Gitas</Link>.
           Stills for scenes 5–7 are still being drawn, so scenes 1–4 are shown here.
         </p>
         <div className="scene-cards">
