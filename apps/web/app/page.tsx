@@ -24,6 +24,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CinematicHero3D } from "@/app/components/hero3d/CinematicHero3D";
+import { CinematicLink } from "@/app/components/CinematicTransition";
 import { mmss, stillUrl, videoUrl } from "@/lib/seed";
 
 /* Demo film playlist — the 5 hero videos in scene order, captions verbatim
@@ -154,7 +155,11 @@ export default function LandingPage() {
               to life with one intelligent filmmaking studio.
             </p>
             <div className="hero-ctas">
-              <Link className="btn hero-primary" href="/new">Create Your Film →</Link>
+              {/* Phase 4 (§15 B): the Create Your Film entrance — a short
+                  cinematic sweep before the New Film wizard opens. */}
+              <CinematicLink className="btn hero-primary" href="/new" label="Opening your new film…">
+                Create Your Film →
+              </CinematicLink>
               <Link className="btn hero-ghost" href="/movies">Explore the Studio</Link>
             </div>
             <button className="hero-watch" type="button" onClick={() => playClip(0)}>

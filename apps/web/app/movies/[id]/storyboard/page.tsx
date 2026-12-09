@@ -7,13 +7,17 @@
    reordered (the order, timeline and shots are saved); tapping a shot
    opens its inspector. Every visual here is a 2D reference still — a
    still is never presented as an interactive 3D environment. The
-   interactive 3D scene preview is Phase 4, not built yet. */
+   interactive 3D scene preview is Phase 4 (built: a preview stage
+   with Reel in a procedural set, labelled as such — the demo project
+   has no scene 3D assets). */
 "use client";
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AppShell from "@/app/components/AppShell";
+import { CinematicLink } from "@/app/components/CinematicTransition";
+import { CinematicScenePreview } from "@/app/components/viewer/CinematicScenePreview";
 import { getSession, readProjects } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { mmss, stillUrl } from "@/lib/seed";
@@ -149,9 +153,29 @@ export default function StoryboardPage() {
             </p>
             <div className="btnrow">
               <Link className="btn secondary" href={`/movies/${id}/review`}>Review scenes</Link>
-              <Link className="btn" href={`/movies/${id}/gates?step=2`}>Scene Library — Gate 2</Link>
+              <Link className="btn secondary" href={`/movies/${id}/gates?step=2`}>Scene Library — Gate 2</Link>
+              <CinematicLink className="btn" href={`/movies/${id}/production`} label="Entering the production floor…">
+                Enter Production →
+              </CinematicLink>
             </div>
           </div>
+
+          {/* Phase 4 — 3D scene preview (preview stage, not the scene).
+              One 2D still per scene, for the side-by-side reference. */}
+          <CinematicScenePreview
+            scenes={scenes.map((s) => {
+              const firstShot = (shotsByScene.get(s.order) ?? [])[0];
+              const still = firstShot ? stillFor(firstShot.scene_still_id) : { url: null, caption: "No still yet" };
+              const libStill = !still.url ? LIBRARY_STILLS.find((l) => l.scene === s.order) : null;
+              return {
+                order: s.order,
+                title: s.title,
+                location: s.location || "No location set",
+                stillUrl: still.url ?? (libStill ? stillUrl(libStill.file) : null),
+                stillCaption: still.url ? still.caption : libStill ? libStill.caption : "No still yet",
+              };
+            })}
+          />
 
           {scenes.map((scene, idx) => {
             const sceneShots = shotsByScene.get(scene.order) ?? [];
@@ -242,7 +266,7 @@ export default function StoryboardPage() {
               <p>
                 <b>Visual reference:</b>{" "}
                 {selected.scene_still_id
-                  ? `${stillFor(selected.scene_still_id).caption} — a 2D reference still. It is not an interactive 3D environment; the 3D scene preview is Phase 4.`
+                  ? `${stillFor(selected.scene_still_id).caption} — a 2D reference still. It is not an interactive 3D environment; the 3D scene preview stage is above.`
                   : "No still linked yet — link one at Gate 2."}
               </p>
               {selected.source_kind === "video" ? <p><b>Generated video:</b> this shot is planned as video, not a still.</p> : null}

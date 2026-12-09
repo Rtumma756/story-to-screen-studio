@@ -5,6 +5,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AppShell from "@/app/components/AppShell";
+import { EntranceMotion } from "@/app/components/CinematicTransition";
 import { addProject, getSession } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { createProjectRemote, getSupabaseSession, isSupabaseConfigured } from "@/lib/supabase";
@@ -181,6 +182,9 @@ export default function NewMoviePage() {
 
   return (
     <AppShell>
+      {/* Phase 4 (§15 B): the Create Your Film entrance — the wizard
+          fades/slides in (nothing when reduced motion is on). */}
+      <EntranceMotion>
       <h1 style={{ marginBottom: 4 }}>New Movie</h1>
       <div className="steps" aria-hidden="true">
         <div className={`step${step >= 1 ? " done" : ""}`} />
@@ -294,6 +298,7 @@ export default function NewMoviePage() {
             Creating the movie is what clears the draft. */}
         <a href="/movies">Cancel — back to My Movies</a>
       </p>
+      </EntranceMotion>
     </AppShell>
   );
 }

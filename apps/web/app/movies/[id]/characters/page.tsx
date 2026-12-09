@@ -5,15 +5,17 @@
    approved reference reused in every shot; editing one unlocks it
    until it is locked again. Scene appearances come from the
    screenplay's real dialogue lines. There are no 3D character models
-   here — the interactive 3D character viewer is Phase 4 — and no
-   animation references exist yet, so the page says so instead of
-   inventing them. */
+   here — the interactive 3D character viewer is Phase 4 (built: Reel
+   is viewable in real 3D; the Gita characters have no 3D models yet,
+   so they stay honest 2D references) — and no animation references
+   exist yet, so the page says so instead of inventing them. */
 "use client";
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AppShell from "@/app/components/AppShell";
+import { InteractiveCharacterViewer, REEL_CHARACTER } from "@/app/components/viewer/InteractiveCharacterViewer";
 import { getSession, readProjects } from "@/lib/store";
 import type { ProjectSummary } from "@/lib/seed";
 import { CHARACTER_BIBLE } from "@/lib/libraries";
@@ -164,6 +166,27 @@ export default function CharactersPage() {
             </div>
           </div>
 
+          {/* Phase 4 — the interactive character viewer, on the real
+              3D asset. Reel is the demonstrable character (his GLB
+              carries the three clips); the Gita characters have no 3D
+              models, so each of them renders the honest 2D reference
+              state below instead of a faked viewer. */}
+          <InteractiveCharacterViewer character={REEL_CHARACTER} />
+
+          {chars.map((c) => (
+            <InteractiveCharacterViewer
+              key={`ref-${c.key}`}
+              character={{
+                key: c.key,
+                name: c.name,
+                role: c.role || "No role set",
+                glbUrl: null,
+                poster: "",
+                description: c.look || "No appearance description yet.",
+              }}
+            />
+          ))}
+
           {chars.map((c) => {
             const draft = drafts[c.key] ?? {};
             const app = appearances[c.key] ?? { scenes: [], lines: 0 };
@@ -251,8 +274,10 @@ export default function CharactersPage() {
             <h2 style={{ marginTop: 0 }}>Expressions &amp; animation references</h2>
             <p>
               No expression sheets or animation references exist yet — characters are described in words
-              here (appearance, costume, personality, voice). Animation previews and the interactive
-              3D character viewer are Phase 4 work, not built yet.
+              here (appearance, costume, personality, voice). Reel&apos;s animation clips play in the
+              interactive viewer above; expression previews are not available for him (his face is a
+              camera lens with no facial rig), and the Gita characters have no 3D models yet, so their
+              expressions live in their written look descriptions.
             </p>
             <h2 style={{ marginTop: 16 }}>Version history</h2>
             <p>
