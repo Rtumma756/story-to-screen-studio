@@ -1,9 +1,15 @@
 "use client";
 
 /* P9 settings pattern (TEMPLATES.md): grouped sections, provider list with
-   plain-words status. No keys are stored in Weeks 1-2 — mock providers only. */
-import { useState } from "react";
+   plain-words status. No keys are stored in Weeks 1-2 — mock providers only.
+   BUG-1 fix (Phase 2 QA): this page had no session redirect, so signed-out
+   it rendered a blank AppShell (the Phase 2 sliver fix renders a blank
+   shell when signed out, assuming the page redirects — which was false
+   here). It now redirects to /signin like every other AppShell page. */
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import AppShell from "@/app/components/AppShell";
+import { getSession } from "@/lib/store";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 const PROVIDERS = [
@@ -15,7 +21,13 @@ const PROVIDERS = [
 ];
 
 export default function SettingsPage() {
+  const router = useRouter();
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!getSession()) router.replace("/signin");
+  }, [router]);
+
   return (
     <AppShell>
       <h1 style={{ marginBottom: 4 }}>Settings</h1>
