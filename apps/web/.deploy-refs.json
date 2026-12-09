@@ -26,48 +26,83 @@
   },
   {
     "file": "app/globals.css",
-    "sha": "2fef474056505ac4d448a489a6368fde2fd31616",
-    "size": 9266
+    "sha": "7ec7f4bf3b24c6db35423a29b35b65e25fb7397e",
+    "size": 16841
   },
   {
     "file": "app/page.tsx",
-    "sha": "57681329f8e1de238439a36b2a2af9e10400f9be",
-    "size": 1658
+    "sha": "a1725af464fa0e81f8426ffaf92f040210bd22de",
+    "size": 12936
   },
   {
     "file": "app/signin/page.tsx",
-    "sha": "f47703be54df9dee59bcce2e8181f7cc4b087449",
-    "size": 2941
+    "sha": "17d8e9c1ed634b22b31d47569c8cf12f3b78c067",
+    "size": 6251
   },
   {
     "file": "app/movies/page.tsx",
-    "sha": "8a71061f95ebede7842e7b4ffea6164f2d241bb0",
-    "size": 5167
+    "sha": "983eec5c3725bf708bb11b0afa2bcbd03d92aea4",
+    "size": 6565
   },
   {
     "file": "app/movies/[id]/page.tsx",
-    "sha": "e3e300757243c90541a4c261d8e3b81f8c1fb0d0",
-    "size": 10428
+    "sha": "406a1ccf46e3f4c51754b08fe0b567c9462f3074",
+    "size": 12462
+  },
+  {
+    "file": "app/movies/[id]/write/page.tsx",
+    "sha": "ee9e1862222f9642b875327edec1e00acd51e439",
+    "size": 13172
+  },
+  {
+    "file": "app/movies/[id]/review/page.tsx",
+    "sha": "48e8f01312f9ca77b198fe61c978a05d2cd924fc",
+    "size": 10001
+  },
+  {
+    "file": "app/movies/[id]/gates/page.tsx",
+    "sha": "2ce4682fd3f0b3c4a835325eb6df1559b2126d4d",
+    "size": 19158
   },
   {
     "file": "app/new/page.tsx",
-    "sha": "e9af41044e8c7949bc2e8c58c843656c71f3ab27",
-    "size": 10097
+    "sha": "76f3ec86d579f4e15a317abeea419592a6e6a415",
+    "size": 11258
   },
   {
     "file": "app/settings/page.tsx",
-    "sha": "88ab1230f543fc3c3a43c58e18aeb78fac246b2c",
-    "size": 2450
+    "sha": "832aa2328ccd998daf088493f178bca9f81e55d3",
+    "size": 2984
   },
   {
     "file": "lib/seed.ts",
-    "sha": "dc4f9fbe9ec77919bd32776decd432623eebbb97",
-    "size": 2727
+    "sha": "3eb88049820f72841166034ab8fa336dcf6b8ea5",
+    "size": 3160
   },
   {
     "file": "lib/store.ts",
-    "sha": "acca9ecf10c853ca5166f2778aa7e4414f2d4d65",
-    "size": 2976
+    "sha": "d0aa8ac434680fc6d4c643950b03b980ff168f52",
+    "size": 3768
+  },
+  {
+    "file": "lib/mockgen.ts",
+    "sha": "bf0ee7121f2b6d553af83345dc38e8cd9a4e73f7",
+    "size": 24172
+  },
+  {
+    "file": "lib/writing.ts",
+    "sha": "8d8e5f3b758ece24e9473fa24e492a6316ca0a7a",
+    "size": 12930
+  },
+  {
+    "file": "lib/libraries.ts",
+    "sha": "4cc59c10df5503760a9be6b70f3d88e75f5f8aff",
+    "size": 6541
+  },
+  {
+    "file": "lib/supabase.ts",
+    "sha": "35e0aef80e6bf46c1d39fcefbf602594883e1aa5",
+    "size": 5578
   },
   {
     "file": "public/manifest.json",
