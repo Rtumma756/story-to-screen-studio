@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   description:
     "A production studio for animated shorts — simple enough for a 5-year-old to make a movie.",
   manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+  },
   appleWebApp: { capable: true, title: "Story Studio" },
 };
 

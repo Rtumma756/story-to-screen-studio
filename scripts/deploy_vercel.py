@@ -65,7 +65,7 @@ FILES = [
     "app/new/page.tsx", "app/settings/page.tsx",
     "lib/seed.ts", "lib/store.ts", "lib/mockgen.ts", "lib/writing.ts",
     "lib/libraries.ts", "lib/supabase.ts",
-    "public/manifest.json", "public/icon.svg", "public/sw.js",
+    "public/manifest.json", "public/icon.svg", "public/favicon.ico", "public/sw.js",
     "public/hero3d/director.glb", "public/hero3d/poster-director.jpg",
     "public/hero3d/poster-camera.jpg",
     "public/demo/screenplay.json", "public/demo/characters.json",
