@@ -23,6 +23,7 @@ interface VoiceOption {
   cast: Record<string, { voice: string; speed: number }>;
   narration_en_s: Record<string, number>;
   narration_hi_s: Record<string, number>;
+  audio_files?: Record<string, string>;
 }
 
 interface StillsFile {
@@ -113,6 +114,31 @@ export default function ProjectDetailPage() {
   const review = reviewSummary(myScreenplay);
   const gates = pdata ? gateStatus(pdata) : null;
 
+  /* Phase 3 dashboard: production journey + resume-where-you-left-off,
+     computed from the same real state. */
+  const journey = [
+    { name: "Story & screenplay", done: !!myScreenplay, href: `/movies/${project.id}/story` },
+    { name: "Scene review", done: review.allAccepted, href: `/movies/${project.id}/review` },
+    { name: "Gate 1 — characters", done: gates?.gate1.approved ?? false, href: `/movies/${project.id}/gates?step=1` },
+    { name: "Gate 2 — scene stills", done: gates?.gate2.approved ?? false, href: `/movies/${project.id}/gates?step=2` },
+    { name: "Gate 3 — voices & music", done: false, href: `/movies/${project.id}/voices` },
+    { name: "Render", done: false, href: `/movies/${project.id}/production` },
+    { name: "Final film", done: project.status === "ready", href: "/movies/films" },
+  ];
+  const nextStep = !myScreenplay
+    ? { label: "Write the screenplay", href: `/movies/${project.id}/write`, why: "Nothing is written yet — start from an idea or import your own." }
+    : !review.allAccepted
+      ? { label: `Review scenes — ${review.pendingOrders.length} to go`, href: `/movies/${project.id}/review`, why: review.message }
+      : !(gates?.gate1.approved)
+        ? { label: "Approve Gate 1 — characters", href: `/movies/${project.id}/gates?step=1`, why: gates?.gate1.message ?? "" }
+        : !(gates?.gate2.approved)
+          ? { label: "Approve Gate 2 — scene stills", href: `/movies/${project.id}/gates?step=2`, why: gates?.gate2.message ?? "" }
+          : { label: "Open Voice & Music — Gate 3", href: `/movies/${project.id}/voices`, why: "Gates 1 and 2 are approved. Gate 3 arrives in Weeks 4–6 — listen and compare meanwhile." };
+  // Audio progress: scenes with a shipped English narration file, from
+  // the voice-options data (Kokoro EN/HI ships for scenes 1–4 today).
+  const narrationShipped = isDemo ? Object.keys(voices[0]?.audio_files ?? {}).length : 0;
+  const audioProgress = myScreenplay ? (myScreenplay.scenes.length ? narrationShipped / myScreenplay.scenes.length : 0) : 0;
+
   return (
     <AppShell projectId={id}>
       {isDemo ? (
@@ -131,6 +157,58 @@ export default function ProjectDetailPage() {
         <div><div className="k">Shots</div><div className="v">{project.shot_count || "—"}</div></div>
         <div><div className="k">Words</div><div className="v">{project.word_count ?? "—"}</div></div>
         <div><div className="k">Cost so far</div><div className="v">$0 — free tier</div></div>
+      </div>
+
+      {/* Phase 3 dashboard: resume where you left off + the journey. */}
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Resume where you left off</h2>
+        <p>{nextStep.why}</p>
+        <div className="btnrow">
+          <Link className="btn" href={nextStep.href}>{nextStep.label} →</Link>
+        </div>
+      </div>
+
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Production journey</h2>
+        <ul className="journey">
+          {journey.map((stage) => (
+            <li key={stage.name} className={stage.done ? "done" : ""}>
+              <b>{stage.done ? "✓ " : "○ "}{stage.name}</b>
+              <span><Link href={stage.href}>Open →</Link></span>
+            </li>
+          ))}
+        </ul>
+        <p style={{ fontSize: 14 }}>
+          {gates ? gates.renderReason : "Write the screenplay first — production needs scenes and shots to check."}
+        </p>
+      </div>
+
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Progress</h2>
+        <p style={{ fontSize: 14, marginBottom: 4 }}>
+          Storyboard — {review.accepted} of {review.total} scenes accepted
+        </p>
+        <div className="bar" aria-hidden="true"><i style={{ width: `${review.total ? (review.accepted / review.total) * 100 : 0}%` }} /></div>
+        <p style={{ fontSize: 14, marginBottom: 4 }}>
+          Audio — {narrationShipped} of {myScreenplay?.scenes.length ?? 0} scenes have narration audio
+        </p>
+        <div className="bar" aria-hidden="true"><i style={{ width: `${audioProgress * 100}%` }} /></div>
+        <p style={{ fontSize: 14 }}>
+          Render status: {project.status === "ready" ? "Ready" : "Not rendered — rendering is locked until all three gates pass, and the render pipeline arrives in Weeks 6–8."}
+        </p>
+      </div>
+
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Latest output</h2>
+        {isDemo && stills ? (
+          <p>
+            {stills.hero_videos.length} hero preview clips (scenes 1–4) and {stills.stills.length} approved
+            scene stills — reference media made earlier, not a finished film. Watch the clips on the{" "}
+            <Link href="/#demo-player">landing page player</Link>.
+          </p>
+        ) : (
+          <p>No output yet — the first output appears once scenes are reviewed and stills are linked.</p>
+        )}
       </div>
 
       {!myScreenplay ? (
